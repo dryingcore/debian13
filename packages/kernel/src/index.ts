@@ -5,7 +5,29 @@ export type { AppCategory, AppManifest, AppRegistry } from './registry/types.ts'
 export { createAppRegistry } from './registry/registry.ts';
 export { DEFAULT_MIME, DIRECTORY_MIME, mimeTypeOf } from './registry/mime.ts';
 export type { SessionState } from './session/types.ts';
-export type { FsChange } from './vfs/types.ts';
+export type {
+  BaseDiskEntry,
+  BaseDiskManifest,
+  FsChange,
+  NodeKind,
+  ReadonlyLayer,
+  Stat,
+  WritableEntry,
+  WritableStore,
+} from './vfs/types.ts';
+export type { VfsErrorCode } from './vfs/errors.ts';
+export { VfsError, isVfsError } from './vfs/errors.ts';
+export {
+  basename,
+  dirname,
+  extname,
+  isSameOrDescendant,
+  join,
+  normalize,
+  resolvePath,
+} from './vfs/paths.ts';
+export { createMemoryStore } from './vfs/memory-store.ts';
+export { createBaseLayer } from './vfs/base-layer.ts';
 export type {
   OpenWindowInput,
   Rect,
