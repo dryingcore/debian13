@@ -49,7 +49,11 @@ export const SETTINGS_SCHEMA = {
 type Schema = typeof SETTINGS_SCHEMA;
 
 export type Settings = {
-  [G in keyof Schema]: { [K in keyof Schema[G]]: v.InferOutput<Schema[G][K]> };
+  [G in keyof Schema]: {
+    [K in keyof Schema[G]]: Schema[G][K] extends v.GenericSchema
+      ? v.InferOutput<Schema[G][K]>
+      : never;
+  };
 };
 export type SettingsGroup = keyof Settings;
 export type SettingKey<G extends SettingsGroup> = keyof Settings[G] & string;
