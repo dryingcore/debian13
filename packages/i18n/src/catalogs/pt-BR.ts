@@ -28,6 +28,14 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    dock: {
+      label: 'Dock',
+      showApps: 'Mostrar aplicativos',
+      newWindow: 'Nova janela',
+      pin: 'Fixar no dock',
+      unpin: 'Desafixar do dock',
+      quit: 'Fechar',
+    },
     topbar: {
       activities: 'Atividades',
       systemMenu: 'Menu do sistema',

@@ -46,3 +46,11 @@ O `ProgramContext` de cada janela é montado por `buildProgramContext` (kernel +
 ## Barra superior
 
 `TopBar` (32 px, sempre escura) tem três áreas: "Atividades" + nome do app focado; relógio que abre o calendário com a central de notificações; e o menu do sistema (configurações rápidas). As configurações rápidas alteram as Configurações do kernel diretamente (volume/mudo, estilo escuro, idioma) e trazem o menu de energia (Bloquear, Sair, Reiniciar, Desligar → `kernel.session`). Novas notificações aparecem por 5 s como banners (`NotificationToasts`) e ficam listadas no calendário.
+
+## Dock
+
+`Dock` mostra os apps fixados (`dock.pinned`, ou `pinnedByDefault` dos manifestos), um separador e os apps abertos não fixados, com um ponto por janela. Regras puras em `dock-model.ts`:
+
+- clique: abre se estiver fechado, minimiza se estiver focado, senão traz a janela mais recente para frente;
+- menu de contexto: "Nova janela" (apps de múltiplas instâncias), "Fixar/Desafixar", "Fechar" (todas as janelas do app);
+- a área de trabalho desconta a altura da dock (`dockReservedHeight`), exceto com _intellihide_: nesse modo a dock some quando uma janela a sobrepõe e volta quando o ponteiro encosta na borda inferior.

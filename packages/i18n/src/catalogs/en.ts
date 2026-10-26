@@ -30,6 +30,14 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    dock: {
+      label: 'Dock',
+      showApps: 'Show Apps',
+      newWindow: 'New Window',
+      pin: 'Pin to Dock',
+      unpin: 'Unpin from Dock',
+      quit: 'Quit',
+    },
     topbar: {
       activities: 'Activities',
       systemMenu: 'System menu',
