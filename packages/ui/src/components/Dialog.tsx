@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { focusableIn, trapTab } from '../a11y/focus.ts';
 import { Button, type ButtonVariant } from './Button.tsx';
 import styles from './Dialog.module.css';
@@ -29,7 +30,7 @@ export function Dialog({ title, open, onClose, actions, children }: DialogProps)
   }, [open]);
 
   if (!open) return null;
-  return (
+  return createPortal(
     <div className={styles.backdrop}>
       <div
         ref={ref}
@@ -63,6 +64,7 @@ export function Dialog({ title, open, onClose, actions, children }: DialogProps)
           ))}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

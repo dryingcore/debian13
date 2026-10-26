@@ -28,3 +28,22 @@ it('maps a point to a grid cell', () => {
   expect(cellAt({ x: 10, y: 10 }, { x: 0, y: 0 })).toEqual({ col: 0, row: 0 });
   expect(cellAt({ x: 250, y: 230 }, { x: 0, y: 0 })).toEqual({ col: 2, row: 2 });
 });
+
+describe('parseSavedIcons', () => {
+  it('keeps only valid cells and never throws on corrupted files', async () => {
+    const { parseSavedIcons } = await import('./desktop-icons-model.ts');
+    expect(parseSavedIcons('null')).toEqual({});
+    expect(parseSavedIcons('not json')).toEqual({});
+    expect(parseSavedIcons('[1,2]')).toEqual({});
+    expect(
+      parseSavedIcons(
+        JSON.stringify({
+          a: { col: 1, row: 2 },
+          b: { col: '1', row: 0 },
+          c: null,
+          d: { col: -1, row: 0 },
+        }),
+      ),
+    ).toEqual({ a: { col: 1, row: 2 } });
+  });
+});

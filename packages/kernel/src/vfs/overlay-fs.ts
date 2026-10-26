@@ -49,6 +49,17 @@ export function createOverlayFs(deps: OverlayFsDeps): FileSystem {
   const now = deps.now ?? Date.now;
   const watchers = new Map<string, Set<(change: FsChange) => void>>();
 
+  /**
+   * Mutations run one at a time: each checks then writes across several awaits, so two
+   * concurrent writers (e.g. two drops of the same file name) must not interleave.
+   */
+  let queue: Promise<unknown> = Promise.resolve();
+  const exclusive = <T>(task: () => Promise<T>): Promise<T> => {
+    const run = queue.then(task, task);
+    queue = run.catch(() => undefined);
+    return run;
+  };
+
   const notify = (change: FsChange) => {
     bus.emit('fs:changed', change);
     const dirs = new Set([dirname(change.path)]);
@@ -132,6 +143,19 @@ export function createOverlayFs(deps: OverlayFsDeps): FileSystem {
     await requireParentDir(to);
   }
 
+  async function makeDirectory(p: string, recursive: boolean): Promise<void> {
+    const existing = await node(p);
+    if (existing) {
+      if (recursive && existing.kind === 'directory') return;
+      throw new VfsError('EEXIST', p);
+    }
+    const parent = await node(dirname(p));
+    if (!parent && recursive) await makeDirectory(dirname(p), true);
+    else await requireParentDir(p);
+    await store.put(p, { kind: 'directory', mtime: now() });
+    notify({ path: p, kind: 'create' });
+  }
+
   const fs: FileSystem = {
     async stat(path) {
       const p = normalize(path);
@@ -164,59 +188,52 @@ export function createOverlayFs(deps: OverlayFsDeps): FileSystem {
       return decoder.decode(await read(normalize(path)));
     },
 
-    async writeFile(path, data, options = {}) {
-      const p = normalize(path);
-      await requireParentDir(p);
-      const existing = await node(p);
-      if (existing?.kind === 'directory') throw new VfsError('EISDIR', p);
-      if (existing && options.createOnly) throw new VfsError('EEXIST', p);
-      const bytes = typeof data === 'string' ? encoder.encode(data) : data;
-      await store.put(p, { kind: 'file', data: bytes, mtime: now() });
-      notify({ path: p, kind: existing ? 'update' : 'create' });
-    },
+    writeFile: (path, data, options = {}) =>
+      exclusive(async () => {
+        const p = normalize(path);
+        await requireParentDir(p);
+        const existing = await node(p);
+        if (existing?.kind === 'directory') throw new VfsError('EISDIR', p);
+        if (existing && options.createOnly) throw new VfsError('EEXIST', p);
+        const bytes = typeof data === 'string' ? encoder.encode(data) : data;
+        await store.put(p, { kind: 'file', data: bytes, mtime: now() });
+        notify({ path: p, kind: existing ? 'update' : 'create' });
+      }),
 
-    async mkdir(path, options = {}) {
-      const p = normalize(path);
-      const existing = await node(p);
-      if (existing) {
-        if (options.recursive && existing.kind === 'directory') return;
-        throw new VfsError('EEXIST', p);
-      }
-      const parent = await node(dirname(p));
-      if (!parent && options.recursive) await fs.mkdir(dirname(p), { recursive: true });
-      else await requireParentDir(p);
-      await store.put(p, { kind: 'directory', mtime: now() });
-      notify({ path: p, kind: 'create' });
-    },
+    mkdir: (path, options = {}) =>
+      exclusive(() => makeDirectory(normalize(path), options.recursive ?? false)),
 
-    async rm(path, options = {}) {
-      const p = normalize(path);
-      if (p === '/') throw new VfsError('EINVAL', p);
-      const found = await require(p);
-      if (found.kind === 'directory' && !options.recursive && (await childNames(p)).length > 0) {
-        throw new VfsError('ENOTEMPTY', p);
-      }
-      await removeTree(p);
-      notify({ path: p, kind: 'delete' });
-    },
+    rm: (path, options = {}) =>
+      exclusive(async () => {
+        const p = normalize(path);
+        if (p === '/') throw new VfsError('EINVAL', p);
+        const found = await require(p);
+        if (found.kind === 'directory' && !options.recursive && (await childNames(p)).length > 0) {
+          throw new VfsError('ENOTEMPTY', p);
+        }
+        await removeTree(p);
+        notify({ path: p, kind: 'delete' });
+      }),
 
-    async rename(from, to) {
-      const source = normalize(from);
-      const target = normalize(to);
-      if (source === target) return;
-      await checkDestination(source, target);
-      await copyTree(source, target);
-      await removeTree(source);
-      notify({ path: target, kind: 'rename', oldPath: source });
-    },
+    rename: (from, to) =>
+      exclusive(async () => {
+        const source = normalize(from);
+        const target = normalize(to);
+        if (source === target) return;
+        await checkDestination(source, target);
+        await copyTree(source, target);
+        await removeTree(source);
+        notify({ path: target, kind: 'rename', oldPath: source });
+      }),
 
-    async copy(from, to) {
-      const source = normalize(from);
-      const target = normalize(to);
-      await checkDestination(source, target);
-      await copyTree(source, target);
-      notify({ path: target, kind: 'create' });
-    },
+    copy: (from, to) =>
+      exclusive(async () => {
+        const source = normalize(from);
+        const target = normalize(to);
+        await checkDestination(source, target);
+        await copyTree(source, target);
+        notify({ path: target, kind: 'create' });
+      }),
 
     watch(dirPath, listener) {
       const p = normalize(dirPath);
@@ -229,12 +246,13 @@ export function createOverlayFs(deps: OverlayFsDeps): FileSystem {
       return () => set.delete(listener);
     },
 
-    async reset() {
-      await store.clear();
-      bus.emit('fs:changed', { path: '/', kind: 'update' });
-      for (const [dir, set] of watchers)
-        for (const listener of set) listener({ path: dir, kind: 'update' });
-    },
+    reset: () =>
+      exclusive(async () => {
+        await store.clear();
+        bus.emit('fs:changed', { path: '/', kind: 'update' });
+        for (const [dir, set] of watchers)
+          for (const listener of set) listener({ path: dir, kind: 'update' });
+      }),
   };
 
   return fs;

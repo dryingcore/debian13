@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Menu, type MenuItem } from './Menu.tsx';
 import styles from './ContextMenu.module.css';
 
@@ -40,7 +41,9 @@ export function ContextMenu({ items, position, onClose, label }: ContextMenuProp
     };
   }, [onClose]);
 
-  return (
+  // Portal: an ancestor with `transform`/`will-change` (window frames) would otherwise become the
+  // containing block of this fixed-position menu and offset/clip it.
+  return createPortal(
     <Menu
       ref={ref}
       items={items}
@@ -52,6 +55,7 @@ export function ContextMenu({ items, position, onClose, label }: ContextMenuProp
           ? { left: placed.left, top: placed.top }
           : { left: position.x, top: position.y, visibility: 'hidden' }
       }
-    />
+    />,
+    document.body,
   );
 }

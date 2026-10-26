@@ -1,7 +1,16 @@
 # End-to-end tests against the production build: `make e2e`.
-# Use with compose.yaml + compose.prod.yaml and a separate project name (no host ports are published).
+# Used with compose.yaml only (not compose.prod.yaml) so no host ports are published and the
+# suite can run next to `make dev` / `make up`.
 services:
   caddy:
+    image: debian-portfolio-os/web:e2e
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      target: runtime
+      network: ${DOCKER_NETWORK:-default}
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
     environment:
       CADDY_MODE: static
 

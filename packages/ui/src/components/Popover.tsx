@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { focusableIn } from '../a11y/focus.ts';
 import { cx } from '../cx.ts';
 import styles from './Popover.module.css';
@@ -56,7 +57,7 @@ export function Popover({
   }, [open, anchor, onClose]);
 
   if (!open) return null;
-  return (
+  return createPortal(
     <div
       ref={ref}
       role="dialog"
@@ -72,6 +73,7 @@ export function Popover({
       }}
     >
       {children}
-    </div>
+    </div>,
+    document.body,
   );
 }

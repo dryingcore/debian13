@@ -2,7 +2,7 @@
   position: fixed;
   top: 40px;
   left: 50%;
-  z-index: 1500;
+  z-index: 6500;
   display: flex;
   flex-direction: column;
   gap: 8px;

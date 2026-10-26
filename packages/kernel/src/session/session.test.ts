@@ -49,6 +49,17 @@ describe('createSession', () => {
     expect(session.store.getState().state).toBe('booting');
   });
 
+  it('reaches the desktop even when persisting the login fails', async () => {
+    const session = createSession({
+      bus: createEventBus<KernelEvents>(),
+      initial: 'login',
+      onLogin: () => Promise.reject(new Error('quota')),
+      onTerminate: vi.fn(),
+    });
+    await expect(session.login()).rejects.toThrow('quota');
+    expect(session.store.getState().state).toBe('desktop');
+  });
+
   it('logs out back to the login screen', async () => {
     const onTerminate = vi.fn();
     const session = createSession({

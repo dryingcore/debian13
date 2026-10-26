@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useKernel } from '../../platform/hooks.ts';
+import { isEditableTarget } from '../../programs/sdk/index.ts';
 import { matchShortcut } from '../common/shortcuts.ts';
 
 export interface ShortcutHandlers {
@@ -8,11 +9,6 @@ export interface ShortcutHandlers {
   /** Starts the overview with a typed character (GNOME "type to search"). */
   typeToSearch: (text: string) => void;
 }
-
-const isEditable = (element: Element | null) =>
-  element instanceof HTMLInputElement ||
-  element instanceof HTMLTextAreaElement ||
-  (element instanceof HTMLElement && element.isContentEditable);
 
 /** Global desktop shortcuts (Alt+Tab is handled by AltTabSwitcher). */
 export function useShortcuts(handlers: ShortcutHandlers): void {
@@ -52,7 +48,7 @@ export function useShortcuts(handlers: ShortcutHandlers): void {
         case null: {
           const printable =
             event.key.length === 1 && !event.ctrlKey && !event.altKey && !event.metaKey;
-          if (printable && !focused && !isEditable(document.activeElement)) {
+          if (printable && !focused && !isEditableTarget(document.activeElement)) {
             event.preventDefault();
             handlers.typeToSearch(event.key);
           }

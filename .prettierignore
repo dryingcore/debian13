@@ -5,3 +5,4 @@ test-results
 playwright-report
 packages/ui/assets
 e2e/artifacts
+.pnpm-store

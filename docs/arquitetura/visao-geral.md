@@ -51,12 +51,12 @@ flowchart LR
   e2e -. network_mode: service:caddy .-> caddy
 ```
 
-| Arquivo             | Uso                                                                   |
-| ------------------- | --------------------------------------------------------------------- |
-| `compose.yaml`      | Base: Caddy (sem portas) e `tools`                                    |
-| `compose.dev.yaml`  | `make dev`: Vite + Caddy em modo proxy, portas publicadas             |
-| `compose.prod.yaml` | `make up`: imagem `runtime` com o `dist/`                             |
-| `compose.test.yaml` | `make e2e`: build de produção + runner Playwright, sem portas no host |
+| Arquivo             | Uso                                                                                                      |
+| ------------------- | -------------------------------------------------------------------------------------------------------- |
+| `compose.yaml`      | Base: Caddy (sem portas) e `tools`                                                                       |
+| `compose.dev.yaml`  | `make dev`: Vite + Caddy em modo proxy, portas publicadas                                                |
+| `compose.prod.yaml` | `make up`: imagem `runtime` com o `dist/`                                                                |
+| `compose.test.yaml` | `make e2e`: build de produção próprio + runner Playwright, sem portas no host (roda junto com `make up`) |
 
 ## Estado do visitante
 

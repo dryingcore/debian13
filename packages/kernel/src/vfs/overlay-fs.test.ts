@@ -144,6 +144,18 @@ describe('createOverlayFs', () => {
     ]);
   });
 
+  it('makes concurrent create-only writes atomic', async () => {
+    const results = await Promise.allSettled([
+      fs.writeFile('/home/ana/x.txt', 'A', { createOnly: true }),
+      fs.writeFile('/home/ana/x.txt', 'B', { createOnly: true }),
+    ]);
+    expect(results.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected']);
+    expect(results.find((r) => r.status === 'rejected')).toMatchObject({
+      reason: { code: 'EEXIST' },
+    });
+    expect(await fs.readText('/home/ana/x.txt')).toBe('A');
+  });
+
   it('notifies watchers of the parent directory', async () => {
     const changes: FsChange[] = [];
     const off = fs.watch('/home/ana', (c) => changes.push(c));

@@ -11,6 +11,8 @@ import { useEffect, useState, type DragEvent, type KeyboardEvent } from 'react';
 import { useStore } from 'zustand';
 import {
   fileClipboard,
+  isEditableTarget,
+  isInsideDialog,
   TRASH_FILES_DIR,
   useDirectory,
   xdgDisplayName,
@@ -20,7 +22,13 @@ import { FileGrid } from './FileGrid.tsx';
 import { FileList } from './FileList.tsx';
 import { createNavigation, matchesFilter, sortEntries } from './files-model.ts';
 import { OpenWithDialog } from './OpenWithDialog.tsx';
-import { importDroppedFiles, isValidName, pastePaths } from './operations.ts';
+import {
+  dropItems,
+  importDroppedFiles,
+  isValidName,
+  pastePaths,
+  type FailureReason,
+} from './operations.ts';
 import { PathBar } from './PathBar.tsx';
 import { Sidebar } from './Sidebar.tsx';
 import { TrashView } from './TrashView.tsx';
@@ -61,12 +69,14 @@ const FilesApp: ProgramComponent = ({ ctx }) => {
   const selection = visible.filter((e) => selected.has(e.path));
 
   /** One notification summarising failures (grouped by the first error code). */
-  const reportFailures = (failed: ReadonlyArray<{ code: VfsErrorCode }>) => {
+  const reportFailures = (
+    failed: ReadonlyArray<{ code: VfsErrorCode; reason?: FailureReason }>,
+  ) => {
     const first = failed[0];
     if (!first) return;
     ctx.notify({
       title: t('files.operationFailed', { count: failed.length }),
-      body: t(`vfs.errors.${first.code}`),
+      body: first.reason === 'into-itself' ? t('files.intoItself') : t(`vfs.errors.${first.code}`),
       icon: 'dialog-warning-symbolic',
     });
   };
@@ -130,8 +140,11 @@ const FilesApp: ProgramComponent = ({ ctx }) => {
 
   const dropInto = (targetDir: string, transfer: DataTransfer, copy: boolean) => {
     const paths = draggedPaths(transfer);
-    if (paths) void paste(targetDir, { mode: copy ? 'copy' : 'cut', paths });
-    else if (transfer.files.length > 0) void importFiles([...transfer.files], targetDir);
+    void dropItems(ctx.fs, ctx.trash, { paths, files: [...transfer.files] }, targetDir, copy).then(
+      (result) => {
+        reportFailures(result.failed);
+      },
+    );
   };
 
   const trashSelection = () =>
@@ -170,7 +183,9 @@ const FilesApp: ProgramComponent = ({ ctx }) => {
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
-    if (renaming || inTrash) return;
+    // Text fields and dialogs keep their own keys (Delete, Ctrl+A/C/X/V edit text there).
+    if (renaming || inTrash || isEditableTarget(event.target) || isInsideDialog(event.target))
+      return;
     const ctrl = event.ctrlKey || event.metaKey;
     const key = event.key.toLowerCase();
     if (event.key === 'Delete') void trashSelection();

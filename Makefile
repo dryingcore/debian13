@@ -8,7 +8,7 @@ DEV := $(COMPOSE) -f compose.yaml -f compose.dev.yaml
 PROD := $(COMPOSE) -f compose.yaml -f compose.prod.yaml
 TOOLS_COMPOSE := $(COMPOSE) -f compose.yaml --profile tools
 TOOLS := $(TOOLS_COMPOSE) run --rm tools
-E2E := $(COMPOSE) -p debian-os-e2e -f compose.yaml -f compose.prod.yaml -f compose.test.yaml
+E2E := $(COMPOSE) -p debian-os-e2e -f compose.yaml -f compose.test.yaml
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 

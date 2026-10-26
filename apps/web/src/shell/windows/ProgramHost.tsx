@@ -1,22 +1,11 @@
 import { Suspense, use, useMemo } from 'react';
 import { useFormFactor } from '../../platform/form-factor.ts';
 import { useKernel, useSettings, useTranslator } from '../../platform/hooks.ts';
-import type { ProgramContext, ProgramManifest, ProgramModule } from '../../programs/sdk/index.ts';
+import type { ProgramContext, ProgramManifest } from '../../programs/sdk/index.ts';
+import { loadProgram } from './load-program.ts';
 import { buildProgramContext } from './program-context.ts';
 import { ProgramErrorBoundary } from './ProgramErrorBoundary.tsx';
 import styles from './ProgramHost.module.css';
-
-const modules = new WeakMap<ProgramManifest, Promise<ProgramModule>>();
-
-/** Loads each program's code once (dynamic import), shared by all its windows. */
-function loadProgram(manifest: ProgramManifest): Promise<ProgramModule> {
-  let pending = modules.get(manifest);
-  if (!pending) {
-    pending = manifest.load();
-    modules.set(manifest, pending);
-  }
-  return pending;
-}
 
 function LoadedProgram({ manifest, ctx }: { manifest: ProgramManifest; ctx: ProgramContext }) {
   const { default: Program } = use(loadProgram(manifest));

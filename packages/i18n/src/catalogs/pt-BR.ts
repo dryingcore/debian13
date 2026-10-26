@@ -29,6 +29,7 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    storageError: 'Não foi possível salvar as alterações',
     deepLink: {
       unknownApp: 'O aplicativo “{app}” não existe',
       failed: 'Não foi possível abrir o link',
@@ -255,6 +256,7 @@ export const ptBR = {
     rename: 'Renomear…',
     renameLabel: 'Novo nome',
     invalidName: 'Nome inválido',
+    intoItself: 'Não é possível mover uma pasta para dentro dela mesma.',
     moveToTrash: 'Mover para a lixeira',
     newFolder: 'Nova pasta',
     newDocument: 'Novo documento',

@@ -31,6 +31,7 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    storageError: 'Could not save your changes',
     deepLink: {
       unknownApp: 'App “{app}” does not exist',
       failed: 'Could not open the link',
@@ -257,6 +258,7 @@ export const en: Catalog = {
     rename: 'Rename…',
     renameLabel: 'New name',
     invalidName: 'Invalid name',
+    intoItself: 'A folder cannot be moved into itself.',
     moveToTrash: 'Move to Trash',
     newFolder: 'New Folder',
     newDocument: 'New Document',

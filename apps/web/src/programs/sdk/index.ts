@@ -16,3 +16,4 @@ export type { ClipboardState, FileClipboard } from './clipboard.ts';
 export { createFileClipboard, fileClipboard } from './clipboard.ts';
 export type { BuiltinWallpaper } from './wallpapers.ts';
 export { BUILTIN_WALLPAPERS, wallpaperPath } from './wallpapers.ts';
+export { isEditableTarget, isInsideDialog } from './dom.ts';

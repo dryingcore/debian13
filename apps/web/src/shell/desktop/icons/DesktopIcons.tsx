@@ -10,6 +10,7 @@ import {
   cellAt,
   ICONS_CONFIG,
   layoutIcons,
+  parseSavedIcons,
   type Cell,
 } from './desktop-icons-model.ts';
 import styles from './DesktopIcons.module.css';
@@ -53,7 +54,7 @@ export function DesktopIcons({ area }: { area: Rect }) {
   useEffect(() => {
     kernel.fs.readText(configPath).then(
       (text) => {
-        setSaved(JSON.parse(text) as Record<string, Cell>);
+        setSaved(parseSavedIcons(text));
       },
       () => undefined,
     );

@@ -9,7 +9,8 @@ import {
   type WritableStore,
 } from '@portfolio/kernel';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { importDroppedFiles, isValidName, pastePaths } from './operations.ts';
+import { createTrash } from '@portfolio/kernel';
+import { dropItems, importDroppedFiles, isValidName, pastePaths } from './operations.ts';
 
 const dir = { kind: 'directory', mtime: 0 } as const;
 
@@ -41,7 +42,7 @@ describe('pastePaths', () => {
   it('refuses to move a folder into itself without throwing', async () => {
     expect(await pastePaths(fs, { mode: 'cut', paths: ['/a'] }, '/a/b')).toEqual({
       done: [],
-      failed: [{ path: '/a', code: 'EINVAL' }],
+      failed: [{ path: '/a', code: 'EINVAL', reason: 'into-itself' }],
     });
   });
 
@@ -71,6 +72,17 @@ describe('importDroppedFiles', () => {
     expect(await fs.readText('/a/Área (2).txt')).toBe('2');
   });
 
+  it('never deletes a file imported by a concurrent drop of the same name', async () => {
+    const fs = makeFs();
+    const [a, b] = await Promise.all([
+      importDroppedFiles(fs, [new File(['A'], 'x.txt')], '/a'),
+      importDroppedFiles(fs, [new File(['B'], 'x.txt')], '/a'),
+    ]);
+    expect([...a.done, ...b.done].sort()).toEqual(['/a/x (2).txt', '/a/x.txt']);
+    expect([...a.failed, ...b.failed]).toEqual([]);
+    expect((await fs.readdir('/a')).map((e) => e.name).sort()).toEqual(['b', 'x (2).txt', 'x.txt']);
+  });
+
   it('reports ENOSPC and leaves no partial file', async () => {
     const store = createMemoryStore();
     const full: WritableStore = {
@@ -95,4 +107,56 @@ it('validates file names', () => {
   expect(isValidName('   ')).toBe(false);
   expect(isValidName('a/b')).toBe(false);
   expect(isValidName('..')).toBe(false);
+});
+
+describe('dropItems', () => {
+  it('sends items dropped on the Trash through the trash (restorable)', async () => {
+    const fs = makeFs();
+    await fs.writeFile('/a/x.txt', 'x');
+    const trash = createTrash({ fs, home: '/a' });
+    const result = await dropItems(
+      fs,
+      trash,
+      { paths: ['/a/x.txt'], files: [] },
+      trash.filesDir,
+      false,
+    );
+    expect(result.failed).toEqual([]);
+    expect((await trash.list()).map((i) => i.originalPath)).toEqual(['/a/x.txt']);
+  });
+
+  it('refuses computer files dropped on the Trash', async () => {
+    const fs = makeFs();
+    const trash = createTrash({ fs, home: '/a' });
+    const result = await dropItems(
+      fs,
+      trash,
+      { paths: null, files: [new File(['1'], 'y.txt')] },
+      trash.filesDir,
+      false,
+    );
+    expect(result).toEqual({ done: [], failed: [{ path: 'y.txt', code: 'EINVAL' }] });
+    expect(await trash.list()).toEqual([]);
+  });
+
+  it('moves or copies dragged items and imports computer files elsewhere', async () => {
+    const fs = makeFs();
+    await fs.writeFile('/a/x.txt', 'x');
+    const trash = createTrash({ fs, home: '/a' });
+    expect(
+      (await dropItems(fs, trash, { paths: ['/a/x.txt'], files: [] }, '/a/b', true)).done,
+    ).toEqual(['/a/b/x.txt']);
+    expect(await fs.exists('/a/x.txt')).toBe(true);
+    expect(
+      (
+        await dropItems(
+          fs,
+          trash,
+          { paths: null, files: [new File(['1'], 'y.txt')] },
+          '/a/b',
+          false,
+        )
+      ).done,
+    ).toEqual(['/a/b/y.txt']);
+  });
 });

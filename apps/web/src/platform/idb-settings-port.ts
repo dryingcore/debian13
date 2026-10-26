@@ -1,5 +1,5 @@
-import type { SettingsPort } from '@portfolio/kernel';
-import { DEFAULT_DB_NAME, openOsDb } from './idb.ts';
+import { VfsError, type SettingsPort } from '@portfolio/kernel';
+import { DEFAULT_DB_NAME, isQuotaError, openOsDb } from './idb.ts';
 
 const KEY = 'current';
 
@@ -8,7 +8,12 @@ export async function createIdbSettingsPort(dbName = DEFAULT_DB_NAME): Promise<S
   return {
     read: () => db.get('settings', KEY),
     async write(settings) {
-      await db.put('settings', settings, KEY);
+      try {
+        await db.put('settings', settings, KEY);
+      } catch (error) {
+        if (isQuotaError(error)) throw new VfsError('ENOSPC', 'settings');
+        throw error;
+      }
     },
     async clear() {
       await db.delete('settings', KEY);

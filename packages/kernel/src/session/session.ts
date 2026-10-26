@@ -31,7 +31,7 @@ export interface Session {
 export interface SessionDeps {
   bus: EventBus<KernelEvents>;
   initial: SessionState;
-  /** Runs before entering the desktop (persists `system.hasBooted`). */
+  /** Runs after entering the desktop (persists `system.hasBooted`); its failure is reported to the caller. */
   onLogin: () => Promise<void>;
   /** Ends every process (logout, shutdown, restart). */
   onTerminate: () => void;
@@ -57,8 +57,9 @@ export function createSession(deps: SessionDeps): Session {
     },
     login: async () => {
       if (current() !== 'login') return;
-      await deps.onLogin();
+      // Enter first: persisting the login is best effort and must never trap the visitor here.
       go('desktop');
+      await deps.onLogin();
     },
     lock: () => {
       when(['desktop'], () => {

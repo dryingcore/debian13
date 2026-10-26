@@ -44,3 +44,25 @@ export function cellAt(point: { x: number; y: number }, origin: { x: number; y: 
     row: Math.max(0, Math.floor((point.y - origin.y) / CELL_HEIGHT)),
   };
 }
+
+const isCell = (value: unknown): value is Cell =>
+  typeof value === 'object' &&
+  value !== null &&
+  Number.isInteger((value as Cell).col) &&
+  Number.isInteger((value as Cell).row) &&
+  (value as Cell).col >= 0 &&
+  (value as Cell).row >= 0;
+
+/** Reads ~/.config/desktop-icons.json defensively: invalid content yields no saved positions. */
+export function parseSavedIcons(text: string): Record<string, Cell> {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return {};
+  }
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return {};
+  return Object.fromEntries(
+    Object.entries(raw).filter((entry): entry is [string, Cell] => isCell(entry[1])),
+  );
+}
