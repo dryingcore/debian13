@@ -5,11 +5,13 @@ import { NotificationToasts } from '../common/NotificationToasts.tsx';
 import { useViewport } from '../common/useViewport.ts';
 import { WindowLayer } from '../windows/WindowLayer.tsx';
 import { Dock } from './dock/Dock.tsx';
+import { DesktopIcons } from './icons/DesktopIcons.tsx';
+import { Wallpaper } from './Wallpaper.tsx';
 import { dockReservedHeight } from './dock/dock-model.ts';
 import { TOPBAR_HEIGHT, TopBar } from './topbar/TopBar.tsx';
 import styles from './DesktopShell.module.css';
 
-/** GNOME desktop: top bar, windows and notifications (dock, icons and overview are added on top). */
+/** GNOME desktop: wallpaper, icons, windows, top bar, dock and notifications. */
 export function DesktopShell() {
   const viewport = useViewport();
   const dockSize = useSettings('dock', 'size');
@@ -28,6 +30,8 @@ export function DesktopShell() {
 
   return (
     <div className={styles.desktop} data-testid="desktop-shell">
+      <Wallpaper />
+      <DesktopIcons area={workArea} />
       <WindowLayer programs={programs} workArea={workArea} />
       <TopBar onActivities={() => undefined} />
       <Dock onShowApps={() => undefined} />

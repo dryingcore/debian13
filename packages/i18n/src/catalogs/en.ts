@@ -30,6 +30,17 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    desktop: {
+      label: 'Desktop',
+      newFolder: 'New Folder',
+      newDocument: 'New Document',
+      newFolderName: 'New Folder',
+      newDocumentName: 'New Document.txt',
+      changeBackground: 'Change Background…',
+      openTerminal: 'Open in Terminal',
+      open: 'Open',
+      moveToTrash: 'Move to Trash',
+    },
     dock: {
       label: 'Dock',
       showApps: 'Show Apps',

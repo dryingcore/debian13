@@ -1,0 +1,8 @@
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 70% 30%, #1d4a73 0%, #0f1e33 55%, #0a0f1a 100%) center /
+    cover no-repeat;
+  background-size: cover;
+  background-position: center;
+}

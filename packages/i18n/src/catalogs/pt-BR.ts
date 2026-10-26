@@ -28,6 +28,17 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    desktop: {
+      label: 'Área de trabalho',
+      newFolder: 'Nova pasta',
+      newDocument: 'Novo documento',
+      newFolderName: 'Nova pasta',
+      newDocumentName: 'Novo documento.txt',
+      changeBackground: 'Mudar plano de fundo…',
+      openTerminal: 'Abrir no terminal',
+      open: 'Abrir',
+      moveToTrash: 'Mover para a lixeira',
+    },
     dock: {
       label: 'Dock',
       showApps: 'Mostrar aplicativos',

@@ -1,0 +1,52 @@
+.desktop {
+  position: absolute;
+  outline: none;
+}
+
+.grid {
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+}
+
+.icon {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 96px;
+  padding: 6px 4px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  cursor: default;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.icon:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.selected,
+.selected:hover {
+  background: color-mix(in srgb, var(--accent-bg) 45%, transparent);
+}
+
+.label {
+  max-width: 100%;
+  font-size: 0.87em;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  overflow-wrap: anywhere;
+}
+
+.band {
+  position: absolute;
+  border: 1px solid var(--accent-bg);
+  background: color-mix(in srgb, var(--accent-bg) 20%, transparent);
+  pointer-events: none;
+}

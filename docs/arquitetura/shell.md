@@ -54,3 +54,9 @@ O `ProgramContext` de cada janela é montado por `buildProgramContext` (kernel +
 - clique: abre se estiver fechado, minimiza se estiver focado, senão traz a janela mais recente para frente;
 - menu de contexto: "Nova janela" (apps de múltiplas instâncias), "Fixar/Desafixar", "Fechar" (todas as janelas do app);
 - a área de trabalho desconta a altura da dock (`dockReservedHeight`), exceto com _intellihide_: nesse modo a dock some quando uma janela a sobrepõe e volta quando o ponteiro encosta na borda inferior.
+
+## Desktop: papel de parede e ícones
+
+- `Wallpaper` lê o arquivo do VFS (`resolveWallpaper`) e usa uma _object URL_. Valores `builtin:<id>` apontam para `~/Pictures/Wallpapers` (versão vertical da Ceratopsian no celular); arquivo inválido ou apagado volta ao padrão do Debian 13.
+- `DesktopIcons` mostra "Pasta pessoal", "Lixeira" (cheia quando há itens) e cada arquivo de `~/Desktop` (atalhos `.desktop` com nome localizado). Posições ficam em `~/.config/desktop-icons.json` e são preenchidas por `layoutIcons` (coluna a coluna).
+- Interações: clique seleciona (Ctrl/Shift soma), retângulo de seleção, duplo clique/Enter abre, arrastar move na grade, soltar sobre a Lixeira ou `Delete` envia para a lixeira; menu de contexto com "Nova pasta", "Novo documento" e, quando os apps existirem, "Mudar plano de fundo…" e "Abrir no terminal".
