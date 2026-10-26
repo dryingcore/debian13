@@ -30,3 +30,15 @@ stateDiagram-v2
 | Desligado   | `PoweredOffScreen` | Botão de energia que religa (volta ao boot)                            |
 
 No estado `desktop`, `useFormFactor()` decide entre `DesktopShell` (GNOME) e `PhoshShell` (celular, < 768 px).
+
+## Janelas
+
+`WindowLayer` renderiza as janelas na ordem de empilhamento do kernel e mantém a área de trabalho (`setWorkArea`) sincronizada com o espaço livre entre os painéis. Cada `WindowFrame`:
+
+- é um `role="dialog"` com `aria-label` igual ao título, e expõe `data-window-id`, `data-app-id`, `data-state` e `data-focused`;
+- tem barra de título no estilo libadwaita (título centralizado, minimizar / maximizar-restaurar / fechar) — duplo clique alterna maximizar;
+- **arraste sem re-render:** durante o gesto só o `transform` do elemento muda; o kernel recebe a posição final no `pointerup`. Ao chegar no topo ou nas laterais aparece a prévia (`SnapPreview`) e, ao soltar, a janela maximiza ou ocupa meia tela. Arrastar uma janela maximizada a restaura sob o cursor;
+- 8 alças de redimensionamento (`resizeRect`, com tamanho mínimo do manifesto), também aplicadas direto no estilo e gravadas no fim;
+- carrega o programa sob demanda (`manifest.load()` + `Suspense`) e o isola num _error boundary_: se o programa travar, aparece "O aplicativo X travou" com "Fechar" e "Reiniciar", e o resto do SO segue funcionando.
+
+O `ProgramContext` de cada janela é montado por `buildProgramContext` (kernel + id da janela + tradução + formato da tela).

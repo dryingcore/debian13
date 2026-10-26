@@ -1,0 +1,15 @@
+.loading {
+  width: 32px;
+  height: 32px;
+  margin: 64px auto;
+  border: 3px solid var(--borders);
+  border-top-color: var(--accent-bg);
+  border-radius: 50%;
+  animation: spin calc(0.8s / max(var(--motion-scale), 0.01)) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

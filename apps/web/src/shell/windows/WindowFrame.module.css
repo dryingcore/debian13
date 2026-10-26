@@ -1,0 +1,156 @@
+.frame {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-window);
+  background: var(--window-bg);
+  color: var(--window-fg);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.18),
+    0 16px 40px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  will-change: transform;
+  transition: box-shadow var(--duration);
+}
+
+.frame[data-focused='false'] {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.maximized {
+  border-radius: 0;
+}
+
+.minimized {
+  display: none;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 46px;
+  padding: 0 6px 0 12px;
+  background: var(--headerbar-bg);
+  color: var(--headerbar-fg);
+  border-bottom: 1px solid var(--headerbar-border);
+  cursor: default;
+  touch-action: none;
+}
+
+.appIcon {
+  display: flex;
+  width: 24px;
+}
+
+.title {
+  position: absolute;
+  left: 50%;
+  max-width: 50%;
+  margin: 0;
+  overflow: hidden;
+  font-size: 1em;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.frame[data-focused='false'] .title {
+  opacity: 0.55;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.control {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--shade);
+}
+
+.content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.handle {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+
+.handle[data-edge='n'],
+.handle[data-edge='s'] {
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.handle[data-edge='e'],
+.handle[data-edge='w'] {
+  top: 8px;
+  bottom: 8px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.handle[data-edge='n'] {
+  top: 0;
+}
+
+.handle[data-edge='s'] {
+  bottom: 0;
+}
+
+.handle[data-edge='e'] {
+  right: 0;
+}
+
+.handle[data-edge='w'] {
+  left: 0;
+}
+
+.handle[data-edge='ne'],
+.handle[data-edge='nw'],
+.handle[data-edge='se'],
+.handle[data-edge='sw'] {
+  width: 12px;
+  height: 12px;
+}
+
+.handle[data-edge='nw'] {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.handle[data-edge='se'] {
+  right: 0;
+  bottom: 0;
+  cursor: nwse-resize;
+}
+
+.handle[data-edge='ne'] {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.handle[data-edge='sw'] {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}

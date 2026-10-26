@@ -15,6 +15,17 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    window: {
+      minimize: 'Minimize',
+      maximize: 'Maximize',
+      restore: 'Restore',
+      close: 'Close',
+      loading: 'Loading…',
+      crashed: '{name} crashed',
+      crashedBody: 'The rest of the system keeps working.',
+      crashClose: 'Close',
+      crashRestart: 'Restart',
+    },
     session: {
       login: 'Log In',
       powerOn: 'Power On',

@@ -62,11 +62,11 @@ export interface Kernel {
   session: Session;
   user: UserIdentity;
   home: string;
-  launch(appId: string, args?: LaunchArgs): Promise<LaunchResult>;
-  openPath(path: string): Promise<LaunchResult>;
-  appsForPath(path: string): Promise<readonly AppManifest[]>;
-  closeWindow(windowId: string): void;
-  killAll(): void;
+  launch: (appId: string, args?: LaunchArgs) => Promise<LaunchResult>;
+  openPath: (path: string) => Promise<LaunchResult>;
+  appsForPath: (path: string) => Promise<readonly AppManifest[]>;
+  closeWindow: (windowId: string) => void;
+  killAll: () => void;
 }
 
 /** Composition root of the OS domain. One window per process. */

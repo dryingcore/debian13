@@ -13,6 +13,17 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    window: {
+      minimize: 'Minimizar',
+      maximize: 'Maximizar',
+      restore: 'Restaurar',
+      close: 'Fechar',
+      loading: 'Carregando…',
+      crashed: 'O aplicativo {name} travou',
+      crashedBody: 'O restante do sistema continua funcionando.',
+      crashClose: 'Fechar',
+      crashRestart: 'Reiniciar',
+    },
     session: {
       login: 'Entrar',
       powerOn: 'Ligar',
