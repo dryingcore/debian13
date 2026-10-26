@@ -47,3 +47,11 @@ Semântica do overlay:
 - `readdir` ordena por nome com ordenação numérica (`a2` antes de `a10`).
 - Renomear/copiar diretórios é recursivo; mover uma pasta para dentro dela mesma é `EINVAL`; destino existente é `EEXIST`.
 - Toda mutação emite `fs:changed` e avisa os `watch` do diretório pai.
+
+### Utilitários de arquivos
+
+| Export                                                        | Descrição                                                                                                                                                                               |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `uniqueName(fs, dir, name)`                                   | Nome livre no diretório: `relatório.md` → `relatório (2).md` → `relatório (3).md`                                                                                                       |
+| `createTrash({ fs, home })`                                   | Lixeira no layout freedesktop (`~/.local/share/Trash/{files,info}`, arquivos `.trashinfo`): `trash`, `list`, `restore` (recria pastas ausentes e evita sobrescrever), `remove`, `empty` |
+| `parseDesktopEntry(text)` / `desktopEntryName(entry, locale)` | Lê atalhos `.desktop` (`Type=Application\|Link`, `Name[pt_BR]`, `Icon`, `Exec=app:<id>`, `URL=file:///…`)                                                                               |

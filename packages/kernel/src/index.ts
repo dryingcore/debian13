@@ -50,3 +50,8 @@ export type { WindowManager, WindowManagerDeps } from './windows/window-manager.
 export { createWindowManager } from './windows/window-manager.ts';
 export type { FileSystem, OverlayFsDeps } from './vfs/overlay-fs.ts';
 export { createOverlayFs } from './vfs/overlay-fs.ts';
+export { uniqueName } from './vfs/naming.ts';
+export type { Trash, TrashDeps, TrashItem } from './vfs/trash.ts';
+export { createTrash } from './vfs/trash.ts';
+export type { DesktopEntry } from './vfs/desktop-entry.ts';
+export { desktopEntryName, parseDesktopEntry } from './vfs/desktop-entry.ts';
