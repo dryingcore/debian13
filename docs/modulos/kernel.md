@@ -79,3 +79,26 @@ Semântica do overlay:
 | `createSettingsStore({ port, bus, defaults })`     | `load`, `get`, `set` (valida; lança `SettingsValidationError`), `reset`; emite `settings:changed`                                            |
 | `parseSettings(raw, defaults)`                     | Recupera dados persistidos **chave por chave**: valor inválido ou ausente volta ao padrão, chaves desconhecidas são descartadas, nunca lança |
 | `type SettingsPort` / `createMemorySettingsPort()` | Port de persistência (IndexedDB em produção, memória em testes)                                                                              |
+
+## Processos, sessão e notificações
+
+| Export                                                        | Descrição                                                                                                                                                     |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createProcessManager({ registry, bus })`                     | `spawn(appId, args)` (PIDs a partir de 1000), `kill`, `findByApp`, `list`                                                                                     |
+| `initialSessionState({ bootSkip, bootAnimation, hasBooted })` | `?boot=skip` → `desktop`; `always` → `booting`; `never` → `login`; `first-visit` → `booting` só na primeira visita                                            |
+| `createSession({ bus, initial, onLogin, onTerminate })`       | Máquina de estados `booting → login → desktop ⇄ locked`, `off`; `logout`/`shutdown`/`restart` encerram todos os processos; transições inválidas são ignoradas |
+| `createNotificationCenter({ bus })`                           | `post` (mais recentes primeiro, máximo 50), `dismiss`, `markAllRead`, `clear`                                                                                 |
+
+## Composição (`createKernel`)
+
+`createKernel(deps)` monta todos os módulos e devolve o `Kernel`:
+
+- `launch(appId, args?)` — apps `singleInstance` já abertos só ganham foco (`reused: true`); os demais criam processo + janela (uma janela por processo).
+- `openPath(path)` — abre com o app padrão do MIME (`inode/directory` → Arquivos); sem app associado → `VfsError('EINVAL')`.
+- `appsForPath(path)` — apps capazes de abrir o arquivo ("Abrir com…").
+- `closeWindow(windowId)` — fecha a janela e encerra o processo.
+- `killAll()` — usado ao sair, desligar e reiniciar.
+
+`ProgramContextBase` é a parte do kernel que um programa recebe (fs, lixeira, abrir apps/arquivos, notificar, configurações, controlar a própria janela). A camada web acrescenta tradução, idioma e formato (desktop/mobile).
+
+`deps` recebe os **ports** (`ReadonlyLayer`, `WritableStore`, `SettingsPort`) — o kernel nunca sabe se está em IndexedDB ou em memória.

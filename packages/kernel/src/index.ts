@@ -64,3 +64,24 @@ export {
   createMemorySettingsPort,
   createSettingsStore,
 } from './settings/settings-store.ts';
+export type {
+  LaunchArgs,
+  Process,
+  ProcessManager,
+  ProcessesState,
+} from './processes/process-manager.ts';
+export { createProcessManager } from './processes/process-manager.ts';
+export type { BootAnimation, Session, SessionDeps } from './session/session.ts';
+export { createSession, initialSessionState } from './session/session.ts';
+export type {
+  Notification,
+  NotificationCenter,
+  NotificationInput,
+} from './notifications/notification-center.ts';
+export {
+  MAX_NOTIFICATIONS,
+  createNotificationCenter,
+} from './notifications/notification-center.ts';
+export type { Kernel, KernelDeps, LaunchResult, UserIdentity } from './kernel.ts';
+export { createKernel } from './kernel.ts';
+export type { ProgramContextBase } from './program.ts';
