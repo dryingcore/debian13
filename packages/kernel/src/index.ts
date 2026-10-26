@@ -48,3 +48,5 @@ export {
 } from './windows/geometry.ts';
 export type { WindowManager, WindowManagerDeps } from './windows/window-manager.ts';
 export { createWindowManager } from './windows/window-manager.ts';
+export type { FileSystem, OverlayFsDeps } from './vfs/overlay-fs.ts';
+export { createOverlayFs } from './vfs/overlay-fs.ts';

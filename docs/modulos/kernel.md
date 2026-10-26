@@ -29,3 +29,21 @@ Arquitetura e fluxos: [../arquitetura/kernel.md](../arquitetura/kernel.md).
 | `tiledRect(side, area)`, `fitSize(size, min, area)`, `cascadePosition(existing, size, area)` | Geometria pura usada pelo gerenciador e pelo shell                                                                                                                                                                                                             |
 
 Regras: `bounds` é sempre o retângulo efetivo (maximizada = área de trabalho); `restoreBounds` guarda para onde voltar. Minimizar lembra o estado anterior (`stateBeforeMinimize`). Ao mudar a área de trabalho (`setWorkArea`, ex.: janela do navegador encolheu), todas as janelas são reajustadas para continuar alcançáveis.
+
+## Sistema de arquivos (`vfs/`)
+
+| Export                                                                                     | Descrição                                                                                                                         |
+| ------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| `normalize`, `join`, `dirname`, `basename`, `extname`, `isSameOrDescendant`, `resolvePath` | Caminhos POSIX absolutos, sempre em **NFC** (um nome decomposto vindo do macOS é o mesmo arquivo)                                 |
+| `VfsError` / `isVfsError(e, code?)`                                                        | Erros com códigos POSIX: `ENOENT`, `EEXIST`, `ENOTDIR`, `EISDIR`, `ENOTEMPTY`, `EROFS`, `EINVAL`, `ENOSPC`                        |
+| `createBaseLayer(manifest, fetchBytes)`                                                    | Camada **somente leitura** a partir do manifesto do disco base; arquivos `inline` ou por `url` (com cache)                        |
+| `createMemoryStore()`                                                                      | Implementação em memória do port `WritableStore` (testes e fallback)                                                              |
+| `createOverlayFs({ base, store, bus })`                                                    | `FileSystem`: `stat`, `exists`, `readdir`, `readFile`, `readText`, `writeFile`, `mkdir`, `rm`, `rename`, `copy`, `watch`, `reset` |
+
+Semântica do overlay:
+
+- Escrever sobre um arquivo do disco base grava uma cópia na camada do usuário (_copy-up_).
+- Apagar algo do disco base grava um _whiteout_ que o esconde; `reset()` apaga a camada do usuário e tudo volta ao original.
+- `readdir` ordena por nome com ordenação numérica (`a2` antes de `a10`).
+- Renomear/copiar diretórios é recursivo; mover uma pasta para dentro dela mesma é `EINVAL`; destino existente é `EEXIST`.
+- Toda mutação emite `fs:changed` e avisa os `watch` do diretório pai.
