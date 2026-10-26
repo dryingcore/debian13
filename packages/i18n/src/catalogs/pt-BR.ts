@@ -1,6 +1,7 @@
 export const ptBR = {
   apps: {
     files: { name: 'Arquivos' },
+    settings: { name: 'Configurações' },
   },
   vfs: {
     errors: {
@@ -130,6 +131,80 @@ export const ptBR = {
     },
   },
   settings: {
+    title: 'Configurações',
+    back: 'Voltar',
+    on: 'Ligado',
+    off: 'Desligado',
+    appearance: {
+      style: 'Estilo',
+      light: 'Claro',
+      dark: 'Escuro',
+      auto: 'Automático',
+      accent: 'Cor de destaque',
+      background: 'Plano de fundo',
+      chooseImage: 'Escolher imagem…',
+      noImages: 'Nenhuma imagem em Imagens.',
+      wallpapers: {
+        ceratopsian: 'Ceratopsian (Debian 13)',
+        emerald: 'Emerald (Debian 12)',
+        homeworld: 'Homeworld (Debian 11)',
+      },
+    },
+    accents: {
+      debian: 'Vermelho Debian',
+      blue: 'Azul',
+      teal: 'Verde-azulado',
+      green: 'Verde',
+      yellow: 'Amarelo',
+      orange: 'Laranja',
+      purple: 'Roxo',
+      pink: 'Rosa',
+      slate: 'Ardósia',
+    },
+    dock: {
+      size: 'Tamanho dos ícones',
+      small: 'Pequeno',
+      medium: 'Médio',
+      large: 'Grande',
+      intellihide: 'Ocultar automaticamente',
+      intellihideHint: 'A dock some quando uma janela a cobre.',
+    },
+    region: {
+      language: 'Idioma',
+      languageHint: 'Interface e conteúdo do portfólio',
+    },
+    accessibility: {
+      reduceMotion: 'Reduzir animações',
+      reduceMotionSystem: 'Seguir o sistema',
+      largeText: 'Texto grande',
+    },
+    sound: {
+      volume: 'Volume',
+      mute: 'Sem som',
+    },
+    system: {
+      bootAnimation: 'Animação de inicialização',
+      bootFirstVisit: 'Somente na primeira visita',
+      bootAlways: 'Sempre',
+      bootNever: 'Nunca',
+      about: 'Sobre',
+      osName: 'Nome do sistema',
+      gnomeVersion: 'Versão do GNOME',
+      processor: 'Processador',
+      cores: { one: '{count} núcleo', other: '{count} núcleos' },
+      memory: 'Memória',
+      screen: 'Tela',
+      browser: 'Navegador',
+      otherBrowser: 'Outro',
+      portfolioVersion: 'Versão do portfólio',
+    },
+    privacy: {
+      reset: 'Restaurar padrões',
+      resetHint: 'Apaga arquivos criados, configurações e o histórico de boot deste navegador.',
+      resetConfirm: 'Restaurar os padrões?',
+      resetBody:
+        'Tudo o que você criou ou alterou neste navegador será apagado. O conteúdo original do portfólio volta.',
+    },
     pages: {
       appearance: 'Aparência',
       dock: 'Dock',

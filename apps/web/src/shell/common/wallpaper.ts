@@ -1,20 +1,9 @@
 import { mimeTypeOf, type FileSystem } from '@portfolio/kernel';
-import type { FormFactor } from '../../programs/sdk/index.ts';
+import { wallpaperPath, type FormFactor } from '../../programs/sdk/index.ts';
 
-const BUILTIN = ['ceratopsian', 'emerald', 'homeworld'] as const;
-export type BuiltinWallpaper = (typeof BUILTIN)[number];
-export const BUILTIN_WALLPAPERS: readonly BuiltinWallpaper[] = BUILTIN;
+export { wallpaperPath };
 
 const DEFAULT = 'builtin:ceratopsian';
-
-/** VFS path of a wallpaper setting value (`builtin:<id>` or an absolute path). */
-export function wallpaperPath(value: string, formFactor: FormFactor, home: string): string {
-  if (value.startsWith('/')) return value;
-  const id = value.startsWith('builtin:') ? value.slice('builtin:'.length) : '';
-  const builtin = (BUILTIN as readonly string[]).includes(id) ? id : 'ceratopsian';
-  const size = builtin === 'ceratopsian' && formFactor === 'mobile' ? '1080x2160' : '1920x1080';
-  return `${home}/Pictures/Wallpapers/${builtin}-${size}.svg`;
-}
 
 /**
  * Reads the wallpaper from the VFS and returns an object URL (the caller revokes it).

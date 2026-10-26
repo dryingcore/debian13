@@ -6,6 +6,7 @@ import {
   type Stat,
   type VfsError,
 } from '@portfolio/kernel';
+import { mimeTypeOf } from '@portfolio/kernel';
 import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import type { ProgramContext } from './types.ts';
@@ -55,4 +56,29 @@ export function useDirectory(ctx: Pick<ProgramContext, 'fs'>, path: string): Dir
   }, [ctx.fs, path]);
 
   return { entries: state.entries, error: state.error, loading: state.path !== path };
+}
+
+/** Object URL for a VFS file (revoked on change/unmount); `null` while loading or when missing. */
+export function useFileUrl(ctx: Pick<ProgramContext, 'fs'>, path: string | null): string | null {
+  const [state, setState] = useState<{ path: string; url: string } | null>(null);
+
+  useEffect(() => {
+    if (!path) return;
+    let active = true;
+    let url = '';
+    ctx.fs.readFile(path).then(
+      (bytes) => {
+        if (!active) return;
+        url = URL.createObjectURL(new Blob([bytes.slice()], { type: mimeTypeOf(path, 'file') }));
+        setState({ path, url });
+      },
+      () => undefined,
+    );
+    return () => {
+      active = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [ctx.fs, path]);
+
+  return state && state.path === path ? state.url : null;
 }

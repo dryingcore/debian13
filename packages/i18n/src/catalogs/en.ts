@@ -3,6 +3,7 @@ import type { Catalog } from '../translator.ts';
 export const en: Catalog = {
   apps: {
     files: { name: 'Files' },
+    settings: { name: 'Settings' },
   },
   vfs: {
     errors: {
@@ -132,6 +133,80 @@ export const en: Catalog = {
     },
   },
   settings: {
+    title: 'Settings',
+    back: 'Back',
+    on: 'On',
+    off: 'Off',
+    appearance: {
+      style: 'Style',
+      light: 'Light',
+      dark: 'Dark',
+      auto: 'Automatic',
+      accent: 'Accent Color',
+      background: 'Background',
+      chooseImage: 'Choose Image…',
+      noImages: 'No images in Pictures.',
+      wallpapers: {
+        ceratopsian: 'Ceratopsian (Debian 13)',
+        emerald: 'Emerald (Debian 12)',
+        homeworld: 'Homeworld (Debian 11)',
+      },
+    },
+    accents: {
+      debian: 'Debian Red',
+      blue: 'Blue',
+      teal: 'Teal',
+      green: 'Green',
+      yellow: 'Yellow',
+      orange: 'Orange',
+      purple: 'Purple',
+      pink: 'Pink',
+      slate: 'Slate',
+    },
+    dock: {
+      size: 'Icon Size',
+      small: 'Small',
+      medium: 'Medium',
+      large: 'Large',
+      intellihide: 'Automatically Hide',
+      intellihideHint: 'The dock hides when a window covers it.',
+    },
+    region: {
+      language: 'Language',
+      languageHint: 'Interface and portfolio content',
+    },
+    accessibility: {
+      reduceMotion: 'Reduce Animations',
+      reduceMotionSystem: 'Follow system',
+      largeText: 'Large Text',
+    },
+    sound: {
+      volume: 'Volume',
+      mute: 'Mute',
+    },
+    system: {
+      bootAnimation: 'Boot Animation',
+      bootFirstVisit: 'First visit only',
+      bootAlways: 'Always',
+      bootNever: 'Never',
+      about: 'About',
+      osName: 'OS Name',
+      gnomeVersion: 'GNOME Version',
+      processor: 'Processor',
+      cores: { one: '{count} core', other: '{count} cores' },
+      memory: 'Memory',
+      screen: 'Display',
+      browser: 'Browser',
+      otherBrowser: 'Other',
+      portfolioVersion: 'Portfolio Version',
+    },
+    privacy: {
+      reset: 'Restore Defaults',
+      resetHint: 'Erases created files, settings and boot history in this browser.',
+      resetConfirm: 'Restore defaults?',
+      resetBody:
+        'Everything you created or changed in this browser will be erased. The original portfolio content comes back.',
+    },
     pages: {
       appearance: 'Appearance',
       dock: 'Dock',
