@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "paths": {
+      "@portfolio/kernel": ["./packages/kernel/src/index.ts"],
+      "@portfolio/ui": ["./packages/ui/src/index.ts"],
+      "@portfolio/i18n": ["./packages/i18n/src/index.ts"]
+    }
+  },
+  "include": ["**/*.ts"]
+}
