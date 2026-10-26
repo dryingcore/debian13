@@ -1,4 +1,29 @@
-/** GNOME desktop shell (top bar, dock, windows). Filled in by later tasks. */
+import { useMemo } from 'react';
+import { programs } from '../../programs/catalog/index.ts';
+import { NotificationToasts } from '../common/NotificationToasts.tsx';
+import { useViewport } from '../common/useViewport.ts';
+import { WindowLayer } from '../windows/WindowLayer.tsx';
+import { TOPBAR_HEIGHT, TopBar } from './topbar/TopBar.tsx';
+import styles from './DesktopShell.module.css';
+
+/** GNOME desktop: top bar, windows and notifications (dock, icons and overview are added on top). */
 export function DesktopShell() {
-  return <div data-testid="desktop-shell" />;
+  const viewport = useViewport();
+  const workArea = useMemo(
+    () => ({
+      x: 0,
+      y: TOPBAR_HEIGHT,
+      width: viewport.width,
+      height: viewport.height - TOPBAR_HEIGHT,
+    }),
+    [viewport.width, viewport.height],
+  );
+
+  return (
+    <div className={styles.desktop} data-testid="desktop-shell">
+      <WindowLayer programs={programs} workArea={workArea} />
+      <TopBar onActivities={() => undefined} />
+      <NotificationToasts />
+    </div>
+  );
 }

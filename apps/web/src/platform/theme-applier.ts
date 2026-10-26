@@ -16,6 +16,13 @@ function useMediaQuery(query: string): boolean {
   );
 }
 
+/** The theme actually shown (resolves `auto` with the OS preference). */
+export function useEffectiveTheme(): 'light' | 'dark' {
+  const theme = useSettings('appearance', 'theme');
+  const prefersDark = useMediaQuery('(prefers-color-scheme: dark)');
+  return theme === 'auto' ? (prefersDark ? 'dark' : 'light') : theme;
+}
+
 /** Mirrors appearance/accessibility/locale settings onto <html>. */
 export function useThemeApplier(): void {
   const theme = useSettings('appearance', 'theme');

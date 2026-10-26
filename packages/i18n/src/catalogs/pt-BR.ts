@@ -28,6 +28,37 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    topbar: {
+      activities: 'Atividades',
+      systemMenu: 'Menu do sistema',
+      calendar: 'Calendário e notificações',
+    },
+    calendar: {
+      previous: 'Mês anterior',
+      next: 'Próximo mês',
+      noNotifications: 'Nenhuma notificação',
+      clear: 'Limpar',
+    },
+    notifications: {
+      dismiss: 'Dispensar',
+    },
+    quickSettings: {
+      volume: 'Volume',
+      mute: 'Silenciar',
+      unmute: 'Ativar som',
+      darkStyle: 'Estilo escuro',
+      language: 'Idioma',
+      languageName: 'Português',
+      settings: 'Configurações',
+      network: 'Wi-Fi',
+    },
+    power: {
+      menu: 'Desligar / Sair',
+      lock: 'Bloquear',
+      logout: 'Sair',
+      restart: 'Reiniciar',
+      shutdown: 'Desligar',
+    },
     window: {
       minimize: 'Minimizar',
       maximize: 'Maximizar',

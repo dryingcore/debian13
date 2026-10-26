@@ -1,0 +1,70 @@
+.quick {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(360px, calc(100vw - 24px));
+  padding: 6px;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 9999px;
+  background: var(--shade);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pill:hover {
+  filter: brightness(1.08);
+}
+
+.active {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+.pillText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.pillText small {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.round {
+  border-radius: 50%;
+  background: var(--shade);
+}

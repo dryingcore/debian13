@@ -30,6 +30,37 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    topbar: {
+      activities: 'Activities',
+      systemMenu: 'System menu',
+      calendar: 'Calendar and notifications',
+    },
+    calendar: {
+      previous: 'Previous month',
+      next: 'Next month',
+      noNotifications: 'No notifications',
+      clear: 'Clear',
+    },
+    notifications: {
+      dismiss: 'Dismiss',
+    },
+    quickSettings: {
+      volume: 'Volume',
+      mute: 'Mute',
+      unmute: 'Unmute',
+      darkStyle: 'Dark Style',
+      language: 'Language',
+      languageName: 'English',
+      settings: 'Settings',
+      network: 'Wi-Fi',
+    },
+    power: {
+      menu: 'Power Off / Log Out',
+      lock: 'Lock',
+      logout: 'Log Out',
+      restart: 'Restart',
+      shutdown: 'Power Off',
+    },
     window: {
       minimize: 'Minimize',
       maximize: 'Maximize',

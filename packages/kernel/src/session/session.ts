@@ -18,14 +18,14 @@ export function initialSessionState(input: {
 
 export interface Session {
   store: StoreApi<{ state: SessionState }>;
-  finishBoot(): void;
-  login(): Promise<void>;
-  lock(): void;
-  unlock(): void;
-  logout(): void;
-  shutdown(): void;
-  powerOn(): void;
-  restart(): void;
+  finishBoot: () => void;
+  login: () => Promise<void>;
+  lock: () => void;
+  unlock: () => void;
+  logout: () => void;
+  shutdown: () => void;
+  powerOn: () => void;
+  restart: () => void;
 }
 
 export interface SessionDeps {
@@ -55,7 +55,7 @@ export function createSession(deps: SessionDeps): Session {
         go('login');
       });
     },
-    async login() {
+    login: async () => {
       if (current() !== 'login') return;
       await deps.onLogin();
       go('desktop');

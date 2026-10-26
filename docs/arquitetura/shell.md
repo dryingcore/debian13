@@ -42,3 +42,7 @@ No estado `desktop`, `useFormFactor()` decide entre `DesktopShell` (GNOME) e `Ph
 - carrega o programa sob demanda (`manifest.load()` + `Suspense`) e o isola num _error boundary_: se o programa travar, aparece "O aplicativo X travou" com "Fechar" e "Reiniciar", e o resto do SO segue funcionando.
 
 O `ProgramContext` de cada janela é montado por `buildProgramContext` (kernel + id da janela + tradução + formato da tela).
+
+## Barra superior
+
+`TopBar` (32 px, sempre escura) tem três áreas: "Atividades" + nome do app focado; relógio que abre o calendário com a central de notificações; e o menu do sistema (configurações rápidas). As configurações rápidas alteram as Configurações do kernel diretamente (volume/mudo, estilo escuro, idioma) e trazem o menu de energia (Bloquear, Sair, Reiniciar, Desligar → `kernel.session`). Novas notificações aparecem por 5 s como banners (`NotificationToasts`) e ficam listadas no calendário.
