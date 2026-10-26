@@ -29,6 +29,10 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    deepLink: {
+      unknownApp: 'O aplicativo “{app}” não existe',
+      failed: 'Não foi possível abrir o link',
+    },
     phosh: {
       unlock: 'Desbloquear',
       swipeHint: 'Deslize para cima para desbloquear',

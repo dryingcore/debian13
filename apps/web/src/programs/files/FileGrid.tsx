@@ -7,6 +7,8 @@ import styles from './FileGrid.module.css';
 
 export interface FileViewProps {
   ctx: ProgramContext;
+  /** Accessible name of the listbox (current folder). */
+  label: string;
   entries: readonly Stat[];
   selected: ReadonlySet<string>;
   cutPaths: ReadonlySet<string>;
@@ -39,9 +41,9 @@ export function ItemName({
 }
 
 export function FileGrid(props: FileViewProps) {
-  const { ctx, entries, selected, cutPaths, handlers } = props;
+  const { ctx, label, entries, selected, cutPaths, handlers } = props;
   return (
-    <div className={styles.grid} role="listbox" aria-multiselectable="true">
+    <div className={styles.grid} role="listbox" aria-multiselectable="true" aria-label={label}>
       {entries.map((stat) => (
         <div
           key={stat.path}

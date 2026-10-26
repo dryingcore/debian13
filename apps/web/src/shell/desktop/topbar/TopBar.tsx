@@ -40,7 +40,8 @@ export function TopBar({ onActivities }: { onActivities: () => void }) {
         ref={setCalendarAnchor}
         type="button"
         className={styles.item}
-        aria-label={t('shell.topbar.calendar')}
+        title={t('shell.topbar.calendar')}
+        aria-haspopup="dialog"
         aria-expanded={open === 'calendar'}
         onClick={() => {
           setOpen(open === 'calendar' ? null : 'calendar');

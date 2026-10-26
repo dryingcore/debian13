@@ -6,13 +6,14 @@ export GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 
 DEV := $(COMPOSE) -f compose.yaml -f compose.dev.yaml
 PROD := $(COMPOSE) -f compose.yaml -f compose.prod.yaml
-TOOLS := $(COMPOSE) -f compose.yaml --profile tools run --rm tools
+TOOLS_COMPOSE := $(COMPOSE) -f compose.yaml --profile tools
+TOOLS := $(TOOLS_COMPOSE) run --rm tools
 E2E := $(COMPOSE) -p debian-os-e2e -f compose.yaml -f compose.prod.yaml -f compose.test.yaml
 export HOST_UID := $(shell id -u)
 export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
-.PHONY: help dev up down logs test lint e2e trust vendor-assets
+.PHONY: help dev up down logs tools-image test lint e2e trust vendor-assets
 
 help: ## List available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
@@ -30,10 +31,13 @@ down: ## Stop every environment
 logs: ## Follow logs of the running stack
 	$(PROD) logs -f
 
-test: ## Run unit tests (TypeScript) in Docker
+tools-image:
+	$(TOOLS_COMPOSE) build tools
+
+test: tools-image ## Run unit tests (TypeScript) in Docker
 	$(TOOLS) pnpm test
 
-lint: ## Run ESLint, Prettier check and type checking in Docker
+lint: tools-image ## Run ESLint, Prettier check and type checking in Docker
 	$(TOOLS) pnpm lint
 
 e2e: ## Run Playwright end-to-end tests against the production build

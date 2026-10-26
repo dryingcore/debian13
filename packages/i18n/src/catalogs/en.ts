@@ -31,6 +31,10 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    deepLink: {
+      unknownApp: 'App “{app}” does not exist',
+      failed: 'Could not open the link',
+    },
     phosh: {
       unlock: 'Unlock',
       swipeHint: 'Swipe up to unlock',

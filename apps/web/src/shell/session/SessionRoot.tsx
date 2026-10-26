@@ -9,6 +9,7 @@ import { LockScreen } from './LockScreen.tsx';
 import { LoginScreen } from './LoginScreen.tsx';
 import { PlymouthScreen } from './PlymouthScreen.tsx';
 import { PoweredOffScreen } from './PoweredOffScreen.tsx';
+import { useDeepLink } from './useDeepLink.ts';
 
 function BootSequence() {
   const kernel = useKernel();
@@ -33,6 +34,7 @@ export function SessionRoot() {
     (s) => s.state,
   );
   const formFactor = useFormFactor();
+  useDeepLink();
 
   return (
     <div data-testid="session-root" data-session-state={state}>

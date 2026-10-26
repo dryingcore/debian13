@@ -60,7 +60,12 @@ export function TrashView({ ctx }: { ctx: ProgramContext }) {
       {items.length === 0 ? (
         <p className={styles.empty}>{ctx.t('files.trashEmpty')}</p>
       ) : (
-        <div role="listbox" aria-multiselectable="true" className={styles.list}>
+        <div
+          role="listbox"
+          aria-multiselectable="true"
+          aria-label={ctx.t('xdg.Trash')}
+          className={styles.list}
+        >
           {items.map((item) => (
             <div
               key={item.name}

@@ -6,10 +6,10 @@ import { itemProps } from './item-props.ts';
 import styles from './FileList.module.css';
 
 export function FileList(props: FileViewProps) {
-  const { ctx, entries, selected, cutPaths, handlers } = props;
+  const { ctx, label, entries, selected, cutPaths, handlers } = props;
   const date = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'short', timeStyle: 'short' });
   return (
-    <div className={styles.list} role="listbox" aria-multiselectable="true">
+    <div className={styles.list} role="listbox" aria-multiselectable="true" aria-label={label}>
       <div className={styles.head} aria-hidden="true">
         <span>{ctx.t('files.columnName')}</span>
         <span>{ctx.t('files.columnSize')}</span>

@@ -50,7 +50,9 @@ export function ProgramHost(props: {
       }}
     >
       <Suspense
-        fallback={<div className={styles.loading} aria-label={t('shell.window.loading')} />}
+        fallback={
+          <div className={styles.loading} role="status" aria-label={t('shell.window.loading')} />
+        }
       >
         <LoadedProgram manifest={manifest} ctx={ctx} />
       </Suspense>

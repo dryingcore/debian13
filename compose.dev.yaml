@@ -28,3 +28,4 @@ services:
       - /repo/packages/ui/node_modules
       - /repo/packages/content/node_modules
       - /repo/tooling/node_modules
+      - /repo/e2e/node_modules

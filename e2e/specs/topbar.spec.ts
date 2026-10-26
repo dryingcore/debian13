@@ -29,7 +29,7 @@ test.describe('top bar @desktop', () => {
   test('shows the calendar with today highlighted', async ({ os, page }) => {
     await os.goto();
     await os.waitForDesktop();
-    await page.getByRole('button', { name: 'Calendário e notificações' }).click();
+    await page.getByTitle('Calendário e notificações').click();
     await expect(page.locator('td[aria-current="date"]')).toHaveText(String(new Date().getDate()));
   });
 });

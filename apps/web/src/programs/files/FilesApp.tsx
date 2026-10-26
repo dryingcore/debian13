@@ -375,6 +375,7 @@ const FilesApp: ProgramComponent = ({ ctx }) => {
           ) : (
             <View
               ctx={ctx}
+              label={title}
               entries={visible}
               selected={selected}
               cutPaths={cutPaths}
