@@ -1,4 +1,23 @@
-# End-to-end tests against the production build. `make e2e` (services added in Task 16).
+# End-to-end tests against the production build: `make e2e`.
+# Use with compose.yaml + compose.prod.yaml and a separate project name (no host ports are published).
 services:
   caddy:
-    ports: []
+    environment:
+      CADDY_MODE: static
+
+  e2e:
+    build:
+      context: .
+      dockerfile: infra/docker/e2e.Dockerfile
+      network: ${DOCKER_NETWORK:-default}
+    # Browsers resolve *.localhost to loopback, so the runner shares Caddy's network namespace.
+    network_mode: 'service:caddy'
+    ipc: host
+    environment:
+      CI: ${CI:-}
+      HOST_OWNER: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    depends_on:
+      caddy:
+        condition: service_healthy
+    volumes:
+      - ./e2e/artifacts:/repo/e2e/artifacts

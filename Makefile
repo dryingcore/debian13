@@ -7,6 +7,9 @@ export GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo dev)
 DEV := $(COMPOSE) -f compose.yaml -f compose.dev.yaml
 PROD := $(COMPOSE) -f compose.yaml -f compose.prod.yaml
 TOOLS := $(COMPOSE) -f compose.yaml --profile tools run --rm tools
+E2E := $(COMPOSE) -p debian-os-e2e -f compose.yaml -f compose.prod.yaml -f compose.test.yaml
+export HOST_UID := $(shell id -u)
+export HOST_GID := $(shell id -g)
 
 .DEFAULT_GOAL := help
 .PHONY: help dev up down logs test lint e2e trust vendor-assets
@@ -32,6 +35,12 @@ test: ## Run unit tests (TypeScript) in Docker
 
 lint: ## Run ESLint, Prettier check and type checking in Docker
 	$(TOOLS) pnpm lint
+
+e2e: ## Run Playwright end-to-end tests against the production build
+	@mkdir -p e2e/artifacts
+	$(E2E) up -d --build caddy
+	$(E2E) build e2e
+	$(E2E) run --rm e2e $(E2E_ARGS); status=$$?; $(E2E) down --remove-orphans; exit $$status
 
 trust: ## Export Caddy's local CA so the browser trusts https://os.localhost
 	@id=$$($(PROD) ps -q caddy || $(DEV) ps -q caddy); \
