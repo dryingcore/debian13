@@ -16,6 +16,10 @@ export const en: Catalog = {
   },
   shell: {
     welcome: 'Welcome, {name}',
+    storageUnavailable: {
+      title: 'Storage unavailable',
+      body: 'Your browser blocked local storage. Changes will not be saved.',
+    },
   },
   files: {
     itemCount: { one: '{count} item', other: '{count} items' },
