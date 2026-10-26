@@ -1,6 +1,21 @@
 import type { Catalog } from '../translator.ts';
 
 export const en: Catalog = {
+  apps: {
+    files: { name: 'Files' },
+  },
+  vfs: {
+    errors: {
+      ENOENT: 'No such file or folder.',
+      EEXIST: 'An item with that name already exists.',
+      ENOTDIR: 'Not a folder.',
+      EISDIR: 'It is a folder.',
+      ENOTEMPTY: 'The folder is not empty.',
+      EROFS: 'Read-only.',
+      EINVAL: 'Invalid operation.',
+      ENOSPC: 'Not enough space in the browser.',
+    },
+  },
   common: {
     ok: 'OK',
     cancel: 'Cancel',
@@ -43,5 +58,20 @@ export const en: Catalog = {
   },
   files: {
     itemCount: { one: '{count} item', other: '{count} items' },
+    back: 'Back',
+    forward: 'Forward',
+    up: 'Parent folder',
+    search: 'Search in this folder',
+    gridView: 'Grid view',
+    listView: 'List view',
+    empty: 'Folder is empty',
+    noResults: 'No results',
+    computer: 'Computer',
+    places: 'Places',
+    columnName: 'Name',
+    columnSize: 'Size',
+    columnModified: 'Modified',
+    showPlaces: 'Show places',
+    openFailed: 'Could not open “{name}”',
   },
 };

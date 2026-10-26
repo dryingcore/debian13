@@ -1,0 +1,47 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--view-bg);
+  color: var(--view-fg);
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--borders);
+  background: var(--headerbar-bg);
+}
+
+.search {
+  flex: 1;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}
+
+.status {
+  margin: 64px 24px;
+  color: var(--dim-fg);
+  text-align: center;
+}
+
+.footer {
+  flex: none;
+  padding: 4px 12px;
+  border-top: 1px solid var(--borders);
+  color: var(--dim-fg);
+  font-size: 0.87em;
+}

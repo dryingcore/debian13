@@ -1,4 +1,19 @@
 export const ptBR = {
+  apps: {
+    files: { name: 'Arquivos' },
+  },
+  vfs: {
+    errors: {
+      ENOENT: 'O arquivo ou pasta não existe.',
+      EEXIST: 'Já existe um item com esse nome.',
+      ENOTDIR: 'Não é uma pasta.',
+      EISDIR: 'É uma pasta.',
+      ENOTEMPTY: 'A pasta não está vazia.',
+      EROFS: 'Somente leitura.',
+      EINVAL: 'Operação inválida.',
+      ENOSPC: 'Espaço insuficiente no navegador.',
+    },
+  },
   common: {
     ok: 'OK',
     cancel: 'Cancelar',
@@ -41,5 +56,20 @@ export const ptBR = {
   },
   files: {
     itemCount: { one: '{count} item', other: '{count} itens' },
+    back: 'Voltar',
+    forward: 'Avançar',
+    up: 'Pasta acima',
+    search: 'Buscar nesta pasta',
+    gridView: 'Ver em grade',
+    listView: 'Ver em lista',
+    empty: 'Pasta vazia',
+    noResults: 'Nenhum resultado',
+    computer: 'Computador',
+    places: 'Locais',
+    columnName: 'Nome',
+    columnSize: 'Tamanho',
+    columnModified: 'Modificado',
+    showPlaces: 'Mostrar locais',
+    openFailed: 'Não foi possível abrir “{name}”',
   },
 } as const;
