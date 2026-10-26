@@ -1,0 +1,13 @@
+.popover {
+  position: fixed;
+  z-index: 1000;
+  min-width: 180px;
+  padding: 6px;
+  border-radius: var(--radius-card);
+  background: var(--popover-bg);
+  color: var(--window-fg);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.2),
+    0 8px 24px rgba(0, 0, 0, 0.25);
+  outline: none;
+}
