@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { useFormFactor } from '../../platform/form-factor.ts';
 import { useKernel, useKernelStore } from '../../platform/hooks.ts';
 import { DesktopShell } from '../desktop/DesktopShell.tsx';
+import { PhoshLockScreen } from '../mobile/PhoshLockScreen.tsx';
 import { PhoshShell } from '../mobile/PhoshShell.tsx';
 import { GrubScreen } from './GrubScreen.tsx';
 import { LockScreen } from './LockScreen.tsx';
@@ -36,9 +37,9 @@ export function SessionRoot() {
   return (
     <div data-testid="session-root" data-session-state={state}>
       {state === 'booting' && <BootSequence />}
-      {state === 'login' && <LoginScreen />}
+      {state === 'login' && (formFactor === 'mobile' ? <PhoshLockScreen /> : <LoginScreen />)}
       {state === 'desktop' && (formFactor === 'mobile' ? <PhoshShell /> : <DesktopShell />)}
-      {state === 'locked' && <LockScreen />}
+      {state === 'locked' && (formFactor === 'mobile' ? <PhoshLockScreen /> : <LockScreen />)}
       {state === 'off' && <PoweredOffScreen />}
     </div>
   );

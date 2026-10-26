@@ -77,3 +77,7 @@ O `ProgramContext` de cada janela é montado por `buildProgramContext` (kernel +
 | `Super+←/→`  | `Ctrl+Alt+←/→`                                 | Meia tela                   |
 | `Ctrl+Alt+T` | —                                              | Terminal (quando instalado) |
 | `Ctrl+Q`     | —                                              | Fechar a janela focada      |
+
+## Modo Phosh (celular)
+
+Com largura menor que 768 px, `SessionRoot` usa `PhoshShell` e `PhoshLockScreen` (que também substitui o login). Detalhes e motivação no [ADR 0009](../decisoes-tecnicas/0009-phosh-mobile.md). `WindowLayer` recebe `forceMaximized`: as janelas ocupam toda a área entre as barras e só mostram o botão de fechar.

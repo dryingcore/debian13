@@ -30,6 +30,16 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    phosh: {
+      unlock: 'Unlock',
+      swipeHint: 'Swipe up to unlock',
+      home: 'Home',
+      openSwitcher: 'Open apps',
+      switcher: 'Open apps',
+      noOpenApps: 'No open apps',
+      searchApps: 'Search apps',
+      quickSettings: 'Quick settings',
+    },
     overview: {
       label: 'Activities overview',
       search: 'Type to search',

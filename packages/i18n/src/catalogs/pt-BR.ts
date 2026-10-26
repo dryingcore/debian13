@@ -28,6 +28,16 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    phosh: {
+      unlock: 'Desbloquear',
+      swipeHint: 'Deslize para cima para desbloquear',
+      home: 'Início',
+      openSwitcher: 'Aplicativos abertos',
+      switcher: 'Aplicativos abertos',
+      noOpenApps: 'Nenhum aplicativo aberto',
+      searchApps: 'Pesquisar aplicativos',
+      quickSettings: 'Configurações rápidas',
+    },
     overview: {
       label: 'Visão geral de atividades',
       search: 'Digite para pesquisar',

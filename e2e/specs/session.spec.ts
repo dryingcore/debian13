@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures.ts';
 import { SessionPage } from '../pages/SessionPage.ts';
 
-test('boots through GRUB and Plymouth to the login screen and the desktop', async ({
+test('boots through GRUB and Plymouth to the login screen and the desktop @desktop', async ({
   os,
   page,
 }) => {
