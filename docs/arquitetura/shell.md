@@ -60,3 +60,20 @@ O `ProgramContext` de cada janela é montado por `buildProgramContext` (kernel +
 - `Wallpaper` lê o arquivo do VFS (`resolveWallpaper`) e usa uma _object URL_. Valores `builtin:<id>` apontam para `~/Pictures/Wallpapers` (versão vertical da Ceratopsian no celular); arquivo inválido ou apagado volta ao padrão do Debian 13.
 - `DesktopIcons` mostra "Pasta pessoal", "Lixeira" (cheia quando há itens) e cada arquivo de `~/Desktop` (atalhos `.desktop` com nome localizado). Posições ficam em `~/.config/desktop-icons.json` e são preenchidas por `layoutIcons` (coluna a coluna).
 - Interações: clique seleciona (Ctrl/Shift soma), retângulo de seleção, duplo clique/Enter abre, arrastar move na grade, soltar sobre a Lixeira ou `Delete` envia para a lixeira; menu de contexto com "Nova pasta", "Novo documento" e, quando os apps existirem, "Mudar plano de fundo…" e "Abrir no terminal".
+
+## Atividades, busca e atalhos
+
+- **Visão de Atividades** (`ActivitiesOverview`): janelas como cartões em escala (clique foca, × fecha), busca com foco automático e botão "Mostrar aplicativos" com a grade paginada (`AppGrid`). Digitar no desktop vazio já abre a visão filtrando.
+- **Busca unificada** (`searchAll`): ignora acentos e maiúsculas, prefixo vale mais que trecho; resultados em ordem apps → páginas das Configurações (com palavras-chave) → arquivos da pasta pessoal (`createFileIndex`, sem itens ocultos, cache invalidado a cada `fs:changed`). Enter abre o primeiro resultado.
+- **Alt+Tab** (`AltTabSwitcher`): segurar Alt e repetir Tab percorre os apps na ordem de foco; soltar Alt foca.
+- **Atalhos** (`matchShortcut` + `useShortcuts`):
+
+| Atalho       | Alternativa (navegador costuma capturar Super) | Ação                        |
+| ------------ | ---------------------------------------------- | --------------------------- |
+| `Super`      | `Alt+F1`                                       | Atividades                  |
+| `Super+A`    | botão da dock                                  | Grade de aplicativos        |
+| `Alt+Tab`    | —                                              | Alternar apps               |
+| `Super+↑`    | `Ctrl+Alt+↑`                                   | Maximizar/restaurar         |
+| `Super+←/→`  | `Ctrl+Alt+←/→`                                 | Meia tela                   |
+| `Ctrl+Alt+T` | —                                              | Terminal (quando instalado) |
+| `Ctrl+Q`     | —                                              | Fechar a janela focada      |

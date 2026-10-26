@@ -30,6 +30,21 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    overview: {
+      label: 'Activities overview',
+      search: 'Type to search',
+      groupApps: 'Applications',
+      groupSettings: 'Settings',
+      groupFiles: 'Files',
+      noResults: 'No results',
+      noWindows: 'No open windows',
+      closeWindow: 'Close {title}',
+      showApps: 'Show Apps',
+      page: 'Page {page}',
+    },
+    altTab: {
+      label: 'Switch windows',
+    },
     desktop: {
       label: 'Desktop',
       newFolder: 'New Folder',
@@ -104,6 +119,26 @@ export const en: Catalog = {
     storageUnavailable: {
       title: 'Storage unavailable',
       body: 'Your browser blocked local storage. Changes will not be saved.',
+    },
+  },
+  settings: {
+    pages: {
+      appearance: 'Appearance',
+      dock: 'Dock',
+      region: 'Region & Language',
+      accessibility: 'Accessibility',
+      sound: 'Sound',
+      system: 'System',
+      privacy: 'Privacy',
+    },
+    keywords: {
+      appearance: 'theme, dark, light, color, accent, wallpaper, background',
+      dock: 'dash, taskbar, hide, size, pin',
+      region: 'language, english, portuguese, idioma',
+      accessibility: 'animations, motion, large text, font',
+      sound: 'volume, audio, mute',
+      system: 'about, boot, startup, version, information',
+      privacy: 'reset, defaults, erase, data, clear',
     },
   },
   files: {

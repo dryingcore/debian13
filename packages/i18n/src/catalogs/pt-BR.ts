@@ -28,6 +28,21 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    overview: {
+      label: 'Visão geral de atividades',
+      search: 'Digite para pesquisar',
+      groupApps: 'Aplicativos',
+      groupSettings: 'Configurações',
+      groupFiles: 'Arquivos',
+      noResults: 'Nenhum resultado',
+      noWindows: 'Nenhuma janela aberta',
+      closeWindow: 'Fechar {title}',
+      showApps: 'Mostrar aplicativos',
+      page: 'Página {page}',
+    },
+    altTab: {
+      label: 'Alternar janelas',
+    },
     desktop: {
       label: 'Área de trabalho',
       newFolder: 'Nova pasta',
@@ -102,6 +117,26 @@ export const ptBR = {
     storageUnavailable: {
       title: 'Armazenamento indisponível',
       body: 'Seu navegador bloqueou o armazenamento local. As alterações não serão salvas.',
+    },
+  },
+  settings: {
+    pages: {
+      appearance: 'Aparência',
+      dock: 'Dock',
+      region: 'Região e idioma',
+      accessibility: 'Acessibilidade',
+      sound: 'Som',
+      system: 'Sistema',
+      privacy: 'Privacidade',
+    },
+    keywords: {
+      appearance: 'tema, escuro, claro, cor, destaque, papel de parede, fundo',
+      dock: 'barra, tarefas, ocultar, tamanho, fixar',
+      region: 'idioma, língua, português, inglês, language',
+      accessibility: 'animações, movimento, texto grande, fonte',
+      sound: 'volume, áudio, mudo, silenciar',
+      system: 'sobre, boot, inicialização, versão, informações',
+      privacy: 'restaurar, padrões, apagar, dados, limpar',
     },
   },
   files: {

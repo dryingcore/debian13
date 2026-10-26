@@ -1,10 +1,13 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useSettings } from '../../platform/hooks.ts';
 import { programs } from '../../programs/catalog/index.ts';
 import { NotificationToasts } from '../common/NotificationToasts.tsx';
 import { useViewport } from '../common/useViewport.ts';
 import { WindowLayer } from '../windows/WindowLayer.tsx';
+import { AltTabSwitcher } from './AltTabSwitcher.tsx';
 import { Dock } from './dock/Dock.tsx';
+import { ActivitiesOverview } from './overview/ActivitiesOverview.tsx';
+import { useShortcuts } from './useShortcuts.ts';
 import { DesktopIcons } from './icons/DesktopIcons.tsx';
 import { Wallpaper } from './Wallpaper.tsx';
 import { dockReservedHeight } from './dock/dock-model.ts';
@@ -28,13 +31,42 @@ export function DesktopShell() {
     [viewport.width, viewport.height, bottom],
   );
 
+  const [overview, setOverview] = useState<{ mode: 'windows' | 'apps'; query: string } | null>(
+    null,
+  );
+  const shortcuts = useMemo(
+    () => ({
+      toggleOverview: () => {
+        setOverview((o) => (o ? null : { mode: 'windows', query: '' }));
+      },
+      openAppGrid: () => {
+        setOverview({ mode: 'apps', query: '' });
+      },
+      typeToSearch: (text: string) => {
+        setOverview((o) => o ?? { mode: 'windows', query: text });
+      },
+    }),
+    [],
+  );
+  useShortcuts(shortcuts);
+
   return (
     <div className={styles.desktop} data-testid="desktop-shell">
       <Wallpaper />
       <DesktopIcons area={workArea} />
       <WindowLayer programs={programs} workArea={workArea} />
-      <TopBar onActivities={() => undefined} />
-      <Dock onShowApps={() => undefined} />
+      {overview && (
+        <ActivitiesOverview
+          mode={overview.mode}
+          initialQuery={overview.query}
+          onClose={() => {
+            setOverview(null);
+          }}
+        />
+      )}
+      <TopBar onActivities={shortcuts.toggleOverview} />
+      <Dock onShowApps={shortcuts.openAppGrid} />
+      <AltTabSwitcher />
       <NotificationToasts />
     </div>
   );
