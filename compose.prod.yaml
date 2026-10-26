@@ -1,0 +1,15 @@
+# Production build served by Caddy (static files, no Node.js). `make up`
+services:
+  caddy:
+    image: debian-portfolio-os/web:${IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      target: runtime
+      network: ${DOCKER_NETWORK:-default}
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+        VITE_MODE: ${VITE_MODE:-production}
+    environment:
+      CADDY_MODE: static
+    restart: unless-stopped

@@ -1,0 +1,9 @@
+# Site hosts default to *.localhost; set SITE_HOST for a real domain (see docs/operacao/deploy-vps.md).
+# CADDY_MODE selects how the SPA is served: `static` (built files) or `dev` (Vite dev server).
+{$SITE_HOST:os.localhost} {
+	tls internal
+	encode zstd gzip
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy strict-origin-when-cross-origin
+	import modes/{$CADDY_MODE:static}.caddy
+}

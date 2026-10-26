@@ -1,0 +1,9 @@
+# Production: immutable hashed assets, SPA fallback and a strict CSP.
+header Content-Security-Policy "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'"
+
+@immutable path /assets/* /disk/*
+header @immutable Cache-Control "public, max-age=31536000, immutable"
+
+root * /srv/os
+try_files {path} /index.html
+file_server

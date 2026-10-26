@@ -1,0 +1,4 @@
+# End-to-end tests against the production build. `make e2e` (services added in Task 16).
+services:
+  caddy:
+    ports: []
