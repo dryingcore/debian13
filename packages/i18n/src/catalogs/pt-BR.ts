@@ -13,6 +13,15 @@ export const ptBR = {
     Trash: 'Lixeira',
   },
   shell: {
+    session: {
+      login: 'Entrar',
+      powerOn: 'Ligar',
+      unlockHint: 'Clique ou pressione uma tecla para desbloquear',
+      grubAdvanced: 'Opções avançadas para Debian GNU/Linux',
+      grubFirmware: 'Configurações de firmware UEFI',
+      grubCountdown: 'A entrada destacada será executada automaticamente em {seconds}s.',
+      grubHelp: 'Use as teclas ↑ e ↓ para selecionar. Pressione Enter para iniciar.',
+    },
     welcome: 'Bem-vindo(a), {name}',
     storageUnavailable: {
       title: 'Armazenamento indisponível',

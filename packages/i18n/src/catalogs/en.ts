@@ -15,6 +15,15 @@ export const en: Catalog = {
     Trash: 'Trash',
   },
   shell: {
+    session: {
+      login: 'Log In',
+      powerOn: 'Power On',
+      unlockHint: 'Click or press a key to unlock',
+      grubAdvanced: 'Advanced options for Debian GNU/Linux',
+      grubFirmware: 'UEFI Firmware Settings',
+      grubCountdown: 'The highlighted entry will be executed automatically in {seconds}s.',
+      grubHelp: 'Use the ↑ and ↓ keys to select. Press Enter to boot.',
+    },
     welcome: 'Welcome, {name}',
     storageUnavailable: {
       title: 'Storage unavailable',

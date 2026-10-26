@@ -9,7 +9,8 @@ import type { Linter } from 'eslint';
 const elements = [
   { type: 'kernel', pattern: 'packages/kernel/src' },
   { type: 'i18n', pattern: 'packages/i18n/src' },
-  { type: 'ui', pattern: 'packages/ui/src' },
+  // The UI element includes packages/ui/assets so components can import vendored files.
+  { type: 'ui', pattern: 'packages/ui' },
   { type: 'content', pattern: 'packages/content/src' },
   { type: 'web-platform', pattern: 'apps/web/src/platform' },
   { type: 'program-sdk', pattern: 'apps/web/src/programs/sdk' },
