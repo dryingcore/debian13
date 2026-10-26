@@ -58,6 +58,12 @@ describe('architecture boundaries', () => {
       'apps/web/src/programs/catalog/index.ts',
       "import { x } from '../files/manifest';\nexport const y = x;",
     ],
+    [
+      'packages/kernel/src/x.ts',
+      "import { createStore } from 'zustand/vanilla';\nexport const y = createStore;",
+    ],
+    ['packages/ui/src/x.ts', "import { useState } from 'react';\nexport const y = useState;"],
+    ['packages/kernel/src/x.test.ts', "import { it } from 'vitest';\nexport const y = it;"],
   ])('%s allows %s', async (filePath, code) => {
     expect(await boundaryMessages(filePath, code)).toEqual([]);
   });

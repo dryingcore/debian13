@@ -24,7 +24,7 @@ const policies = [
   { from: { element: { type: 'kernel' } }, allow: toElements('kernel') },
   {
     from: { element: { type: 'kernel' } },
-    allow: { to: { module: { origin: 'external', source: { anyOf: ['zustand', 'valibot'] } } } },
+    allow: { to: { module: { origin: 'external', source: ['zustand', 'valibot'] } } },
   },
   { from: { element: { type: 'i18n' } }, allow: toElements('i18n') },
   { from: { element: { type: 'ui' } }, allow: toElements('ui') },
@@ -71,12 +71,14 @@ const policies = [
   // Third-party packages: everything except the pure layers (kernel has its own allowlist above).
   {
     from: { element: { types: { noneOf: ['kernel', 'i18n'] } } },
-    allow: { to: { module: { origin: { anyOf: ['external', 'core'] } } } },
+    allow: { to: { module: { origin: ['external', 'core'] } } },
   },
 ];
 
 export const boundariesConfig: Linter.Config = {
   files: ['packages/*/src/**/*.{ts,tsx}', 'apps/web/src/**/*.{ts,tsx}'],
+  // Tests may use test-only tooling (vitest, fake-indexeddb, testing-library).
+  ignores: ['**/*.test.{ts,tsx}'],
   plugins: { boundaries },
   settings: {
     'boundaries/elements': elements,
