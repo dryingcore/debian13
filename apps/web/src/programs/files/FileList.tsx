@@ -1,11 +1,12 @@
 import { cx, Icon } from '@portfolio/ui';
-import { iconForStat, xdgDisplayName } from '../sdk/index.ts';
-import type { FileViewProps } from './FileGrid.tsx';
+import { iconForStat } from '../sdk/index.ts';
+import { ItemName, type FileViewProps } from './FileGrid.tsx';
 import { formatSize } from './files-model.ts';
 import { itemProps } from './item-props.ts';
 import styles from './FileList.module.css';
 
-export function FileList({ ctx, entries, selected, ...handlers }: FileViewProps) {
+export function FileList(props: FileViewProps) {
+  const { ctx, entries, selected, cutPaths, handlers } = props;
   const date = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'short', timeStyle: 'short' });
   return (
     <div className={styles.list} role="listbox" aria-multiselectable="true">
@@ -15,22 +16,28 @@ export function FileList({ ctx, entries, selected, ...handlers }: FileViewProps)
         <span>{ctx.t('files.columnModified')}</span>
       </div>
       {entries.map((stat) => (
-        <button
+        <div
           key={stat.path}
-          type="button"
           role="option"
+          tabIndex={0}
           className={cx(styles.row, selected.has(stat.path) && styles.selected)}
-          {...itemProps(stat, selected.has(stat.path), ctx.formFactor, handlers)}
+          {...itemProps(
+            stat,
+            selected.has(stat.path),
+            ctx.formFactor,
+            handlers,
+            cutPaths.has(stat.path),
+          )}
         >
           <span className={styles.name}>
             <Icon name={iconForStat(stat, ctx.home)} size={24} />
-            {xdgDisplayName(stat.path, ctx.home, ctx.t)}
+            <ItemName stat={stat} {...props} />
           </span>
           <span className={styles.dim}>
             {stat.kind === 'directory' ? '—' : formatSize(stat.size, ctx.locale)}
           </span>
           <span className={styles.dim}>{date.format(stat.mtime)}</span>
-        </button>
+        </div>
       ))}
     </div>
   );

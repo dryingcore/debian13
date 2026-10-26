@@ -12,15 +12,15 @@ const PLACES = [
   TRASH_FILES_DIR,
 ] as const;
 
-export function Sidebar({
-  ctx,
-  current,
-  onNavigate,
-}: {
+export interface SidebarProps {
   ctx: ProgramContext;
   current: string;
   onNavigate: (path: string) => void;
-}) {
+  /** Drop of dragged items / computer files on a place. */
+  onDropInto: (path: string, transfer: DataTransfer, copy: boolean) => void;
+}
+
+export function Sidebar({ ctx, current, onNavigate, onDropInto }: SidebarProps) {
   return (
     <nav className={styles.sidebar} aria-label={ctx.t('files.places')}>
       <ul>
@@ -34,6 +34,13 @@ export function Sidebar({
                 aria-current={current === path ? 'page' : undefined}
                 onClick={() => {
                   onNavigate(path);
+                }}
+                onDragOver={(event) => {
+                  event.preventDefault();
+                }}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  onDropInto(path, event.dataTransfer, event.ctrlKey);
                 }}
               >
                 <Icon

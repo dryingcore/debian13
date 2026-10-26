@@ -12,3 +12,5 @@ export { useDirectory, useSettingValue } from './hooks.ts';
 export type { XdgDir } from './xdg.ts';
 export { TRASH_FILES_DIR, xdgDisplayName, xdgKind } from './xdg.ts';
 export { iconForStat } from './file-icons.ts';
+export type { ClipboardState, FileClipboard } from './clipboard.ts';
+export { createFileClipboard, fileClipboard } from './clipboard.ts';

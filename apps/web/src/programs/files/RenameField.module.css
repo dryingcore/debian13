@@ -1,0 +1,12 @@
+.field {
+  width: 100%;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 1px solid var(--accent-bg);
+  border-radius: 4px;
+  background: var(--view-bg);
+  color: var(--view-fg);
+  font: inherit;
+  font-size: 0.93em;
+  text-align: center;
+}

@@ -66,3 +66,11 @@
     display: none;
   }
 }
+
+.row[data-dimmed='true'] {
+  opacity: 0.5;
+}
+
+.row:focus-visible {
+  outline: var(--focus-ring);
+}
