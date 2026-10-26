@@ -55,3 +55,12 @@ export type { Trash, TrashDeps, TrashItem } from './vfs/trash.ts';
 export { createTrash } from './vfs/trash.ts';
 export type { DesktopEntry } from './vfs/desktop-entry.ts';
 export { desktopEntryName, parseDesktopEntry } from './vfs/desktop-entry.ts';
+export type { AccentId, Locale, SettingKey, Settings, SettingsGroup } from './settings/schema.ts';
+export { ACCENT_IDS, SETTINGS_SCHEMA, defaultSettings } from './settings/schema.ts';
+export { parseSettings } from './settings/parse.ts';
+export type { SettingsPort, SettingsStore, SettingsStoreDeps } from './settings/settings-store.ts';
+export {
+  SettingsValidationError,
+  createMemorySettingsPort,
+  createSettingsStore,
+} from './settings/settings-store.ts';

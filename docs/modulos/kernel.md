@@ -55,3 +55,27 @@ Semântica do overlay:
 | `uniqueName(fs, dir, name)`                                   | Nome livre no diretório: `relatório.md` → `relatório (2).md` → `relatório (3).md`                                                                                                       |
 | `createTrash({ fs, home })`                                   | Lixeira no layout freedesktop (`~/.local/share/Trash/{files,info}`, arquivos `.trashinfo`): `trash`, `list`, `restore` (recria pastas ausentes e evita sobrescrever), `remove`, `empty` |
 | `parseDesktopEntry(text)` / `desktopEntryName(entry, locale)` | Lê atalhos `.desktop` (`Type=Application\|Link`, `Name[pt_BR]`, `Icon`, `Exec=app:<id>`, `URL=file:///…`)                                                                               |
+
+## Configurações (`settings/`)
+
+| Grupo.chave                  | Valores                                                                          | Padrão                |
+| ---------------------------- | -------------------------------------------------------------------------------- | --------------------- |
+| `appearance.theme`           | `light`, `dark`, `auto`                                                          | `auto`                |
+| `appearance.accent`          | `debian`, `blue`, `teal`, `green`, `yellow`, `orange`, `purple`, `pink`, `slate` | `debian`              |
+| `appearance.wallpaper`       | `builtin:<id>` ou caminho do VFS                                                 | `builtin:ceratopsian` |
+| `dock.size`                  | `small`, `medium`, `large`                                                       | `medium`              |
+| `dock.intellihide`           | booleano                                                                         | `false`               |
+| `dock.pinned`                | lista de ids ou `null` (usa `pinnedByDefault`)                                   | `null`                |
+| `region.locale`              | `pt-BR`, `en`                                                                    | idioma detectado      |
+| `accessibility.reduceMotion` | `system`, `on`, `off`                                                            | `system`              |
+| `accessibility.largeText`    | booleano                                                                         | `false`               |
+| `sound.volume`               | inteiro 0–100                                                                    | `70`                  |
+| `sound.muted`                | booleano                                                                         | `false`               |
+| `system.bootAnimation`       | `first-visit`, `always`, `never`                                                 | `first-visit`         |
+| `system.hasBooted`           | booleano                                                                         | `false`               |
+
+| Export                                             | Descrição                                                                                                                                    |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createSettingsStore({ port, bus, defaults })`     | `load`, `get`, `set` (valida; lança `SettingsValidationError`), `reset`; emite `settings:changed`                                            |
+| `parseSettings(raw, defaults)`                     | Recupera dados persistidos **chave por chave**: valor inválido ou ausente volta ao padrão, chaves desconhecidas são descartadas, nunca lança |
+| `type SettingsPort` / `createMemorySettingsPort()` | Port de persistência (IndexedDB em produção, memória em testes)                                                                              |
