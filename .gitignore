@@ -7,3 +7,4 @@ playwright-report/
 caddy-local-root.crt
 e2e/artifacts/
 .pnpm-store/
+packages/content/private/

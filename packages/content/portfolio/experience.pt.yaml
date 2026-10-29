@@ -1,0 +1,76 @@
+- id: ghzlog
+  company: GHZLog
+  role: Desenvolvedor Full Stack e Arquitetura (CTO)
+  start: 2026-01
+  end: null
+  summary: SaaS de logística e gestão para transportadoras, usado também por motoristas para envio de documentos pelo celular em redes 3G/4G.
+  highlights:
+    - Desenvolvo a plataforma completa (PHP/Laravel, MariaDB, Docker) e defino a arquitetura, com ambientes de homologação e produção isolados.
+    - Desacoplamento de serviços do monólito — serviço de pagamentos em Node.js/TypeScript integrado ao gateway Asaas, com webhooks como fonte de verdade e idempotência no tratamento de eventos duplicados.
+    - Pipeline no GitHub (dev → homolog → main) com testes unitários, limite de complexidade cognitiva por arquivo e detecção de vazamento de segredos em commits.
+    - Migração do deploy via scp para imagens Docker versionadas por hash de commit no GitHub Container Registry, promovendo a mesma imagem de homologação para produção.
+  stack: [PHP, Laravel, MariaDB, Docker, Node.js, TypeScript, GitHub Actions]
+- id: inovabot
+  company: Inovabot
+  role: Desenvolvedor Full Stack (Project Lead)
+  start: 2026-01
+  end: null
+  summary: Multi-IA Board (plataforma multiempresa de gestão com quadros kanban extensíveis, em uso por 3 empresas) e integração da Clínica Pró-Vida com o ERP hospitalar Tasy.
+  highlights:
+    - Projetei do zero a arquitetura, a stack e a modelagem multiempresa do Multi-IA Board — TypeScript em camadas, Drizzle ORM, Zod e contratos em Swagger/OpenAPI.
+    - Controle de acesso por perfil e setor com trilha de auditoria; criação de cards com transação e lock para manter a ordenação consistente sob concorrência.
+    - Carregamento do quadro de ~1,3 s para ~47 ms (≈27x) com índices, consultas restritas e agrupamento em memória.
+    - Clínica Pró-Vida — camada de abstração em TypeScript para o ERP Tasy (Philips), com ingestão direta no Oracle e armazenamento de evidências via SMB/Samba.
+  stack: [TypeScript, React, Drizzle ORM, Zod, OpenAPI, Oracle, Docker Compose]
+- id: cibloir
+  company: Cibloir
+  role: Projeto próprio (desenvolvimento solo)
+  start: 2026-10
+  end: null
+  summary: Plataforma de prospecção B2B para a França — busca no Google Maps, cruzamento com a base SIRENE, análise do site e mensagens de abordagem com IA; UI em FR, PT-BR e EN.
+  highlights:
+    - Monorepo Bun + Turborepo com API Hono, front React e 6 serviços que se comunicam somente por filas BullMQ, com payloads em schemas Zod compartilhados.
+    - Enriquecimento por área desenhada no mapa, cruzamento com SIRENE em PostgreSQL + PostGIS e score de 0 a 100.
+    - Auditoria de sites com Playwright e LLM multimodal (Vercel AI SDK), com proteção SSRF a cada redirecionamento.
+    - Reuniões com LiveKit e transcrição ao vivo (Deepgram), chaves de terceiros cifradas com AES-256-GCM e ~80 arquivos de teste no CI.
+  stack: [Bun, Turborepo, Hono, React, BullMQ, PostgreSQL, PostGIS, Playwright, LiveKit]
+- id: preenchai
+  company: PreenchAI
+  role: Co-fundador e Desenvolvedor
+  start: 2025-01
+  end: null
+  summary: Processamento inteligente de documentos com microsserviços orientados a eventos.
+  highlights:
+    - Arquitetura de microsserviços com BullMQ (Redis), com tolerância a falhas.
+    - Processamento em massa reduzido de 1 hora para 17 minutos com execução assíncrona e paralela.
+    - Pipeline de OCR com Google Document AI, convertendo documentos não estruturados em JSON tipado e validado.
+  stack: [TypeScript, BullMQ, Redis, Google Document AI]
+- id: pdvs
+  company: PDVS Vendas & Pagamentos
+  role: Arquitetura e Backend
+  start: 2025-01
+  end: 2025-11
+  summary: Backend para operações financeiras de larga escala.
+  highlights:
+    - Operações de R$ 300 mil+ por evento, com foco em idempotência e consistência transacional.
+    - RBAC granular com Firebase Auth e políticas de segurança automatizadas via Cloud Functions.
+  stack: [TypeScript, Firebase, Cloud Functions, Firestore]
+- id: decodesoftware
+  company: DecodeSoftware
+  role: Sócio e Desenvolvedor
+  start: 2024-12
+  end: 2025-12
+  summary: Motores de parsing e web scraping resilientes.
+  highlights:
+    - Gerenciamento de estado e menor latência na captura de dados.
+  stack: [TypeScript, Python]
+- id: hapolo
+  company: Hapolo Tracker & Systems
+  role: Engenheiro de Software
+  start: 2024-10
+  end: 2025-01
+  summary: Sistemas de rastreamento, do backend à interface.
+  highlights:
+    - Fluxos assíncronos com message brokers e app mobile em React Native.
+    - Automações em Python, com destaque para o provisionamento e busca de linhas M2M.
+  stack: [React Native, Python, Message brokers]
