@@ -2,6 +2,13 @@ import type { Catalog } from '../translator.ts';
 
 export const en: Catalog = {
   apps: {
+    about: { name: 'About Me' },
+    projects: { name: 'Projects' },
+    terminal: { name: 'Terminal' },
+    textEditor: { name: 'Text Editor' },
+    imageViewer: { name: 'Image Viewer' },
+    documentViewer: { name: 'Document Viewer' },
+    contact: { name: 'Contact' },
     files: { name: 'Files' },
     settings: { name: 'Settings' },
   },

@@ -36,7 +36,7 @@ const policies = [
   },
   {
     from: { element: { type: 'program-sdk' } },
-    allow: toElements('program-sdk', 'kernel', 'i18n', 'ui'),
+    allow: toElements('program-sdk', 'kernel', 'i18n', 'ui', 'content'),
   },
   {
     from: { element: { type: 'program' } },

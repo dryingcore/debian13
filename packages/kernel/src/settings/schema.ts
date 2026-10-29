@@ -43,6 +43,8 @@ export const SETTINGS_SCHEMA = {
   system: {
     bootAnimation: v.picklist(['first-visit', 'always', 'never']),
     hasBooted: v.boolean(),
+    /** "Sobre mim" was opened automatically once (first visit). */
+    welcomeShown: v.boolean(),
   },
 } as const;
 
@@ -65,6 +67,6 @@ export function defaultSettings(locale: Locale): Settings {
     region: { locale },
     accessibility: { reduceMotion: 'system', largeText: false },
     sound: { volume: 70, muted: false },
-    system: { bootAnimation: 'first-visit', hasBooted: false },
+    system: { bootAnimation: 'first-visit', hasBooted: false, welcomeShown: false },
   };
 }

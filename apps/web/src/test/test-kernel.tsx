@@ -8,6 +8,7 @@ import {
 } from '@portfolio/kernel';
 import type { ReactNode } from 'react';
 import { KernelContext } from '../platform/kernel-context.ts';
+import type { LaunchParams } from '../platform/launch-params.ts';
 
 const dir = { kind: 'directory', mtime: 0 } as const;
 
@@ -28,8 +29,10 @@ export function createTestKernel(manifests: readonly AppManifest[]): Promise<Ker
   });
 }
 
-export function withKernel(kernel: Kernel, children: ReactNode) {
-  return (
-    <KernelContext value={{ kernel, launchParams: { bootSkip: true } }}>{children}</KernelContext>
-  );
+export function withKernel(
+  kernel: Kernel,
+  children: ReactNode,
+  launchParams: LaunchParams = { bootSkip: true },
+) {
+  return <KernelContext value={{ kernel, launchParams }}>{children}</KernelContext>;
 }

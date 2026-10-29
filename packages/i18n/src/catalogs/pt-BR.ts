@@ -1,5 +1,12 @@
 export const ptBR = {
   apps: {
+    about: { name: 'Sobre mim' },
+    projects: { name: 'Projetos' },
+    terminal: { name: 'Terminal' },
+    textEditor: { name: 'Editor de texto' },
+    imageViewer: { name: 'Imagens' },
+    documentViewer: { name: 'Visualizador de documentos' },
+    contact: { name: 'Contato' },
     files: { name: 'Arquivos' },
     settings: { name: 'Configurações' },
   },
