@@ -1,0 +1,29 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  box-shadow:
+    0 0 0 1px var(--borders),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.clickable {
+  cursor: pointer;
+  transition:
+    transform var(--duration),
+    box-shadow var(--duration);
+}
+
+.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px var(--borders),
+    0 6px 18px rgba(0, 0, 0, 0.14);
+}

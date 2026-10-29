@@ -35,3 +35,8 @@ export type { DialogAction, DialogProps } from './components/Dialog.tsx';
 export { Dialog } from './components/Dialog.tsx';
 export type { ToastItem, ToastStackProps } from './components/Toast.tsx';
 export { ToastStack } from './components/Toast.tsx';
+export type { ChipProps } from './components/Chip.tsx';
+export { Chip } from './components/Chip.tsx';
+export type { CardProps } from './components/Card.tsx';
+export { Card } from './components/Card.tsx';
+export { RichText } from './components/RichText.tsx';

@@ -1,0 +1,59 @@
+.rich {
+  line-height: 1.6;
+}
+
+.rich h1,
+.rich h2,
+.rich h3 {
+  margin: 1.2em 0 0.4em;
+  line-height: 1.25;
+}
+
+.rich h2 {
+  font-size: 1.15em;
+}
+
+.rich p {
+  margin: 0 0 0.8em;
+}
+
+.rich ul,
+.rich ol {
+  margin: 0 0 0.8em;
+  padding-left: 1.4em;
+}
+
+.rich li + li {
+  margin-top: 0.25em;
+}
+
+.rich a {
+  color: var(--accent-color);
+}
+
+.rich code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--shade);
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 0.9em;
+}
+
+.rich pre {
+  padding: 12px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--shade);
+}
+
+.rich pre code {
+  padding: 0;
+  background: none;
+}
+
+.rich blockquote {
+  margin: 0 0 0.8em;
+  padding-left: 12px;
+  border-left: 3px solid var(--accent-bg);
+  color: var(--dim-fg);
+}
