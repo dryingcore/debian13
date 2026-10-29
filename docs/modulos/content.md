@@ -27,7 +27,14 @@ Conteúdo do portfólio versionado no repositório e o gerador do **disco base**
 /home/<user>/.local/share/Trash/{files,info}
 /home/<user>/.face                       (/disk/<hash>-avatar.svg)
 /home/<user>/Pictures/Wallpapers/*.svg   (/disk/<hash>-<nome>.svg)
+/home/<user>/Pictures/avatar.<ext>
+/home/<user>/Documents/Sobre mim.md, About me.md   (inline, gerados do portfólio)
+/home/<user>/Projects/<slug>/README.md, README.en.md
+/home/<user>/Documents/Gabriel_Rocha_CV.pdf   (só se private/ tiver o PDF)
+/home/<user>/Desktop/Curriculum.desktop       (idem)
 ```
+
+O PDF do currículo fica em `packages/content/private/` (ignorado pelo git): ele entra no build local/Docker, mas nunca no repositório.
 
 Arquivos servidos usam o hash SHA-256 (8 caracteres) no nome, então podem ter cache longo e imutável.
 

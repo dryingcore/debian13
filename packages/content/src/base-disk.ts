@@ -1,7 +1,9 @@
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
-import { basename, join } from 'node:path';
+import { basename, extname, join } from 'node:path';
 import type { BaseDiskEntry, BaseDiskManifest } from '@portfolio/kernel';
+import type { Portfolio, Project } from './portfolio/schema.ts';
+import { CV_FILE } from './portfolio/schema.ts';
 import type { Profile } from './profile.ts';
 
 export interface BaseDiskInput {
@@ -12,6 +14,7 @@ export interface BaseDiskInput {
   uiAssetsRoot: string;
   /** mtime stamped on every entry. */
   now: number;
+  portfolio: Portfolio;
 }
 
 export interface BaseDisk {
@@ -34,6 +37,15 @@ const HOME_DIRS = [
   '.local/share/Trash/files',
   '.local/share/Trash/info',
 ];
+
+function aboutFile(profile: Profile, portfolio: Portfolio, locale: 'pt-BR' | 'en'): string {
+  const { about } = portfolio.locales[locale];
+  return `# ${profile.displayName}\n\n**${profile.title[locale]}** — ${profile.location}\n\n> ${about.headline}\n\n${about.markdown}\n`;
+}
+
+function projectReadme(project: Project, stackLabel: string): string {
+  return `# ${project.title}\n\n_${project.tagline}_\n\n**${stackLabel}:** ${project.stack.join(', ')}\n\n${project.markdown}\n`;
+}
 
 const osRelease = `PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
 NAME="Debian GNU/Linux"
@@ -86,6 +98,23 @@ export function buildBaseDisk(input: BaseDiskInput): BaseDisk {
   inline('/etc/hostname', `${profile.hostname}\n`);
   inline('/etc/os-release', osRelease);
   served(`${home}/.face`, join(input.contentRoot, profile.avatar));
+  served(
+    `${home}/Pictures/avatar${extname(profile.avatar)}`,
+    join(input.contentRoot, profile.avatar),
+  );
+
+  const { portfolio } = input;
+  inline(`${home}/Documents/Sobre mim.md`, aboutFile(profile, portfolio, 'pt-BR'));
+  inline(`${home}/Documents/About me.md`, aboutFile(profile, portfolio, 'en'));
+  const english = new Map(portfolio.locales.en.projects.map((p) => [p.slug, p]));
+  for (const project of portfolio.locales['pt-BR'].projects) {
+    dir(`${home}/Projects/${project.slug}`);
+    inline(`${home}/Projects/${project.slug}/README.md`, projectReadme(project, 'Stack'));
+    const en = english.get(project.slug);
+    if (en) inline(`${home}/Projects/${project.slug}/README.en.md`, projectReadme(en, 'Stack'));
+  }
+  if (portfolio.cvAvailable)
+    served(`${home}/Documents/Gabriel_Rocha_CV.pdf`, join(input.contentRoot, CV_FILE));
 
   const wallpapers = join(input.uiAssetsRoot, 'wallpapers');
   for (const name of readdirSync(wallpapers).sort()) {
@@ -94,6 +123,8 @@ export function buildBaseDisk(input: BaseDiskInput): BaseDisk {
 
   const desktop = join(input.contentRoot, 'desktop');
   for (const name of readdirSync(desktop).sort()) {
+    // The CV link only makes sense when the private PDF is present.
+    if (name === 'Curriculum.desktop' && !portfolio.cvAvailable) continue;
     const text = readFileSync(join(desktop, name), 'utf8').replaceAll('{home}', home);
     inline(`${home}/Desktop/${name}`, text);
   }

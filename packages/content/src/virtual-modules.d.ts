@@ -12,6 +12,17 @@ declare module 'virtual:profile' {
     hostname: string;
     avatar: string;
     avatarUrl: string;
+    title: { 'pt-BR': string; en: string };
+    location: string;
+    email: string;
+    links: { linkedin: string; github: string };
   };
   export default profile;
+}
+
+declare module 'virtual:portfolio' {
+  import type { Portfolio } from '@portfolio/content';
+
+  const portfolio: Portfolio;
+  export default portfolio;
 }

@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { buildBaseDisk } from './base-disk.ts';
+import { loadPortfolio } from './portfolio/load.ts';
 import { parseProfile } from './profile.ts';
 
 const contentRoot = fileURLToPath(new URL('..', import.meta.url));
@@ -17,7 +18,13 @@ const profile = parseProfile({
 });
 
 describe('buildBaseDisk', () => {
-  const { manifest, files } = buildBaseDisk({ profile, contentRoot, uiAssetsRoot, now: 5 });
+  const { manifest, files } = buildBaseDisk({
+    profile,
+    contentRoot,
+    uiAssetsRoot,
+    now: 5,
+    portfolio: loadPortfolio(contentRoot),
+  });
 
   it('creates the XDG home layout and trash directories', () => {
     for (const dir of [
