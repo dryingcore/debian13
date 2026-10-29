@@ -1,0 +1,43 @@
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  color: var(--window-fg);
+  text-align: center;
+}
+
+.contact h1 {
+  margin: 8px 0 0;
+  font-size: 1.4em;
+}
+
+.contact > ul {
+  align-self: stretch;
+  margin-top: 12px;
+  text-align: start;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.intro {
+  margin: 0;
+  color: var(--dim-fg);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.contact a {
+  color: var(--accent-color);
+  overflow-wrap: anywhere;
+}

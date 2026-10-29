@@ -1,6 +1,13 @@
+import { aboutManifest } from '../about/manifest.ts';
+import { contactManifest } from '../contact/manifest.ts';
 import { filesManifest } from '../files/manifest.ts';
 import type { ProgramManifest } from '../sdk/index.ts';
 import { settingsManifest } from '../settings/manifest.ts';
 
 /** Installed programs, in registry order (first app for a MIME type is its default). */
-export const programs: readonly ProgramManifest[] = [filesManifest, settingsManifest];
+export const programs: readonly ProgramManifest[] = [
+  filesManifest,
+  aboutManifest,
+  contactManifest,
+  settingsManifest,
+];
