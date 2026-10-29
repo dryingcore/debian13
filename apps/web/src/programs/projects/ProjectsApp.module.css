@@ -1,0 +1,111 @@
+.app {
+  padding: 20px 24px 32px;
+  color: var(--window-fg);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1.05em;
+}
+
+.badge {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  font-size: 0.75em;
+  font-weight: 700;
+}
+
+.cardTagline {
+  color: var(--dim-fg);
+  font-size: 0.93em;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.empty {
+  margin: 48px 0;
+  color: var(--dim-fg);
+  text-align: center;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.detail h1 {
+  margin: 0;
+  font-size: 1.6em;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0;
+}
+
+.meta dt {
+  font-size: 0.8em;
+  color: var(--dim-fg);
+  text-transform: uppercase;
+}
+
+.meta dd {
+  margin: 2px 0 0;
+}
+
+.highlights {
+  margin: 0;
+  padding-left: 1.2em;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-button);
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  font-weight: 700;
+  text-decoration: none;
+}

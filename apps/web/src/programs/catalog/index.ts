@@ -1,6 +1,7 @@
 import { aboutManifest } from '../about/manifest.ts';
 import { contactManifest } from '../contact/manifest.ts';
 import { filesManifest } from '../files/manifest.ts';
+import { projectsManifest } from '../projects/manifest.ts';
 import type { ProgramManifest } from '../sdk/index.ts';
 import { settingsManifest } from '../settings/manifest.ts';
 
@@ -8,6 +9,7 @@ import { settingsManifest } from '../settings/manifest.ts';
 export const programs: readonly ProgramManifest[] = [
   filesManifest,
   aboutManifest,
+  projectsManifest,
   contactManifest,
   settingsManifest,
 ];
