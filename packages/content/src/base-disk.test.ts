@@ -10,6 +10,10 @@ const profile = parseProfile({
   username: 'ana',
   hostname: 'debian',
   avatar: 'assets/avatar.svg',
+  title: { 'pt-BR': 'Engenheira', en: 'Engineer' },
+  location: 'Floripa',
+  email: 'ana@example.com',
+  links: { linkedin: 'https://linkedin.com/in/ana', github: 'https://github.com/ana' },
 });
 
 describe('buildBaseDisk', () => {

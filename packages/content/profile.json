@@ -1,6 +1,16 @@
 {
-  "displayName": "Gabriel Rocha",
+  "displayName": "Gabriel Antunes Rocha",
   "username": "gabriel",
   "hostname": "debian",
-  "avatar": "assets/avatar.svg"
+  "avatar": "assets/avatar.svg",
+  "title": {
+    "pt-BR": "Engenheiro de Software | Backend & Full Stack",
+    "en": "Software Engineer | Backend & Full Stack"
+  },
+  "location": "Tubarão – SC",
+  "email": "lein0rb4g@gmail.com",
+  "links": {
+    "linkedin": "https://linkedin.com/in/gabriel-antunes-rocha",
+    "github": "https://github.com/dryingcore"
+  }
 }
