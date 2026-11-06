@@ -7,6 +7,7 @@ import styles from './ActivitiesOverview.module.css';
 const GROUPS = [
   ['app', 'shell.overview.groupApps'],
   ['setting', 'shell.overview.groupSettings'],
+  ['portfolio', 'shell.overview.groupPortfolio'],
   ['file', 'shell.overview.groupFiles'],
 ] as const;
 
@@ -34,7 +35,9 @@ export function SearchResults({
                     ? programs.find((p) => p.id === result.appId)?.icon
                     : result.kind === 'setting'
                       ? 'preferences-system'
-                      : 'text-x-generic';
+                      : result.kind === 'portfolio'
+                        ? programs.find((p) => p.id === result.appId)?.icon
+                        : 'text-x-generic';
                 return (
                   <button
                     key={

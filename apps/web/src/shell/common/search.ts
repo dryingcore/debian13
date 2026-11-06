@@ -3,12 +3,20 @@ import type { SettingsPageId } from '../../programs/sdk/index.ts';
 export type SearchResult =
   | { kind: 'app'; appId: string; title: string }
   | { kind: 'setting'; page: SettingsPageId; title: string }
+  | { kind: 'portfolio'; appId: 'projects' | 'about'; path: string; title: string }
   | { kind: 'file'; path: string; title: string };
 
 export interface SearchSources {
   apps: ReadonlyArray<{ appId: string; title: string }>;
   files: () => Promise<ReadonlyArray<{ path: string; title: string }>>;
   settings: ReadonlyArray<{ page: SettingsPageId; title: string; keywords: readonly string[] }>;
+  /** Projects and experience items; `path` is passed to the app as `args.path`. */
+  portfolio?: ReadonlyArray<{
+    appId: 'projects' | 'about';
+    path: string;
+    title: string;
+    keywords: readonly string[];
+  }>;
 }
 
 export const fold = (text: string) =>
@@ -42,7 +50,7 @@ function rank<T extends { title: string }>(
     .map(({ item }) => item);
 }
 
-/** Unified Activities search: apps, then settings pages, then files. Accent/case-insensitive. */
+/** Unified Activities search: apps, settings pages, portfolio, then files. Accent/case-insensitive. */
 export async function searchAll(
   query: string,
   sources: SearchSources,
@@ -58,8 +66,13 @@ export async function searchAll(
   const settings = rank(sources.settings, (s) => score(q, s.title, ...s.keywords), limit).map(
     (s): SearchResult => ({ kind: 'setting', page: s.page, title: s.title }),
   );
+  const portfolio = rank(
+    sources.portfolio ?? [],
+    (p) => score(q, p.title, ...p.keywords),
+    limit,
+  ).map((p): SearchResult => ({ kind: 'portfolio', appId: p.appId, path: p.path, title: p.title }));
   const files = rank(await sources.files(), (f) => score(q, f.title), limit).map(
     (f): SearchResult => ({ kind: 'file', path: f.path, title: f.title }),
   );
-  return [...apps, ...settings, ...files];
+  return [...apps, ...settings, ...portfolio, ...files];
 }

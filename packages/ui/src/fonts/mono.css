@@ -1,0 +1,16 @@
+/* DejaVu Sans Mono — Debian's default monospace font (free licence, see THIRD_PARTY_NOTICES.md). */
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../../node_modules/dejavu-fonts-ttf/ttf/DejaVuSansMono.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'DejaVu Sans Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../../node_modules/dejavu-fonts-ttf/ttf/DejaVuSansMono-Bold.ttf') format('truetype');
+}

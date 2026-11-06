@@ -1,6 +1,7 @@
 import '@fontsource/cantarell/400.css';
 import '@fontsource/cantarell/700.css';
 import './tokens/tokens.css';
+import './fonts/mono.css';
 
 export { cx } from './cx.ts';
 export { LOGOS } from './logos.ts';

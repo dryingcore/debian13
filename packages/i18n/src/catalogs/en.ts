@@ -58,6 +58,7 @@ export const en: Catalog = {
       search: 'Type to search',
       groupApps: 'Applications',
       groupSettings: 'Settings',
+      groupPortfolio: 'Portfolio',
       groupFiles: 'Files',
       noResults: 'No results',
       noWindows: 'No open windows',
@@ -319,6 +320,8 @@ export const en: Catalog = {
     empty: 'No open documents',
   },
   terminal: {
+    welcome:
+      'Type `help` for commands, `neofetch` for a summary and `open about` to get to know me.',
     notFound: '{name}: command not found',
     simulated: '{name}: not available in this simulated shell. Want a real Linux? Type `vm`.',
     unterminatedQuote: 'bash: syntax error: unterminated quote',

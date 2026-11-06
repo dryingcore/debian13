@@ -56,6 +56,7 @@ export const ptBR = {
       search: 'Digite para pesquisar',
       groupApps: 'Aplicativos',
       groupSettings: 'Configurações',
+      groupPortfolio: 'Portfólio',
       groupFiles: 'Arquivos',
       noResults: 'Nenhum resultado',
       noWindows: 'Nenhuma janela aberta',
@@ -317,6 +318,8 @@ export const ptBR = {
     empty: 'Nenhum documento aberto',
   },
   terminal: {
+    welcome:
+      'Digite `help` para ver os comandos, `neofetch` para um resumo e `open about` para me conhecer.',
     notFound: '{name}: comando não encontrado',
     simulated:
       '{name}: não disponível neste shell simulado. Quer um Linux de verdade? Digite `vm`.',

@@ -26,3 +26,4 @@ Assets vendored into `packages/ui/assets` by `tooling/vendor/vendor-assets.sh` (
 ## Fonts
 
 - Cantarell — https://gitlab.gnome.org/GNOME/cantarell-fonts, via `@fontsource/cantarell`. License: SIL Open Font License 1.1
+- DejaVu Sans Mono — https://dejavu-fonts.github.io, via `dejavu-fonts-ttf` (2.37). License: Bitstream Vera Fonts license + public-domain DejaVu changes (free to use and redistribute)

@@ -15,6 +15,9 @@ const sources: SearchSources = {
   settings: [
     { page: 'appearance', title: 'Aparência', keywords: ['tema', 'escuro', 'papel de parede'] },
   ],
+  portfolio: [
+    { appId: 'projects', path: 'cibloir', title: 'Cibloir', keywords: ['BullMQ', 'Hono'] },
+  ],
 };
 
 describe('searchAll', () => {
@@ -33,6 +36,13 @@ describe('searchAll', () => {
     expect(await searchAll('escuro', sources)).toEqual([
       { kind: 'setting', page: 'appearance', title: 'Aparência' },
     ]);
+  });
+
+  it('finds portfolio items by title or keyword, after apps and before files', async () => {
+    expect(await searchAll('cibloir', sources)).toEqual([
+      { kind: 'portfolio', appId: 'projects', path: 'cibloir', title: 'Cibloir' },
+    ]);
+    expect((await searchAll('bullmq', sources))[0]?.kind).toBe('portfolio');
   });
 
   it('returns nothing for blank queries and respects the per-kind limit', async () => {
