@@ -316,6 +316,13 @@ export const ptBR = {
     saveFailed: 'Não foi possível salvar “{name}”',
     empty: 'Nenhum documento aberto',
   },
+  terminal: {
+    notFound: '{name}: comando não encontrado',
+    simulated:
+      '{name}: não disponível neste shell simulado. Quer um Linux de verdade? Digite `vm`.',
+    unterminatedQuote: 'bash: erro de sintaxe: aspas não fechadas',
+    syntaxError: 'bash: erro de sintaxe próximo ao token inesperado `{near}`',
+  },
   files: {
     itemCount: { one: '{count} item', other: '{count} itens' },
     back: 'Voltar',

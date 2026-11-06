@@ -318,6 +318,12 @@ export const en: Catalog = {
     saveFailed: 'Could not save “{name}”',
     empty: 'No open documents',
   },
+  terminal: {
+    notFound: '{name}: command not found',
+    simulated: '{name}: not available in this simulated shell. Want a real Linux? Type `vm`.',
+    unterminatedQuote: 'bash: syntax error: unterminated quote',
+    syntaxError: 'bash: syntax error near unexpected token `{near}`',
+  },
   files: {
     itemCount: { one: '{count} item', other: '{count} items' },
     back: 'Back',
