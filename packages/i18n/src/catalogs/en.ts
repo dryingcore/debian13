@@ -286,6 +286,17 @@ export const en: Catalog = {
     cvUnavailable: 'Résumé unavailable',
     noFile: 'Open a PDF from Files to view it here.',
   },
+  imageViewer: {
+    previous: 'Previous image',
+    next: 'Next image',
+    zoomIn: 'Zoom in',
+    zoomOut: 'Zoom out',
+    fit: 'Fit to window',
+    setBackground: 'Set as Background',
+    backgroundSet: 'Background changed',
+    unavailable: 'Image unavailable',
+    noFile: 'Open an image from Files to view it here.',
+  },
   files: {
     itemCount: { one: '{count} item', other: '{count} items' },
     back: 'Back',

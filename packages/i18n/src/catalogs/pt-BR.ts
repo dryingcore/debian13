@@ -284,6 +284,17 @@ export const ptBR = {
     cvUnavailable: 'Currículo indisponível',
     noFile: 'Abra um PDF pelo Arquivos para visualizá-lo aqui.',
   },
+  imageViewer: {
+    previous: 'Imagem anterior',
+    next: 'Próxima imagem',
+    zoomIn: 'Aumentar zoom',
+    zoomOut: 'Diminuir zoom',
+    fit: 'Ajustar à janela',
+    setBackground: 'Definir como plano de fundo',
+    backgroundSet: 'Plano de fundo alterado',
+    unavailable: 'Imagem indisponível',
+    noFile: 'Abra uma imagem pelo Arquivos para visualizá-la aqui.',
+  },
   files: {
     itemCount: { one: '{count} item', other: '{count} itens' },
     back: 'Voltar',
