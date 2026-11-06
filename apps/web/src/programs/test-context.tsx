@@ -8,8 +8,9 @@ export async function launchForTest(
   manifest: ProgramManifest,
   locale: Locale = 'pt-BR',
   args = {},
+  others: readonly ProgramManifest[] = [],
 ) {
-  const kernel = await createTestKernel([manifest]);
+  const kernel = await createTestKernel([manifest, ...others]);
   const { pid, windowId } = await kernel.launch(manifest.id, args);
   const contextFor = (l: Locale): ProgramContext =>
     buildProgramContext(
