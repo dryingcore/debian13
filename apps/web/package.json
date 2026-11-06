@@ -13,6 +13,7 @@
     "@portfolio/ui": "workspace:*",
     "idb": "^8.0.4",
     "motion": "^14.6.0",
+    "pdfjs-dist": "^6.4.299",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zustand": "^5.0.16"
