@@ -41,6 +41,7 @@ Os ADRs 0004, 0005 e 0007 (navegador, proxy e DOOM) chegam com os próximos subp
 - [Setup](desenvolvimento/setup.md)
 - [Convenções e fronteiras entre camadas](desenvolvimento/convencoes.md)
 - [Como criar um programa](desenvolvimento/como-criar-um-programa.md)
+- [Fluxo de branches e CI](desenvolvimento/fluxo-de-branches.md)
 
 ## Conteúdo, testes e operação
 

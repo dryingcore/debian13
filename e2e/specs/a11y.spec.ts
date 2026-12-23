@@ -4,6 +4,17 @@ import { expect, test } from '../fixtures.ts';
 import { SessionPage } from '../pages/SessionPage.ts';
 
 async function expectNoSeriousViolations(page: Page) {
+  // Fades (overview, popovers) would make axe measure contrast mid-animation on slow runners.
+  // Infinite ones (blinking cursors, spinners) never finish and are ignored.
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        (animation) =>
+          animation.playState !== 'running' ||
+          animation.effect?.getComputedTiming().iterations === Infinity,
+      ),
+  );
   const results = await new AxeBuilder({ page }).analyze();
   const serious = results.violations.filter(
     (v) => v.impact === 'serious' || v.impact === 'critical',

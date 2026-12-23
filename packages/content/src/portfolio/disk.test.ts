@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { buildBaseDisk } from '../base-disk.ts';
@@ -10,10 +12,20 @@ const contentRoot = fileURLToPath(new URL('../..', import.meta.url));
 const uiAssetsRoot = fileURLToPath(new URL('../../../ui/assets', import.meta.url));
 const profile = parseProfile(JSON.parse(readFileSync(`${contentRoot}/profile.json`, 'utf8')));
 const portfolio = loadPortfolio(contentRoot);
+// The real CV is private (absent in CI): "with CV" builds use a copy of the content with a stub PDF.
+const withStubCv = (() => {
+  const root = mkdtempSync(join(tmpdir(), 'content-'));
+  for (const entry of ['profile.json', 'assets', 'desktop', 'portfolio']) {
+    cpSync(join(contentRoot, entry), join(root, entry), { recursive: true });
+  }
+  mkdirSync(join(root, 'private'));
+  writeFileSync(join(root, 'private', 'Gabriel_Rocha_CV.pdf'), '%PDF-1.4 stub');
+  return root;
+})();
 const build = (cvAvailable: boolean) =>
   buildBaseDisk({
     profile,
-    contentRoot,
+    contentRoot: cvAvailable ? withStubCv : contentRoot,
     uiAssetsRoot,
     now: 1,
     portfolio: { ...portfolio, cvAvailable },
