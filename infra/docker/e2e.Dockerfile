@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Playwright runner with the e2e workspace dependencies (browsers come with the base image).
-FROM mcr.microsoft.com/playwright:v1.64.1-noble
+FROM mcr.microsoft.com/playwright:v1.66.1-noble
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
 # Node 25+ no longer bundles corepack, so pnpm is pinned through npm.
