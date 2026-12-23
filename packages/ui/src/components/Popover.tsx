@@ -27,6 +27,12 @@ export function Popover({
 }: PopoverProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
+  // Callers often pass an inline onClose: keep it out of the focus effect's dependencies,
+  // or every parent re-render (a clock tick) would move focus back to the first item.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
 
   useLayoutEffect(() => {
     if (!open || !anchor || !ref.current) return;
@@ -47,14 +53,14 @@ export function Popover({
     if (root) (focusableIn(root)[0] ?? root).focus();
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (!root?.contains(target) && !anchor?.contains(target)) onClose();
+      if (!root?.contains(target) && !anchor?.contains(target)) onCloseRef.current();
     };
     document.addEventListener('pointerdown', onPointerDown);
     return () => {
       document.removeEventListener('pointerdown', onPointerDown);
       anchor?.focus();
     };
-  }, [open, anchor, onClose]);
+  }, [open, anchor]);
 
   if (!open) return null;
   return createPortal(
