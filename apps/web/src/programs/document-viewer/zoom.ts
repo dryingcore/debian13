@@ -13,3 +13,8 @@ export function fitWidthScale(pageWidth: number, containerWidth: number): number
   if (pageWidth <= 0 || containerWidth <= 0) return 1;
   return containerWidth / pageWidth;
 }
+
+/** The zoom level on screen: in fit mode, the scale the page was last rendered at. */
+export function resolveZoom(scale: number | 'fit', fitScale: number): number {
+  return scale === 'fit' ? fitScale : scale;
+}

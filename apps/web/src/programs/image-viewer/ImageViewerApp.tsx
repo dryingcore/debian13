@@ -1,18 +1,15 @@
 import { basename, dirname } from '@portfolio/kernel';
 import { Button, IconButton } from '@portfolio/ui';
-import { useEffect, useState, type WheelEvent } from 'react';
+import { useEffect, useRef, useState, type WheelEvent } from 'react';
 import { useDirectory, useFileUrl, type ProgramComponent } from '../sdk/index.ts';
-import { siblingImages, step } from './gallery.ts';
+import { siblingImages, step, zoomFrom } from './gallery.ts';
 import styles from './ImageViewerApp.module.css';
-
-const MIN_ZOOM = 0.25;
-const MAX_ZOOM = 8;
-const clamp = (z: number) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z));
 
 const ImageViewerApp: ProgramComponent = ({ ctx }) => {
   const { t } = ctx;
   const [path, setPath] = useState<string | null>(ctx.args.path ?? null);
   const [zoom, setZoom] = useState<number | 'fit'>('fit');
+  const imageRef = useRef<HTMLImageElement>(null);
   const folder = path ? dirname(path) : ctx.home;
   const { entries } = useDirectory(ctx, folder);
   const url = useFileUrl(ctx, path);
@@ -28,7 +25,9 @@ const ImageViewerApp: ProgramComponent = ({ ctx }) => {
     setZoom('fit');
   };
   const zoomBy = (factor: number) => {
-    setZoom((z) => clamp((z === 'fit' ? 1 : z) * factor));
+    const image = imageRef.current;
+    const size = { shownWidth: image?.clientWidth ?? 0, naturalWidth: image?.naturalWidth ?? 0 };
+    setZoom((z) => zoomFrom(z, size, factor));
   };
 
   if (!path) {
@@ -112,6 +111,7 @@ const ImageViewerApp: ProgramComponent = ({ ctx }) => {
           <img
             src={url}
             alt={basename(path)}
+            ref={imageRef}
             data-testid="image-viewer-image"
             className={zoom === 'fit' ? styles.fitImage : undefined}
             style={zoom === 'fit' ? undefined : { transform: `scale(${String(zoom)})` }}

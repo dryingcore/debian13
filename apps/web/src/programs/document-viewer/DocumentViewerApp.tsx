@@ -4,7 +4,7 @@ import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { useEffect, useRef, useState } from 'react';
 import { usePortfolio, type ProgramComponent } from '../sdk/index.ts';
 import { loadPdf } from './pdf.ts';
-import { fitWidthScale, nextZoom } from './zoom.ts';
+import { fitWidthScale, nextZoom, resolveZoom } from './zoom.ts';
 import styles from './DocumentViewerApp.module.css';
 
 type State =
@@ -20,6 +20,8 @@ const DocumentViewerApp: ProgramComponent = ({ ctx }) => {
   const [state, setState] = useState<State>(path ? { status: 'loading' } : { status: 'missing' });
   const [page, setPage] = useState(1);
   const [scale, setScale] = useState<number | 'fit'>('fit');
+  // Scale of the last fit-to-width render, so zoom steps start from what is on screen.
+  const fitScale = useRef(1);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +55,8 @@ const DocumentViewerApp: ProgramComponent = ({ ctx }) => {
       if (cancelled || !canvasRef.current) return;
       const base = pdfPage.getViewport({ scale: 1 });
       const width = (viewportRef.current?.clientWidth ?? base.width) - 32;
-      const effective = scale === 'fit' ? fitWidthScale(base.width, width) : scale;
+      fitScale.current = fitWidthScale(base.width, width);
+      const effective = resolveZoom(scale, fitScale.current);
       const ratio = window.devicePixelRatio || 1;
       const viewport = pdfPage.getViewport({ scale: effective * ratio });
       const canvas = canvasRef.current;
@@ -84,7 +87,10 @@ const DocumentViewerApp: ProgramComponent = ({ ctx }) => {
   }
 
   const total = state.status === 'ready' ? state.doc.numPages : 0;
-  const currentScale = scale === 'fit' ? 1 : scale;
+  // Read in the click handlers (not during render): the fit scale lives in a ref.
+  const zoom = (dir: 1 | -1) => {
+    setScale(nextZoom(resolveZoom(scale, fitScale.current), dir));
+  };
   const download = () => {
     if (state.status !== 'ready' || !path) return;
     const url = URL.createObjectURL(new Blob([state.bytes.slice()], { type: 'application/pdf' }));
@@ -122,7 +128,7 @@ const DocumentViewerApp: ProgramComponent = ({ ctx }) => {
           icon="pan-start-symbolic"
           label={t('documentViewer.zoomOut')}
           onClick={() => {
-            setScale(nextZoom(currentScale, -1));
+            zoom(-1);
           }}
         />
         <button
@@ -138,7 +144,7 @@ const DocumentViewerApp: ProgramComponent = ({ ctx }) => {
           icon="pan-end-symbolic"
           label={t('documentViewer.zoomIn')}
           onClick={() => {
-            setScale(nextZoom(currentScale, 1));
+            zoom(1);
           }}
         />
         <IconButton
