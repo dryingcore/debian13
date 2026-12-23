@@ -6,7 +6,7 @@ import {
   type Stat,
   type VfsError,
 } from '@portfolio/kernel';
-import { mimeTypeOf } from '@portfolio/kernel';
+import { dirname, isSameOrDescendant, mimeTypeOf } from '@portfolio/kernel';
 import { useEffect, useState } from 'react';
 import { useStore } from 'zustand';
 import type { ProgramContext } from './types.ts';
@@ -48,10 +48,23 @@ export function useDirectory(ctx: Pick<ProgramContext, 'fs'>, path: string): Dir
       );
     };
     load();
-    const unwatch = ctx.fs.watch(path, load);
+    // Children change → reload. The folder itself (or a parent) renamed, moved or deleted shows
+    // up only in its parents' watchers: reload then too, which reports ENOENT or recovers.
+    const affectsPath = (change: { path: string; oldPath?: string }) =>
+      isSameOrDescendant(path, change.path) ||
+      (change.oldPath !== undefined && isSameOrDescendant(path, change.oldPath));
+    const unwatchers = [ctx.fs.watch(path, load)];
+    for (let dir = path; dir !== '/';) {
+      dir = dirname(dir);
+      unwatchers.push(
+        ctx.fs.watch(dir, (change) => {
+          if (affectsPath(change)) load();
+        }),
+      );
+    }
     return () => {
       active = false;
-      unwatch();
+      for (const unwatch of unwatchers) unwatch();
     };
   }, [ctx.fs, path]);
 
