@@ -53,7 +53,11 @@ export function useWindowResize(windowId: string, frameRef: RefObject<HTMLElemen
     onPointerUp: () => {
       const state = active.current;
       active.current = null;
-      if (state) kernel.windows.resize(windowId, state.last);
+      if (!state) return;
+      kernel.windows.resize(windowId, state.last);
+      // The kernel may clamp the rect; React will not rewrite styles whose props did not change.
+      const committed = kernel.windows.store.getState().windows[windowId]?.bounds;
+      if (committed) apply(committed);
     },
   });
 }

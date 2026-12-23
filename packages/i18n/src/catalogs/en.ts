@@ -144,6 +144,12 @@ export const en: Catalog = {
       title: 'Storage unavailable',
       body: 'Your browser blocked local storage. Changes will not be saved.',
     },
+    bootFailed: {
+      title: 'The system could not start',
+      body: 'Something went wrong while loading your files and settings.',
+      retry: 'Try again',
+      reset: 'Erase local data and restart',
+    },
   },
   settings: {
     title: 'Settings',

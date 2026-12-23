@@ -111,6 +111,8 @@
 .lock {
   position: fixed;
   inset: 0;
+  /* Covers the phone shell, which stays mounted while locked. */
+  z-index: 10000;
   display: flex;
   flex-direction: column;
   align-items: center;

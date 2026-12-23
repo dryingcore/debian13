@@ -24,9 +24,26 @@ export function TrashView({ ctx }: { ctx: ProgramContext }) {
     };
   }, [ctx]);
 
+  // One failing item (e.g. already restored from another window) must not stop the others.
+  const report = (count: number) => {
+    if (count > 0) {
+      ctx.notify({
+        title: ctx.t('files.operationFailed', { count }),
+        icon: 'dialog-warning-symbolic',
+      });
+    }
+  };
   const each = async (action: (name: string) => Promise<unknown>) => {
-    for (const name of selected) await action(name);
+    let failed = 0;
+    for (const name of selected) {
+      try {
+        await action(name);
+      } catch {
+        failed++;
+      }
+    }
     setSelected(new Set());
+    report(failed);
   };
   const date = new Intl.DateTimeFormat(ctx.locale, { dateStyle: 'short', timeStyle: 'short' });
 
@@ -123,7 +140,9 @@ export function TrashView({ ctx }: { ctx: ProgramContext }) {
             variant: 'destructive',
             onClick: () => {
               setConfirmEmpty(false);
-              void ctx.trash.empty();
+              ctx.trash.empty().catch(() => {
+                report(1);
+              });
             },
           },
         ]}

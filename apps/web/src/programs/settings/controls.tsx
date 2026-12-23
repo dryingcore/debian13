@@ -46,8 +46,14 @@ export function OptionGroup<T extends string>({
                   : 0;
             if (!delta) return;
             event.preventDefault();
-            const next = options[(index + delta + options.length) % options.length];
-            if (next) onChange(next.value);
+            const target = (index + delta + options.length) % options.length;
+            const next = options[target];
+            if (!next) return;
+            onChange(next.value);
+            // Radiogroup pattern: focus follows the checked radio, so the next arrow continues.
+            const radios =
+              event.currentTarget.parentElement?.querySelectorAll<HTMLElement>('[role="radio"]');
+            radios?.[target]?.focus();
           }}
         >
           {option.render ?? option.label}

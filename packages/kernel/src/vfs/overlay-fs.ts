@@ -134,6 +134,16 @@ export function createOverlayFs(deps: OverlayFsDeps): FileSystem {
     }
   }
 
+  /** copyTree that undoes its partial work when a read or write fails midway. */
+  async function copyTreeOrUndo(from: string, to: string): Promise<void> {
+    try {
+      await copyTree(from, to);
+    } catch (error) {
+      if (await node(to).catch(() => undefined)) await removeTree(to).catch(() => undefined);
+      throw error;
+    }
+  }
+
   async function checkDestination(from: string, to: string): Promise<void> {
     await require(from);
     if (from === '/' || (isSameOrDescendant(to, from) && to !== from)) {
@@ -221,7 +231,7 @@ export function createOverlayFs(deps: OverlayFsDeps): FileSystem {
         const target = normalize(to);
         if (source === target) return;
         await checkDestination(source, target);
-        await copyTree(source, target);
+        await copyTreeOrUndo(source, target);
         await removeTree(source);
         notify({ path: target, kind: 'rename', oldPath: source });
       }),
@@ -231,7 +241,7 @@ export function createOverlayFs(deps: OverlayFsDeps): FileSystem {
         const source = normalize(from);
         const target = normalize(to);
         await checkDestination(source, target);
-        await copyTree(source, target);
+        await copyTreeOrUndo(source, target);
         notify({ path: target, kind: 'create' });
       }),
 

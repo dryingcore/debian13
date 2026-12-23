@@ -142,6 +142,12 @@ export const ptBR = {
       title: 'Armazenamento indisponível',
       body: 'Seu navegador bloqueou o armazenamento local. As alterações não serão salvas.',
     },
+    bootFailed: {
+      title: 'Não foi possível iniciar o sistema',
+      body: 'Algo deu errado ao carregar seus arquivos e configurações.',
+      retry: 'Tentar de novo',
+      reset: 'Apagar dados locais e reiniciar',
+    },
   },
   settings: {
     title: 'Configurações',

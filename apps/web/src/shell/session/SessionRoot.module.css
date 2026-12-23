@@ -1,0 +1,4 @@
+/* Transparent wrapper: the shells position themselves against the viewport. */
+.shell {
+  display: contents;
+}

@@ -11,10 +11,11 @@ export interface ShortcutHandlers {
 }
 
 /** Global desktop shortcuts (Alt+Tab is handled by AltTabSwitcher). */
-export function useShortcuts(handlers: ShortcutHandlers): void {
+export function useShortcuts(handlers: ShortcutHandlers, enabled = true): void {
   const kernel = useKernel();
 
   useEffect(() => {
+    if (!enabled) return;
     let superAlone = false;
     const focusedWindow = () => kernel.windows.store.getState().focusedId;
 
@@ -69,5 +70,5 @@ export function useShortcuts(handlers: ShortcutHandlers): void {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [kernel, handlers]);
+  }, [kernel, handlers, enabled]);
 }

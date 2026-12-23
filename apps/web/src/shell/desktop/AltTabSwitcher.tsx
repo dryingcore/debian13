@@ -18,7 +18,7 @@ function appsByFocus(
 }
 
 /** Hold Alt and press Tab to cycle through apps; releasing Alt focuses the selection. */
-export function AltTabSwitcher() {
+export function AltTabSwitcher({ enabled = true }: { enabled?: boolean }) {
   const kernel = useKernel();
   const t = useTranslator();
   const [state, setState] = useState<{
@@ -31,6 +31,7 @@ export function AltTabSwitcher() {
   }, [state]);
 
   useEffect(() => {
+    if (!enabled) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Tab' || !event.altKey) return;
       event.preventDefault();
@@ -60,7 +61,7 @@ export function AltTabSwitcher() {
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('keyup', onKeyUp, true);
     };
-  }, [kernel]);
+  }, [kernel, enabled]);
 
   if (!state) return null;
   return (
