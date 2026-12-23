@@ -25,7 +25,7 @@ test.describe('activities overview @desktop', () => {
     await os.waitForDesktop();
     await page.keyboard.type('docu');
     await expect(
-      page.getByTestId('search-results').getByRole('button', { name: 'Documentos' }),
+      page.getByTestId('search-results').getByRole('button', { name: 'Documentos', exact: true }),
     ).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('activities-overview')).toBeHidden();

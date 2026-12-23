@@ -35,7 +35,7 @@
   border-right: 1px solid var(--borders);
 }
 
-.tab > button[role='tab'] {
+.tabButton {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -53,7 +53,7 @@
   background: var(--view-bg);
 }
 
-.activeTab > button[role='tab'] {
+.activeTab > .tabButton {
   color: var(--view-fg);
   font-weight: 700;
 }

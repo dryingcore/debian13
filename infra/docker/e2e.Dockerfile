@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 # Playwright runner with the e2e workspace dependencies (browsers come with the base image).
 FROM mcr.microsoft.com/playwright:v1.64.1-noble
-ENV PNPM_HOME=/pnpm \
-    COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable && corepack prepare --activate pnpm@11.28.8
+# Node 25+ no longer bundles corepack, so pnpm is pinned through npm.
+RUN npm install --global pnpm@11.28.8
 WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY e2e/package.json e2e/package.json

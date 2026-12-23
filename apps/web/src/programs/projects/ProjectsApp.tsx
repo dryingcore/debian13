@@ -57,7 +57,6 @@ const ProjectsApp: ProgramComponent = ({ ctx }) => {
           {visible.map((project) => (
             <Card
               key={project.slug}
-              label={project.title}
               onClick={() => {
                 setSelected(project.slug);
               }}

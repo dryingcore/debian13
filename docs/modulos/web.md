@@ -20,7 +20,7 @@ SPA em Vite + React 19 que compõe o kernel com os adapters do navegador e rende
 | `createIdbWritableStore(dbName?)`                                                                 | Port `WritableStore` em IndexedDB (banco `debian-os`, store `files` indexado por `parent`). Cota estourada → `VfsError('ENOSPC')` |
 | `createIdbSettingsPort(dbName?)`                                                                  | Port `SettingsPort` (store `settings`, chave `current`)                                                                           |
 | `StorageUnavailableError`                                                                         | IndexedDB indisponível → o boot cai para stores em memória e mostra uma notificação                                               |
-| `parseLaunchParams(search)`                                                                       | `?boot=skip`, `?open=<app>` (implica pular o boot), `?path=<caminho>`                                                             |
+| `parseLaunchParams(search)`                                                                       | `?boot=skip`, `?open=<app>` (implica pular o boot), `?path=<caminho>`, `?welcome=0` (não abrir o "Sobre mim" na primeira visita)  |
 | `<KernelProvider manifests>`                                                                      | Faz o boot do kernel uma vez; tela preta até ficar pronto                                                                         |
 | `useKernel`, `useLaunchParams`, `useKernelStore`, `useSettings`, `useTranslator`, `useFormFactor` | Hooks do shell (programas usam o SDK)                                                                                             |
 | `useThemeApplier()`                                                                               | Aplica tema, cor de destaque, texto grande, "reduzir animações" e `lang` no `<html>`                                              |
@@ -42,3 +42,7 @@ export default defineProgram({
 ```
 
 O componente recebe `{ ctx: ProgramContext }`: fs, lixeira, `launch`, `openPath`, `appsForPath`, `notify`, configurações, controle da janela, `t`, `locale` e `formFactor` (`desktop`/`mobile`). Hooks: `useSettingValue(ctx, grupo, chave)` e `useDirectory(ctx, caminho)` (lista e acompanha mudanças via `fs.watch`).
+
+Conteúdo do portfólio: `portfolioFor(ctx)` (alias `usePortfolio`) devolve perfil público, Sobre mim, experiência, habilidades e projetos no idioma de `ctx.locale`, além de `cvPath` (ou `null` sem o PDF). Os tipos (`Project`, `ExperienceItem`…) são reexportados pelo SDK, então os programas não importam `@portfolio/content`.
+
+Catálogo, tipos MIME e o uso do SDK por app: [Programas](../arquitetura/programas.md).

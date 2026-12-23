@@ -104,6 +104,7 @@ const TerminalApp: ProgramComponent = ({ ctx }) => {
 
     let state: LineState = emptyLine;
     let busy = false;
+    let finished = 0;
     const redraw = () => {
       term.write(`\r\x1b[K${prompt()}${state.line}`);
       const back = state.line.length - state.cursor;
@@ -150,6 +151,8 @@ const TerminalApp: ProgramComponent = ({ ctx }) => {
         await shell.run(line);
         busy = false;
         redraw();
+        // Lets tests (and assistive tooling) know a command line has completed.
+        element.dataset['commands'] = String(++finished);
         return;
       }
       state = next;
@@ -183,7 +186,7 @@ const TerminalApp: ProgramComponent = ({ ctx }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div ref={host} className={styles.terminal} data-testid="terminal" />;
+  return <div ref={host} className={styles.terminal} data-testid="terminal" data-commands="0" />;
 };
 
 export default TerminalApp;

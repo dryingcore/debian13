@@ -173,7 +173,7 @@ const TextEditorApp: ProgramComponent = ({ ctx }) => {
           </Button>
         )}
       </div>
-      <div className={styles.tabs} role="tablist">
+      <div className={styles.tabs}>
         {state.tabs.map((tab) => (
           <div
             key={tab.id}
@@ -181,8 +181,9 @@ const TextEditorApp: ProgramComponent = ({ ctx }) => {
           >
             <button
               type="button"
-              role="tab"
-              aria-selected={tab.id === state.activeId}
+              className={styles.tabButton}
+              data-testid="editor-tab"
+              aria-current={tab.id === state.activeId ? 'true' : undefined}
               onClick={() => {
                 dispatch({ type: 'activate', id: tab.id });
               }}

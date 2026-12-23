@@ -44,7 +44,8 @@ export function CodeEditor({ docId, fileName, value, onChange, label }: CodeEdit
           basicSetup,
           theme,
           language.current.of([]),
-          EditorView.contentAttributes.of({ 'aria-label': label }),
+          // tabindex makes the editable content count as focusable for the scroll container (axe).
+          EditorView.contentAttributes.of({ 'aria-label': label, tabindex: '0' }),
           EditorView.updateListener.of((update) => {
             if (update.docChanged) onChangeRef.current(update.state.doc.toString());
           }),
