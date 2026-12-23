@@ -82,8 +82,9 @@ const TextEditorApp: ProgramComponent = ({ ctx }) => {
 
   const write = async (tab: EditorTab, path: string) => {
     try {
-      await ctx.fs.writeFile(path, tab.text);
-      dispatch({ type: 'saved', id: tab.id, path, title: basename(path) });
+      const { text } = tab;
+      await ctx.fs.writeFile(path, text);
+      dispatch({ type: 'saved', id: tab.id, path, title: basename(path), text });
       ctx.notify({ title: t('textEditor.saved', { name: basename(path) }) });
     } catch {
       ctx.notify({

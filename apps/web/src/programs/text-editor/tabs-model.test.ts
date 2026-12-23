@@ -18,8 +18,21 @@ describe('tabsReducer', () => {
     const id = state.activeId ?? '';
     state = tabsReducer(state, { type: 'edit', id, text: 'A!' });
     expect(isDirty(state.tabs[0]!)).toBe(true);
-    state = tabsReducer(state, { type: 'saved', id, path: '/a.md', title: 'a.md' });
+    state = tabsReducer(state, { type: 'saved', id, path: '/a.md', title: 'a.md', text: 'A!' });
     expect(isDirty(state.tabs[0]!)).toBe(false);
+  });
+
+  it('keeps edits typed while a save was in flight', () => {
+    let state = open(initialTabs, '/a.md', 'A');
+    const id = state.activeId ?? '';
+    state = tabsReducer(state, { type: 'edit', id, text: 'A!' });
+    // Save starts with "A!", the user types on before the write resolves.
+    state = tabsReducer(state, { type: 'edit', id, text: 'A!!' });
+    state = tabsReducer(state, { type: 'saved', id, path: '/a.md', title: 'a.md', text: 'A!' });
+    expect(isDirty(state.tabs[0]!)).toBe(true);
+    // The watcher then reports the write itself: the newer text must survive.
+    state = tabsReducer(state, { type: 'externalChange', path: '/a.md', text: 'A!' });
+    expect(state.tabs[0]?.text).toBe('A!!');
   });
 
   it('reloads clean tabs on external changes but keeps unsaved edits', () => {

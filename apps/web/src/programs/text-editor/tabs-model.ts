@@ -17,7 +17,8 @@ export type TabsAction =
   | { type: 'open'; path: string; title: string; text: string }
   | { type: 'new'; title: string }
   | { type: 'edit'; id: string; text: string }
-  | { type: 'saved'; id: string; path: string; title: string }
+  /** `text` is what was written: edits typed during the write stay unsaved. */
+  | { type: 'saved'; id: string; path: string; title: string; text: string }
   | { type: 'close'; id: string }
   | { type: 'activate'; id: string }
   | { type: 'externalChange'; path: string; text: string };
@@ -55,7 +56,7 @@ export function tabsReducer(state: TabsState, action: TabsAction): TabsState {
         ...state,
         tabs: state.tabs.map((t) =>
           t.id === action.id
-            ? { ...t, path: action.path, title: action.title, savedText: t.text }
+            ? { ...t, path: action.path, title: action.title, savedText: action.text }
             : t,
         ),
       };
