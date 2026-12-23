@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "valibot": "^1.5.0",
-    "zustand": "^5.0.16"
+    "valibot": "^1.6.0",
+    "zustand": "^5.1.0"
   }
 }
