@@ -19,6 +19,7 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     allowedHosts: ['os.localhost', 'localhost'],
-    hmr: { clientPort: httpsPort, protocol: 'wss', host: 'os.localhost' },
+    // The browser reaches HMR through Caddy (wss://os.localhost), not the container port.
+    ws: { clientPort: httpsPort, protocol: 'wss', host: 'os.localhost' },
   },
 });
