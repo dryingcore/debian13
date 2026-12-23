@@ -1,0 +1,101 @@
+name: Dependencies
+
+# Weekly: fixes known vulnerabilities, applies minor/patch updates within the declared ranges and
+# opens (or refreshes) a single PR into dev. That PR merges itself once every required check passes.
+on:
+  schedule:
+    - cron: '0 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependencies
+  cancel-in-progress: false
+
+env:
+  BRANCH: chore/dependencias
+  TOOLS: docker compose -f compose.yaml --profile tools run --rm -e CI=true tools
+
+jobs:
+  update:
+    name: update dependencies
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+
+      - name: Build the tools image
+        run: docker compose -f compose.yaml --profile tools build tools
+
+      - name: Fix vulnerabilities and update within ranges
+        run: |
+          # The image links node_modules from /pnpm/store; without the flag pnpm picks /repo/.pnpm-store.
+          $TOOLS sh -c '
+            pnpm audit --fix --store-dir /pnpm/store &&
+            pnpm update -r --store-dir /pnpm/store &&
+            pnpm install --no-frozen-lockfile --store-dir /pnpm/store
+          '
+
+      - name: Keep the Playwright image in step with @playwright/test
+        run: |
+          version=$(node -p "require('./e2e/package.json').devDependencies['@playwright/test'].replace(/^[~^]/, '')")
+          sed -i -E "s|(mcr.microsoft.com/playwright:)v[0-9.]+|\1v$version|" infra/docker/e2e.Dockerfile
+          grep -n '^FROM' infra/docker/e2e.Dockerfile
+
+      - name: Format
+        run: $TOOLS pnpm exec prettier --write package.json pnpm-workspace.yaml '**/package.json'
+
+      - name: Summarize the changes
+        id: changes
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" .
+          if git diff --quiet; then
+            echo "Nothing to update."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          cat > "$RUNNER_TEMP/body.md" <<'EOF'
+          Atualização automática gerada pelo workflow **Dependencies**.
+
+          - `pnpm audit --fix`: corrige vulnerabilidades conhecidas (overrides em `pnpm-workspace.yaml`).
+          - `pnpm update -r`: versões minor e patch dentro das faixas declaradas.
+          - Imagem do Playwright sincronizada com `@playwright/test`.
+
+          Entra sozinho na `dev` quando todos os checks obrigatórios passarem. Versões major ficam para PRs manuais.
+
+          EOF
+          { echo '```'; git diff --stat; echo '```'; } >> "$RUNNER_TEMP/body.md"
+
+      - name: Open or refresh the PR
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$BRANCH"
+          git commit -am "build(deps): fix vulnerabilities and apply minor/patch updates"
+          git push --force origin "$BRANCH"
+          title="Dependências: correções de segurança e atualizações minor/patch"
+          if [ -z "$(gh pr list --head "$BRANCH" --base dev --json number -q '.[].number')" ]; then
+            gh pr create --base dev --head "$BRANCH" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr edit "$BRANCH" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          # Pushes made with GITHUB_TOKEN start no workflow; dispatches do. Check runs attach to the
+          # branch head commit, which is the PR head, so they satisfy the required checks.
+          for workflow in ci.yml security.yml codeql.yml; do
+            gh workflow run "$workflow" --ref "$BRANCH"
+          done
+          gh pr merge "$BRANCH" --auto --merge
+
+      - name: Fail if vulnerabilities remain
+        run: $TOOLS pnpm audit

@@ -41,7 +41,22 @@ Todos rodam em PRs e pushes para `dev`, `homolog` e `main`. Os comandos são os 
 |                | `dependency review` | Dependências novas ou atualizadas no PR, com vulnerabilidade moderada ou acima                                |
 | `codeql.yml`   | `codeql (…)`        | Análise estática de segurança do TypeScript e dos próprios workflows                                          |
 
-`security.yml` e `codeql.yml` também rodam toda segunda-feira, para pegar vulnerabilidades publicadas depois da última mudança. O Dependabot abre PRs semanais para `dev` com atualizações de npm, GitHub Actions e imagens Docker.
+`security.yml` e `codeql.yml` também rodam toda segunda-feira, para pegar vulnerabilidades publicadas depois da última mudança.
+
+## Atualização de dependências
+
+O Dependabot fica desligado. Em seu lugar, o workflow **`deps.yml`** roda toda segunda-feira às 07:00 UTC e também pode ser disparado à mão em _Actions → Dependencies → Run workflow_. Ele:
+
+1. roda `pnpm audit --fix`, que corrige vulnerabilidades conhecidas com overrides em `pnpm-workspace.yaml`;
+2. roda `pnpm update -r`, que aplica versões minor e patch dentro das faixas declaradas;
+3. alinha a imagem Docker do Playwright com a versão de `@playwright/test`;
+4. abre um único PR, da branch `chore/dependencias` para `dev`, ou atualiza o que já existe;
+5. dispara o CI completo nessa branch e liga o auto-merge: o PR entra sozinho quando os checks obrigatórios passam;
+6. termina com falha se ainda sobrar alguma vulnerabilidade que ele não conseguiu corrigir. Nesse caso, a correção é manual.
+
+Versões major e a atualização das imagens Docker do Node e do Caddy ficam para PRs manuais.
+
+As branches são apagadas automaticamente depois do merge. `dev`, `homolog` e `main` ficam de fora, porque os rulesets proíbem apagá-las.
 
 Quando um E2E falha, o relatório do Playwright fica disponível como artefato do job por 7 dias.
 
