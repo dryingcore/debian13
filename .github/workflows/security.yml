@@ -39,12 +39,13 @@ jobs:
         run: docker run --rm -v "$PWD:/repo:ro" zricethezav/gitleaks:latest git /repo --no-banner --redact --verbose
 
   dependency-review:
+    # Independent of Dependabot (disabled): OSV-Scanner checks the lockfile against osv.dev,
+    # a second advisory source next to `pnpm audit`.
     name: dependency review
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/dependency-review-action@v5
-        with:
-          fail-on-severity: moderate
-          comment-summary-in-pr: never
+      - name: OSV-Scanner on pnpm-lock.yaml
+        run: |
+          docker run --rm -v "$PWD:/src:ro" -w /src ghcr.io/google/osv-scanner:latest \
+            scan source --lockfile pnpm-lock.yaml
