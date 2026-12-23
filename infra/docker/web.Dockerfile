@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Multi-stage image for the SPA: dependency layer, dev server, production build and the Caddy runtime.
 
-FROM node:24-bookworm-slim AS base
+FROM node:26-bookworm-slim AS base
 ENV PNPM_HOME=/pnpm \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 ENV PATH=$PNPM_HOME:$PATH
