@@ -23,17 +23,17 @@ export function step(index: number, length: number, dir: 1 | -1): number {
 export const MIN_ZOOM = 0.25;
 export const MAX_ZOOM = 8;
 
+/** Scale at which the image is shown in fit mode (100% before it loads). */
+export function fitRatio(size: { shownWidth: number; naturalWidth: number }): number {
+  return size.naturalWidth > 0 && size.shownWidth > 0 ? size.shownWidth / size.naturalWidth : 1;
+}
+
 /**
- * Next zoom level from the one on screen. In fit mode that is the shown/natural width ratio
- * (100% before the image loads); the lower bound never exceeds the fit scale, so zooming out
- * can never make the image bigger.
+ * Next zoom level from the one on screen. `fit` is the fit-mode scale, measured while the image
+ * was fitted and kept afterwards (a CSS transform does not change the measured width). The
+ * lower bound never exceeds it, so zooming out can never make the image bigger.
  */
-export function zoomFrom(
-  zoom: number | 'fit',
-  size: { shownWidth: number; naturalWidth: number },
-  factor: number,
-): number {
-  const fit = size.naturalWidth > 0 ? size.shownWidth / size.naturalWidth : 1;
+export function zoomFrom(zoom: number | 'fit', fit: number, factor: number): number {
   const base = zoom === 'fit' ? fit : zoom;
   return Math.min(MAX_ZOOM, Math.max(Math.min(MIN_ZOOM, fit), base * factor));
 }

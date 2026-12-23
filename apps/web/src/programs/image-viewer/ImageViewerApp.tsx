@@ -2,7 +2,7 @@ import { basename, dirname } from '@portfolio/kernel';
 import { Button, IconButton } from '@portfolio/ui';
 import { useEffect, useRef, useState, type WheelEvent } from 'react';
 import { useDirectory, useFileUrl, type ProgramComponent } from '../sdk/index.ts';
-import { siblingImages, step, zoomFrom } from './gallery.ts';
+import { fitRatio, siblingImages, step, zoomFrom } from './gallery.ts';
 import styles from './ImageViewerApp.module.css';
 
 const ImageViewerApp: ProgramComponent = ({ ctx }) => {
@@ -10,6 +10,7 @@ const ImageViewerApp: ProgramComponent = ({ ctx }) => {
   const [path, setPath] = useState<string | null>(ctx.args.path ?? null);
   const [zoom, setZoom] = useState<number | 'fit'>('fit');
   const imageRef = useRef<HTMLImageElement>(null);
+  const fitScale = useRef(1);
   const folder = path ? dirname(path) : ctx.home;
   const { entries } = useDirectory(ctx, folder);
   const url = useFileUrl(ctx, path);
@@ -25,9 +26,16 @@ const ImageViewerApp: ProgramComponent = ({ ctx }) => {
     setZoom('fit');
   };
   const zoomBy = (factor: number) => {
+    // Measure only while fitted: once scaled, the layout width is the natural width again.
     const image = imageRef.current;
-    const size = { shownWidth: image?.clientWidth ?? 0, naturalWidth: image?.naturalWidth ?? 0 };
-    setZoom((z) => zoomFrom(z, size, factor));
+    if (zoom === 'fit' && image) {
+      fitScale.current = fitRatio({
+        shownWidth: image.clientWidth,
+        naturalWidth: image.naturalWidth,
+      });
+    }
+    const fit = fitScale.current;
+    setZoom((z) => zoomFrom(z, fit, factor));
   };
 
   if (!path) {
