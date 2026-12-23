@@ -1,0 +1,41 @@
+# Base services shared by every environment. Combine with compose.dev.yaml, compose.prod.yaml or
+# compose.test.yaml (see Makefile). Only features supported by docker-compose 1.29 are used.
+services:
+  caddy:
+    image: caddy:2.11.7-alpine
+    environment:
+      SITE_HOST: ${SITE_HOST:-os.localhost}
+    volumes:
+      - caddy-data:/data
+      - caddy-config:/config
+    extra_hosts:
+      - 'os.localhost:127.0.0.1'
+    healthcheck:
+      test:
+        ['CMD', 'wget', '-q', '-O', '/dev/null', '--no-check-certificate', 'https://os.localhost/']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # Runs lint and unit tests inside the dependency image: `make test`, `make lint`.
+  tools:
+    profiles: ['tools']
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      target: deps
+      network: ${DOCKER_NETWORK:-default}
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+      - /repo/apps/web/node_modules
+      - /repo/packages/kernel/node_modules
+      - /repo/packages/i18n/node_modules
+      - /repo/packages/ui/node_modules
+      - /repo/packages/content/node_modules
+      - /repo/tooling/node_modules
+      - /repo/e2e/node_modules
+
+volumes:
+  caddy-data:
+  caddy-config:

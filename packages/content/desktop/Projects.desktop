@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Link
+Name=Projects
+Name[pt_BR]=Projetos
+Icon=folder-projects
+URL=file://{home}/Projects

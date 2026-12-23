@@ -1,0 +1,51 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--shade);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--duration);
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--shade) 100%, var(--hover));
+  filter: brightness(1.05);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button[data-variant='suggested'] {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+.button[data-variant='destructive'] {
+  background: var(--destructive-bg);
+  color: #ffffff;
+}
+
+.button[data-variant='flat'] {
+  background: transparent;
+  font-weight: 400;
+}
+
+.button[data-variant='flat']:hover {
+  background: var(--hover);
+}
+
+.button[data-variant='pill'] {
+  border-radius: 9999px;
+  padding: 0 24px;
+  min-height: 40px;
+}

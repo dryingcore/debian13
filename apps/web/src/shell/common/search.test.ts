@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+import { searchAll, type SearchSources } from './search.ts';
+
+const sources: SearchSources = {
+  apps: [
+    { appId: 'files', title: 'Arquivos' },
+    { appId: 'settings', title: 'Configurações' },
+  ],
+  files: () =>
+    Promise.resolve([
+      { path: '/home/ana/Desktop', title: 'Área de Trabalho' },
+      { path: '/home/ana/config.txt', title: 'config.txt' },
+      { path: '/home/ana/Documents/minha area.md', title: 'minha area.md' },
+    ]),
+  settings: [
+    { page: 'appearance', title: 'Aparência', keywords: ['tema', 'escuro', 'papel de parede'] },
+  ],
+};
+
+describe('searchAll', () => {
+  it('ignores accents and case, ranking prefixes first', async () => {
+    const results = await searchAll('area', sources);
+    expect(results.map((r) => r.title)).toEqual(['Área de Trabalho', 'minha area.md']);
+  });
+
+  it('lists apps before settings before files', async () => {
+    const results = await searchAll('conf', sources);
+    expect(results.map((r) => r.kind)).toEqual(['app', 'file']);
+    expect(results[0]).toEqual({ kind: 'app', appId: 'settings', title: 'Configurações' });
+  });
+
+  it('matches settings keywords', async () => {
+    expect(await searchAll('escuro', sources)).toEqual([
+      { kind: 'setting', page: 'appearance', title: 'Aparência' },
+    ]);
+  });
+
+  it('returns nothing for blank queries and respects the per-kind limit', async () => {
+    expect(await searchAll('  ', sources)).toEqual([]);
+    expect(await searchAll('a', sources, 1)).toHaveLength(3);
+  });
+});

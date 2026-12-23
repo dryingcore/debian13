@@ -1,0 +1,31 @@
+# Development: Vite dev server behind Caddy with HMR. `make dev`
+services:
+  caddy:
+    environment:
+      CADDY_MODE: dev
+    ports:
+      - '${HTTP_PORT:-80}:80'
+      - '${HTTPS_PORT:-443}:443'
+    volumes:
+      - ./infra/caddy:/etc/caddy:ro
+    depends_on:
+      - web
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      target: dev
+      network: ${DOCKER_NETWORK:-default}
+    environment:
+      HTTPS_PORT: ${HTTPS_PORT:-443}
+    volumes:
+      - .:/repo
+      - /repo/node_modules
+      - /repo/apps/web/node_modules
+      - /repo/packages/kernel/node_modules
+      - /repo/packages/i18n/node_modules
+      - /repo/packages/ui/node_modules
+      - /repo/packages/content/node_modules
+      - /repo/tooling/node_modules
+      - /repo/e2e/node_modules

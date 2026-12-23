@@ -1,0 +1,32 @@
+# End-to-end tests against the production build: `make e2e`.
+# Used with compose.yaml only (not compose.prod.yaml) so no host ports are published and the
+# suite can run next to `make dev` / `make up`.
+services:
+  caddy:
+    image: debian-portfolio-os/web:e2e
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+      target: runtime
+      network: ${DOCKER_NETWORK:-default}
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-dev}
+    environment:
+      CADDY_MODE: static
+
+  e2e:
+    build:
+      context: .
+      dockerfile: infra/docker/e2e.Dockerfile
+      network: ${DOCKER_NETWORK:-default}
+    # Browsers resolve *.localhost to loopback, so the runner shares Caddy's network namespace.
+    network_mode: 'service:caddy'
+    ipc: host
+    environment:
+      CI: ${CI:-}
+      HOST_OWNER: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    depends_on:
+      caddy:
+        condition: service_healthy
+    volumes:
+      - ./e2e/artifacts:/repo/e2e/artifacts

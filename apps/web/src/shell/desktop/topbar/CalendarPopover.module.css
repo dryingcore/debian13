@@ -1,0 +1,97 @@
+.panel {
+  display: flex;
+  gap: 12px;
+  max-width: calc(100vw - 24px);
+}
+
+.notifications {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.notifications ul {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notifications li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  background: var(--card-bg);
+}
+
+.notifications li span {
+  color: var(--dim-fg);
+  font-size: 0.9em;
+}
+
+.empty {
+  margin: auto;
+  color: var(--dim-fg);
+}
+
+.calendar {
+  width: 260px;
+}
+
+.monthHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.monthHeader h3 {
+  margin: 0;
+  font-size: 1em;
+  text-transform: capitalize;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.grid th {
+  padding: 4px 0;
+  color: var(--dim-fg);
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+.grid td {
+  width: 36px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 0.93em;
+}
+
+.outside {
+  color: var(--dim-fg);
+}
+
+.today {
+  background: var(--accent-bg);
+  color: var(--accent-fg);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .panel {
+    flex-direction: column-reverse;
+  }
+
+  .notifications,
+  .calendar {
+    width: auto;
+  }
+}

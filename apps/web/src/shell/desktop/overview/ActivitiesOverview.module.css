@@ -1,0 +1,177 @@
+.overview {
+  position: absolute;
+  inset: 32px 0 0;
+  z-index: 4500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 96px;
+  background: rgba(15, 15, 20, 0.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  color: #ffffff;
+  animation: fade var(--duration) ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.searchBar {
+  width: min(420px, 100%);
+}
+
+.searchBar label {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: 9999px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  margin-top: 24px;
+  overflow-y: auto;
+}
+
+.empty {
+  align-self: center;
+  opacity: 0.7;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.thumbCard {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  border: none;
+  border-radius: var(--radius-window);
+  background: var(--window-bg);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform var(--duration);
+}
+
+.thumbCard:hover {
+  transform: scale(1.03);
+  box-shadow:
+    0 0 0 3px var(--accent-bg),
+    0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.thumbTitle {
+  max-width: 240px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.thumbClose {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  border-radius: 50%;
+  background: #2e2e32;
+  color: #ffffff;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(900px, 100%);
+}
+
+.results h3 {
+  margin: 0 0 8px;
+  font-size: 0.9em;
+  opacity: 0.7;
+}
+
+.resultRow,
+.apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.apps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  width: min(960px, 100%);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 120px;
+  padding: 12px 6px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.appGrid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.pager {
+  display: flex;
+  gap: 8px;
+}
+
+.pageDot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+}
+
+.pageDotActive {
+  background: #ffffff;
+}
+
+.showApps {
+  position: absolute;
+  bottom: 24px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}

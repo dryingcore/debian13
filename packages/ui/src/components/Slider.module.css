@@ -1,0 +1,36 @@
+.slider {
+  position: relative;
+  flex: 1;
+  height: 24px;
+  min-width: 120px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: var(--borders);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent-bg);
+}
+
+.thumb {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,2 @@
+# Development: everything goes to the Vite dev server (HMR over the same HTTPS origin).
+reverse_proxy web:5173

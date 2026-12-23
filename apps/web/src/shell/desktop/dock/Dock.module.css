@@ -1,0 +1,76 @@
+.dock {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 4000;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--dock-border);
+  border-radius: 20px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  transform: translateX(-50%);
+  transition: transform var(--duration) ease;
+}
+
+.hidden {
+  transform: translate(-50%, calc(100% + 16px));
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.separator {
+  align-self: stretch;
+  width: 1px;
+  margin: 6px 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--duration);
+}
+
+.item:hover,
+.focused {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.dots {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  gap: 3px;
+  transform: translateX(-50%);
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.appGrid {
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}

@@ -1,0 +1,19 @@
+.off {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #000000;
+}
+
+.power {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+}
+
+.power:hover {
+  color: #ffffff;
+}

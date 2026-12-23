@@ -1,0 +1,49 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 6px;
+  align-content: start;
+  padding: 12px;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.item:hover {
+  background: var(--hover);
+}
+
+.selected,
+.selected:hover {
+  background: color-mix(in srgb, var(--accent-bg) 25%, transparent);
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.93em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.item[data-dimmed='true'] {
+  opacity: 0.5;
+}
+
+.item:focus-visible {
+  outline: var(--focus-ring);
+}
