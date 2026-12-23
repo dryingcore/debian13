@@ -1,5 +1,7 @@
 # Debian Portfolio OS
 
+[![CI](https://github.com/dryingcore/debian13/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/dryingcore/debian13/actions/workflows/ci.yml) [![Security](https://github.com/dryingcore/debian13/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/dryingcore/debian13/actions/workflows/security.yml) [![CodeQL](https://github.com/dryingcore/debian13/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/dryingcore/debian13/actions/workflows/codeql.yml)
+
 Portfólio pessoal em forma de **Debian GNU/Linux 13 com GNOME** rodando no navegador: boot com GRUB e Plymouth, login, desktop com dock e Atividades, gerenciador de arquivos, Configurações e um modo **Phosh** para celular — tudo feito do zero em TypeScript/React, com um núcleo de SO testável e independente da interface.
 
 ## Rodando
@@ -34,5 +36,13 @@ infra/            Caddy e Dockerfiles
 e2e/              testes Playwright
 docs/             documentação (arquitetura, ADRs, módulos, testes, operação)
 ```
+
+## Contribuindo
+
+PRs vão para `dev`; daí seguem para `homolog` e depois para `main`. O fluxo e os checks do CI estão em [docs/desenvolvimento/fluxo-de-branches.md](docs/desenvolvimento/fluxo-de-branches.md).
+
+## Licença
+
+Código sob a [licença MIT](LICENSE). Ícones, papéis de parede e fontes de terceiros mantêm as licenças próprias, listadas em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Documentação completa em [docs/README.md](docs/README.md). Créditos de ícones, papéis de parede e fontes em [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

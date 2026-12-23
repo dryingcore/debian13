@@ -1,36 +1,109 @@
 name: CI
 
+# Every check runs in Docker through the Makefile, the same commands as on a developer machine.
 on:
-  push:
   pull_request:
+    branches: [dev, homolog, main]
+  push:
+    branches: [dev, homolog, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  # Superseded PR runs are cancelled; pushes to the long-lived branches always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  lint:
+  flow:
+    name: branch flow
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: make lint
+      - name: Check that the PR follows feature → dev → homolog → main
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          fail() { echo "::error title=Branch flow::$1"; exit 1; }
+          case "$BASE" in
+            dev)
+              [ "$HEAD" != main ] || fail "main never flows back into dev."
+              ;;
+            homolog)
+              [ "$HEAD" = dev ] && [ "$HEAD_REPO" = "$REPO" ] ||
+                fail "Only dev of this repository can open a PR into homolog (got $HEAD_REPO:$HEAD)."
+              ;;
+            main)
+              [ "$HEAD" = homolog ] && [ "$HEAD_REPO" = "$REPO" ] ||
+                fail "Only homolog of this repository can open a PR into main (got $HEAD_REPO:$HEAD)."
+              ;;
+            *) fail "Unexpected base branch $BASE." ;;
+          esac
+          echo "OK: $HEAD → $BASE"
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: ESLint (architecture boundaries), Prettier and type checking
+        run: make lint
 
   unit:
+    name: unit
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: make test
+      - uses: actions/checkout@v7
+      - name: Vitest (kernel, ui, i18n, content, web)
+        run: make test
+
+  infra:
+    name: infra
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Hadolint
+        run: |
+          for file in infra/docker/*.Dockerfile; do
+            echo "::group::$file"
+            docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < "$file"
+            echo "::endgroup::"
+          done
+      - name: Compose files
+        run: |
+          cp .env.example .env
+          for overlay in compose.dev.yaml compose.prod.yaml compose.test.yaml; do
+            docker compose -f compose.yaml -f "$overlay" config --quiet
+          done
+          docker compose -f compose.yaml --profile tools config --quiet
+      - name: Caddyfile
+        run: |
+          docker run --rm -v "$PWD/infra/caddy:/etc/caddy:ro" caddy:2.11.7-alpine \
+            caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Production image
+        run: docker compose -f compose.yaml -f compose.prod.yaml build caddy
 
   e2e:
+    name: e2e (${{ matrix.project }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium-desktop, firefox-desktop, chromium-mobile]
     env:
       CI: 'true'
     steps:
-      - uses: actions/checkout@v4
-      - run: make e2e
+      - uses: actions/checkout@v7
+      - name: Playwright against the production build
+        run: make e2e E2E_ARGS="--project=${{ matrix.project }}"
       - if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: playwright-report
+          name: playwright-${{ matrix.project }}
           path: e2e/artifacts
           retention-days: 7
