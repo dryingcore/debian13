@@ -14,6 +14,9 @@ async function expectNoSeriousViolations(page: Page) {
 }
 
 test.describe('accessibility @desktop', () => {
+  // Each axe pass takes several seconds in Firefox; some tests run three of them.
+  test.describe.configure({ timeout: 90_000 });
+
   test('login screen', async ({ os, page }) => {
     await os.goto({ bootSkip: false });
     await expect(new SessionPage(page).login).toBeVisible({ timeout: 10_000 });
