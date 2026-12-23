@@ -16,7 +16,8 @@ const AboutApp: ProgramComponent = ({ ctx }) => {
       timelineRef.current
         ?.querySelector(`[data-id="${CSS.escape(id)}"]`)
         ?.scrollIntoView({ block: 'start' });
-  }, [ctx.args.path]);
+    // Every new launch brings a new args object, so asking for the same entry again scrolls too.
+  }, [ctx.args]);
 
   const copyEmail = () => {
     void navigator.clipboard

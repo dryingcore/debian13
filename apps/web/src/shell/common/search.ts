@@ -6,6 +6,20 @@ export type SearchResult =
   | { kind: 'portfolio'; appId: 'projects' | 'about'; path: string; title: string }
   | { kind: 'file'; path: string; title: string };
 
+/** Stable React key: unique across kinds (a project and an experience may share an id). */
+export function resultKey(result: SearchResult): string {
+  switch (result.kind) {
+    case 'app':
+      return `app:${result.appId}`;
+    case 'setting':
+      return `setting:${result.page}`;
+    case 'portfolio':
+      return `portfolio:${result.appId}:${result.path}`;
+    case 'file':
+      return `file:${result.path}`;
+  }
+}
+
 export interface SearchSources {
   apps: ReadonlyArray<{ appId: string; title: string }>;
   files: () => Promise<ReadonlyArray<{ path: string; title: string }>>;

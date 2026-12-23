@@ -10,6 +10,12 @@ const ProjectsApp: ProgramComponent = ({ ctx }) => {
   const { projects } = usePortfolio(ctx);
   const [tech, setTech] = useState<string | null>(null);
   const [selected, setSelected] = useState<string | null>(ctx.args.path ?? null);
+  // A new launch (search result, terminal `open`) while open hands over new args: show that project.
+  const [handledArgs, setHandledArgs] = useState(ctx.args);
+  if (handledArgs !== ctx.args) {
+    setHandledArgs(ctx.args);
+    if (ctx.args.path) setSelected(ctx.args.path);
+  }
   const current = projects.find((p) => p.slug === selected);
 
   if (current) {

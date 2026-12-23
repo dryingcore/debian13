@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { searchAll, type SearchSources } from './search.ts';
+import { resultKey, searchAll, type SearchSources } from './search.ts';
 
 const sources: SearchSources = {
   apps: [
@@ -49,4 +49,18 @@ describe('searchAll', () => {
     expect(await searchAll('  ', sources)).toEqual([]);
     expect(await searchAll('a', sources, 1)).toHaveLength(3);
   });
+});
+
+it('gives a project and an experience with the same id different keys', () => {
+  const project = {
+    kind: 'portfolio',
+    appId: 'projects',
+    path: 'ghzlog',
+    title: 'GHZLog',
+  } as const;
+  const job = { kind: 'portfolio', appId: 'about', path: 'ghzlog', title: 'GHZLog · CTO' } as const;
+  expect(resultKey(project)).not.toBe(resultKey(job));
+  expect(resultKey({ kind: 'file', path: '/a', title: 'a' })).not.toBe(
+    resultKey({ kind: 'app', appId: '/a', title: 'a' }),
+  );
 });

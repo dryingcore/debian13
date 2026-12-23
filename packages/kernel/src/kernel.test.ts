@@ -71,6 +71,19 @@ describe('createKernel', () => {
     expect(files1.pid).not.toBe(files2.pid);
   });
 
+  it('hands new launch args to a running single-instance app', async () => {
+    const kernel = await createKernel(deps());
+    const first = await kernel.launch('settings', { path: 'appearance' });
+    await kernel.launch('settings', { path: 'region' });
+    expect(kernel.processes.store.getState().processes[first.pid]?.args).toEqual({
+      path: 'region',
+    });
+    await kernel.launch('settings');
+    expect(kernel.processes.store.getState().processes[first.pid]?.args).toEqual({
+      path: 'region',
+    });
+  });
+
   it('opens paths with the default app', async () => {
     const kernel = await createKernel(deps());
     const folder = await kernel.openPath('/home/ana/Documents');

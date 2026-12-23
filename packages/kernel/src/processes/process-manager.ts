@@ -22,6 +22,8 @@ export interface ProcessManager {
   store: StoreApi<ProcessesState>;
   spawn(appId: string, args?: LaunchArgs): Process;
   kill(pid: number): void;
+  /** Gives a running process new launch args (a single-instance app asked to open something else). */
+  setArgs(pid: number, args: LaunchArgs): void;
   findByApp(appId: string): Process | undefined;
   list(): Process[];
 }
@@ -59,6 +61,11 @@ export function createProcessManager(deps: ProcessManagerDeps): ProcessManager {
         ),
       }));
       deps.bus.emit('process:exited', { pid, appId: process.appId });
+    },
+    setArgs(pid, args) {
+      const process = store.getState().processes[pid];
+      if (!process) return;
+      store.setState((s) => ({ processes: { ...s.processes, [pid]: { ...process, args } } }));
     },
     findByApp: (appId) => list().find((p) => p.appId === appId),
   };

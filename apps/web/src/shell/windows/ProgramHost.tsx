@@ -1,6 +1,6 @@
 import { Suspense, use, useMemo } from 'react';
 import { useFormFactor } from '../../platform/form-factor.ts';
-import { useKernel, useSettings, useTranslator } from '../../platform/hooks.ts';
+import { useKernel, useKernelStore, useSettings, useTranslator } from '../../platform/hooks.ts';
 import type { ProgramContext, ProgramManifest } from '../../programs/sdk/index.ts';
 import { loadProgram } from './load-program.ts';
 import { buildProgramContext } from './program-context.ts';
@@ -23,9 +23,15 @@ export function ProgramHost(props: {
   const t = useTranslator();
   const locale = useSettings('region', 'locale');
   const formFactor = useFormFactor();
+  // Single-instance apps get new args when launched again while running.
+  const args = useKernelStore(
+    (k) => k.processes.store,
+    (s) => s.processes[pid]?.args,
+  );
   const ctx = useMemo(
     () => buildProgramContext(kernel, { windowId, pid, appId: manifest.id }, t, locale, formFactor),
-    [kernel, windowId, pid, manifest.id, t, locale, formFactor],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- args is read inside from the store
+    [kernel, windowId, pid, manifest.id, t, locale, formFactor, args],
   );
 
   return (
