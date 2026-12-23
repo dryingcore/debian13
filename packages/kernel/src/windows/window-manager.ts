@@ -141,11 +141,14 @@ export function createWindowManager(deps: WindowManagerDeps): WindowManager {
 
     resize(id, rect) {
       update(id, (w, s) => {
+        // A top edge dragged above the work area stops there; the bottom edge stays put.
+        const overflow = Math.max(0, s.workArea.y - rect.y);
         const bounds = clampToWorkArea(
           {
             ...rect,
+            y: rect.y + overflow,
             width: Math.max(rect.width, w.minSize.width),
-            height: Math.max(rect.height, w.minSize.height),
+            height: Math.max(rect.height - overflow, w.minSize.height),
           },
           s.workArea,
         );

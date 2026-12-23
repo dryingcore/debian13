@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { act } from 'react';
 import { describe, expect, it } from 'vitest';
@@ -65,5 +65,46 @@ describe('WindowLayer', () => {
     });
     await userEvent.click(within(again).getByRole('button', { name: 'Fechar' }));
     expect(kernel.windows.store.getState().order).toEqual([]);
+  });
+
+  it('keeps the bottom edge and the frame in sync when the top edge is dragged above the work area', async () => {
+    // jsdom has no PointerEvent / pointer capture.
+    if (!('PointerEvent' in window)) {
+      Object.defineProperty(window, 'PointerEvent', {
+        configurable: true,
+        value: class extends MouseEvent {
+          readonly pointerId: number;
+          constructor(type: string, init: PointerEventInit = {}) {
+            super(type, init);
+            this.pointerId = init.pointerId ?? 1;
+          }
+        },
+      });
+    }
+    if (!('setPointerCapture' in Element.prototype)) {
+      Object.defineProperty(Element.prototype, 'setPointerCapture', {
+        configurable: true,
+        value: () => undefined,
+      });
+    }
+    const kernel = await createTestKernel([hello]);
+    render(withKernel(kernel, <WindowLayer programs={[hello]} workArea={area} />));
+    const { windowId } = await act(() => kernel.launch('hello'));
+    act(() => {
+      kernel.windows.move(windowId, 100, 32);
+    });
+    const before = kernel.windows.store.getState().windows[windowId]!.bounds;
+    const frame = screen.getByRole('dialog', { name: 'Documentos' });
+    const handle = frame.querySelector('[data-edge="n"]')!;
+    fireEvent.pointerDown(handle, { button: 0, clientX: 300, clientY: 32, pointerId: 1 });
+    fireEvent.pointerMove(handle, { clientX: 300, clientY: 0, pointerId: 1 });
+    act(() => {
+      fireEvent.pointerUp(handle, { clientX: 300, clientY: 0, pointerId: 1 });
+    });
+    const after = kernel.windows.store.getState().windows[windowId]!.bounds;
+    expect(after.y).toBe(32);
+    expect(after.y + after.height).toBe(before.y + before.height);
+    expect(frame.style.top).toBe('32px');
+    expect(frame.style.height).toBe(`${String(after.height)}px`);
   });
 });
