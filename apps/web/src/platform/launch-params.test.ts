@@ -11,3 +11,8 @@ it('parses boot skipping and deep links', () => {
   expect(parseLaunchParams('')).toEqual({ bootSkip: false });
   expect(parseLaunchParams('?path=/x')).toEqual({ bootSkip: false });
 });
+
+it('reads the welcome opt-out used by tests and demos', () => {
+  expect(parseLaunchParams('?boot=skip&welcome=0')).toEqual({ bootSkip: true, welcome: false });
+  expect(parseLaunchParams('?boot=skip')).not.toHaveProperty('welcome');
+});

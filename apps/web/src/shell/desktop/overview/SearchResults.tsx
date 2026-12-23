@@ -1,12 +1,13 @@
 import { Icon, isIconName } from '@portfolio/ui';
 import { useTranslator } from '../../../platform/hooks.ts';
 import { programs } from '../../../programs/catalog/index.ts';
-import type { SearchResult } from '../../common/search.ts';
+import { resultKey, type SearchResult } from '../../common/search.ts';
 import styles from './ActivitiesOverview.module.css';
 
 const GROUPS = [
   ['app', 'shell.overview.groupApps'],
   ['setting', 'shell.overview.groupSettings'],
+  ['portfolio', 'shell.overview.groupPortfolio'],
   ['file', 'shell.overview.groupFiles'],
 ] as const;
 
@@ -34,16 +35,12 @@ export function SearchResults({
                     ? programs.find((p) => p.id === result.appId)?.icon
                     : result.kind === 'setting'
                       ? 'preferences-system'
-                      : 'text-x-generic';
+                      : result.kind === 'portfolio'
+                        ? programs.find((p) => p.id === result.appId)?.icon
+                        : 'text-x-generic';
                 return (
                   <button
-                    key={
-                      result.kind === 'app'
-                        ? result.appId
-                        : result.kind === 'setting'
-                          ? result.page
-                          : result.path
-                    }
+                    key={resultKey(result)}
                     type="button"
                     className={styles.tile}
                     onClick={() => {

@@ -1,8 +1,8 @@
 import { Button, SearchEntry } from '@portfolio/ui';
 import { useEffect, useMemo, useState } from 'react';
-import { useKernel, useTranslator } from '../../../platform/hooks.ts';
+import { useKernel, useSettings, useTranslator } from '../../../platform/hooks.ts';
 import { programs } from '../../../programs/catalog/index.ts';
-import { xdgDisplayName, type SettingsPageId } from '../../../programs/sdk/index.ts';
+import { portfolioFor, xdgDisplayName, type SettingsPageId } from '../../../programs/sdk/index.ts';
 import { createFileIndex } from '../../common/file-index.ts';
 import { searchAll, type SearchResult } from '../../common/search.ts';
 import { AppGrid } from './AppGrid.tsx';
@@ -29,6 +29,7 @@ export interface ActivitiesOverviewProps {
 export function ActivitiesOverview({ mode, initialQuery, onClose }: ActivitiesOverviewProps) {
   const kernel = useKernel();
   const t = useTranslator();
+  const locale = useSettings('region', 'locale');
   const [query, setQuery] = useState(initialQuery);
   const [showApps, setShowApps] = useState(mode === 'apps');
   const [results, setResults] = useState<SearchResult[]>([]);
@@ -48,6 +49,23 @@ export function ActivitiesOverview({ mode, initialQuery, onClose }: ActivitiesOv
             keywords: t(`settings.keywords.${page}`).split(','),
           }))
         : [],
+      portfolio: (() => {
+        const content = portfolioFor({ locale, home: kernel.home });
+        return [
+          ...content.projects.map((p) => ({
+            appId: 'projects' as const,
+            path: p.slug,
+            title: p.title,
+            keywords: [p.tagline, ...p.stack],
+          })),
+          ...content.experience.map((e) => ({
+            appId: 'about' as const,
+            path: e.id,
+            title: `${e.company} · ${e.role}`,
+            keywords: e.stack,
+          })),
+        ];
+      })(),
       files: async () =>
         (await index.paths()).map((path) => ({
           path,
@@ -59,12 +77,13 @@ export function ActivitiesOverview({ mode, initialQuery, onClose }: ActivitiesOv
     return () => {
       active = false;
     };
-  }, [query, kernel, index, t]);
+  }, [query, kernel, index, t, locale]);
 
   const open = (result: SearchResult) => {
     onClose();
     if (result.kind === 'app') void kernel.launch(result.appId);
     else if (result.kind === 'setting') void kernel.launch('settings', { path: result.page });
+    else if (result.kind === 'portfolio') void kernel.launch(result.appId, { path: result.path });
     else void kernel.openPath(result.path);
   };
 

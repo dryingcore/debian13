@@ -117,6 +117,8 @@ export async function createKernel(deps: KernelDeps): Promise<Kernel> {
     const running = manifest.singleInstance ? processes.findByApp(appId) : undefined;
     const existing = running && windows.byPid(running.pid);
     if (running && existing) {
+      // A bare launch only focuses; a launch with a target asks the running app to show it.
+      if (args.path !== undefined) processes.setArgs(running.pid, args);
       windows.focus(existing.id);
       return Promise.resolve({ pid: running.pid, windowId: existing.id, reused: true });
     }

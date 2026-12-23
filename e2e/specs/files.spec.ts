@@ -65,6 +65,7 @@ test.describe('files @desktop', () => {
     await files.window.getByTestId('files-content').evaluate((element) => {
       const transfer = new DataTransfer();
       transfer.items.add(new File(['# Olá'], 'leia-me.md', { type: 'text/markdown' }));
+      transfer.items.add(new File(['x'], 'planilha.ods', { type: 'application/zip' }));
       transfer.items.add(new File(['oi'], 'Área.txt', { type: 'text/plain' }));
       element.dispatchEvent(
         new DragEvent('drop', { dataTransfer: transfer, bubbles: true, cancelable: true }),
@@ -80,8 +81,8 @@ test.describe('files @desktop', () => {
     });
     await expect(files.item('enviado.txt')).toBeVisible();
 
-    await files.item('leia-me.md').dblclick();
-    const dialog = page.getByRole('dialog', { name: 'Abrir “leia-me.md” com' });
+    await files.item('planilha.ods').dblclick();
+    const dialog = page.getByRole('dialog', { name: 'Abrir “planilha.ods” com' });
     await expect(dialog).toContainText('Nenhum aplicativo instalado abre este tipo de arquivo.');
     await dialog.getByRole('button', { name: 'Cancelar' }).click();
     await expect(dialog).toBeHidden();

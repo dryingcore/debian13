@@ -7,6 +7,12 @@ export const ICON_NAMES = [
   'org.gnome.TextEditor',
   'web-browser',
   'doom',
+  'user-info',
+  'org.gnome.Contacts',
+  'org.gnome.Loupe',
+  'org.gnome.Papers',
+  'org.gnome.Console',
+  'applications-development',
   // places
   'user-home',
   'user-trash',

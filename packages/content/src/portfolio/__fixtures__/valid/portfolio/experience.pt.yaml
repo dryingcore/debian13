@@ -1,0 +1,16 @@
+- id: acme
+  company: Acme
+  role: Dev
+  start: 2025-01
+  end: null
+  summary: Coisas
+  highlights: [A]
+  stack: [TypeScript]
+- id: beta
+  company: Beta
+  role: Dev
+  start: 2024-01
+  end: 2024-12
+  summary: Coisas
+  highlights: []
+  stack: []

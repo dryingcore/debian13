@@ -17,3 +17,6 @@ export { createFileClipboard, fileClipboard } from './clipboard.ts';
 export type { BuiltinWallpaper } from './wallpapers.ts';
 export { BUILTIN_WALLPAPERS, wallpaperPath } from './wallpapers.ts';
 export { isEditableTarget, isInsideDialog } from './dom.ts';
+export type { LocalizedPortfolio, PublicProfile } from './portfolio.ts';
+export { CV_FILE_NAME, portfolioFor, usePortfolio } from './portfolio.ts';
+export type { ExperienceItem, Project, ProjectLinks, SkillGroup } from '@portfolio/content';

@@ -31,3 +31,11 @@ Design system do SO: tokens visuais inspirados no **libadwaita** (GNOME), tema c
 | `ToastStack`                                                     | `role="status"` em região `aria-live`                                                                            |
 
 `cx(...)` junta classes ignorando valores vazios (consultas a CSS Modules podem ser `undefined`).
+
+### Componentes de conteúdo
+
+| Componente | Notas                                                                                                 |
+| ---------- | ----------------------------------------------------------------------------------------------------- |
+| `Chip`     | Rótulo arredondado (tecnologias, áreas); com `onClick` vira botão de alternar (`aria-pressed`)        |
+| `Card`     | Card do libadwaita; `article` estático ou botão quando clicável                                       |
+| `RichText` | Renderiza HTML **já sanitizado** (o portfólio é sanitizado no build). É o único lugar que injeta HTML |

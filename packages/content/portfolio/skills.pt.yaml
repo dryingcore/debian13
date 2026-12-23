@@ -1,0 +1,52 @@
+- area: Linguagens
+  items: [TypeScript, PHP, Python, Rust, Java, Kotlin, SQL]
+- area: Backend
+  items:
+    [
+      Node.js,
+      Bun,
+      Hono,
+      Fastify,
+      Laravel,
+      Drizzle ORM,
+      Zod,
+      REST/OpenAPI,
+      Webhooks,
+      Spring Boot,
+      Ktor,
+    ]
+- area: Front-end e mobile
+  items: [React, TanStack Query/Router, Tailwind, i18n (react-i18next), React Native]
+- area: Filas e mensageria
+  items: [BullMQ (Redis), Message brokers, Processamento assíncrono]
+- area: Bancos de dados
+  items: [PostgreSQL (PostGIS), MariaDB/MySQL, Oracle, Firestore, MongoDB]
+- area: DevOps e cloud
+  items:
+    [
+      Docker,
+      Docker Compose,
+      GitHub Actions,
+      GitHub Container Registry,
+      GCP,
+      Firebase,
+      Linux,
+      Prometheus,
+    ]
+- area: IA e tempo real
+  items: [Vercel AI SDK, Google Document AI, LiveKit (WebRTC), Deepgram, Playwright]
+- area: Práticas
+  items:
+    [
+      Microsserviços,
+      Arquitetura em camadas,
+      Orientação a eventos,
+      Monorepos,
+      Idempotência,
+      RBAC,
+      Auditoria,
+      Segurança (SSRF,
+      criptografia de segredos),
+      Testes unitários/integração/E2E,
+      Observabilidade,
+    ]

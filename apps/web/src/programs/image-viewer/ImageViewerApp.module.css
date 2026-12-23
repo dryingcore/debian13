@@ -1,0 +1,60 @@
+.viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1b1b1f;
+  outline: none;
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--headerbar-bg);
+  color: var(--headerbar-fg);
+  border-bottom: 1px solid var(--headerbar-border);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.fit {
+  min-width: 80px;
+  height: 30px;
+  border: none;
+  border-radius: var(--radius-button);
+  background: var(--shade);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stage {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  overflow: auto;
+}
+
+.fitImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.stage img {
+  transform-origin: center;
+  transition: transform var(--duration);
+}
+
+.message {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  padding: 24px;
+  color: var(--dim-fg);
+  text-align: center;
+}

@@ -19,7 +19,7 @@ help: ## List available commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-14s %s\n", $$1, $$2}'
 
 dev: ## Start the dev environment (Vite + HMR) at https://os.localhost
-	$(DEV) up --build
+	$(DEV) up --build --renew-anon-volumes
 
 up: ## Build and start the production image in the background
 	$(PROD) up -d --build

@@ -1,0 +1,114 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--view-bg);
+  color: var(--view-fg);
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--headerbar-bg);
+  border-bottom: 1px solid var(--headerbar-border);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.tabs {
+  display: flex;
+  flex: none;
+  overflow-x: auto;
+  background: var(--sidebar-bg);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px 0 0;
+  border-right: 1px solid var(--borders);
+}
+
+.tabButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  color: var(--dim-fg);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.activeTab {
+  background: var(--view-bg);
+}
+
+.activeTab > .tabButton {
+  color: var(--view-fg);
+  font-weight: 700;
+}
+
+.dirty {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.body > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.split > * + * {
+  border-left: 1px solid var(--borders);
+}
+
+.editor {
+  height: 100%;
+  overflow: hidden;
+}
+
+.preview {
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+.empty {
+  margin: auto;
+  color: var(--dim-fg);
+  text-align: center;
+}
+
+.picker {
+  max-height: 50vh;
+  overflow-y: auto;
+  text-align: start;
+}
+
+.nameInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--borders);
+  border-radius: var(--radius-button);
+  background: var(--view-bg);
+  color: var(--view-fg);
+  font: inherit;
+}

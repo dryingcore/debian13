@@ -38,6 +38,23 @@ test.describe('accessibility @desktop', () => {
     await expect(page.locator('section[data-app-id="settings"]')).toBeVisible();
     await expectNoSeriousViolations(page);
   });
+
+  const apps: readonly { appId: string; path?: string }[] = [
+    { appId: 'about' },
+    { appId: 'projects' },
+    { appId: 'contact' },
+    { appId: 'terminal' },
+    { appId: 'text-editor', path: '/home/gabriel/Documents/Sobre mim.md' },
+    { appId: 'image-viewer', path: '/home/gabriel/Pictures/Wallpapers/ceratopsian-1920x1080.svg' },
+  ];
+  for (const { appId, path } of apps) {
+    test(`portfolio app: ${appId}`, async ({ os, page }) => {
+      await os.goto(path ? { open: appId, path } : { open: appId });
+      await os.waitForDesktop();
+      await expect(page.locator(`section[data-app-id="${appId}"]`)).toBeVisible();
+      await expectNoSeriousViolations(page);
+    });
+  }
 });
 
 test('phone home screen @mobile', async ({ os, page }) => {

@@ -11,6 +11,7 @@ import { PlymouthScreen } from './PlymouthScreen.tsx';
 import { PoweredOffScreen } from './PoweredOffScreen.tsx';
 import styles from './SessionRoot.module.css';
 import { useDeepLink } from './useDeepLink.ts';
+import { useWelcome } from './useWelcome.ts';
 
 function BootSequence() {
   const kernel = useKernel();
@@ -36,6 +37,7 @@ export function SessionRoot() {
   );
   const formFactor = useFormFactor();
   useDeepLink();
+  useWelcome();
 
   return (
     <div data-testid="session-root" data-session-state={state}>

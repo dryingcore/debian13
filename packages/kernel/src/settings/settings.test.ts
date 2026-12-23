@@ -39,7 +39,12 @@ describe('parseSettings', () => {
 
   it('uses the given locale as the region default', () => {
     expect(defaultSettings('en').region.locale).toBe('en');
-    expect(d.system).toEqual({ bootAnimation: 'first-visit', hasBooted: false });
+    expect(d.system).toEqual({
+      bootAnimation: 'first-visit',
+      hasBooted: false,
+      welcomeShown: false,
+    });
+    expect(parseSettings({ system: { welcomeShown: 'x' } }, d).system.welcomeShown).toBe(false);
   });
 });
 

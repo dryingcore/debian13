@@ -28,6 +28,12 @@ const SettingsApp: ProgramComponent = ({ ctx }) => {
   const mobile = ctx.formFactor === 'mobile';
   const initial = isPage(ctx.args.path) ? ctx.args.path : mobile ? null : 'appearance';
   const [page, setPage] = useState<SettingsPageId | null>(initial);
+  // Launched again while open (desktop menu, search result): show the requested page.
+  const [handledArgs, setHandledArgs] = useState(ctx.args);
+  if (handledArgs !== ctx.args) {
+    setHandledArgs(ctx.args);
+    if (isPage(ctx.args.path)) setPage(ctx.args.path);
+  }
   const Page = PAGES.find(([id]) => id === page)?.[1];
 
   useEffect(() => {

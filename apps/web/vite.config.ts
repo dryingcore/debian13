@@ -18,7 +18,7 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
-    allowedHosts: ['os.localhost'],
+    allowedHosts: ['os.localhost', 'localhost'],
     hmr: { clientPort: httpsPort, protocol: 'wss', host: 'os.localhost' },
   },
 });
