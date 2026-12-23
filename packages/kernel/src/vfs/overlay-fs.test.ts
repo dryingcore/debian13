@@ -3,6 +3,7 @@ import { createEventBus } from '../events/bus.ts';
 import type { KernelEvents } from '../events/kernel-events.ts';
 import { createBaseLayer } from './base-layer.ts';
 import { createMemoryStore } from './memory-store.ts';
+import { VfsError } from './errors.ts';
 import { createOverlayFs, type FileSystem } from './overlay-fs.ts';
 import type { BaseDiskManifest, FsChange } from './types.ts';
 
@@ -129,6 +130,40 @@ describe('createOverlayFs', () => {
     await fs.rm('/home/ana/Documents', { recursive: true });
     await fs.mkdir('/home/ana/Documents');
     expect(await fs.readdir('/home/ana/Documents')).toEqual([]);
+  });
+
+  it('leaves no half-copied tree behind when a rename or copy fails midway', async () => {
+    const store = createMemoryStore();
+    let full = false;
+    const flaky = {
+      ...store,
+      put: (path: string, value: Parameters<typeof store.put>[1]) =>
+        full && path.endsWith('/z.txt')
+          ? Promise.reject(new VfsError('ENOSPC', path))
+          : store.put(path, value),
+    };
+    const local = createOverlayFs({
+      base: createBaseLayer(manifest, () => Promise.reject(new Error('no fetch'))),
+      store: flaky,
+      bus: createEventBus<KernelEvents>(),
+      now: () => 42,
+    });
+    await local.writeFile('/home/ana/Documents/a.txt', 'a');
+    await local.writeFile('/home/ana/Documents/z.txt', 'z');
+    full = true;
+    await expect(local.rename('/home/ana/Documents', '/home/ana/Docs')).rejects.toMatchObject({
+      code: 'ENOSPC',
+    });
+    expect(await local.exists('/home/ana/Docs')).toBe(false);
+    expect((await local.readdir('/home/ana/Documents')).map((e) => e.name)).toEqual([
+      'a.txt',
+      'cv.md',
+      'z.txt',
+    ]);
+    await expect(local.copy('/home/ana/Documents', '/home/ana/Copy')).rejects.toMatchObject({
+      code: 'ENOSPC',
+    });
+    expect(await local.exists('/home/ana/Copy')).toBe(false);
   });
 
   it('sorts readdir numerically and treats NFD names as NFC', async () => {
