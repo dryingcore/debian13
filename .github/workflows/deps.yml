@@ -31,6 +31,15 @@ jobs:
         with:
           ref: dev
 
+      - name: Drop the branch of an already merged update
+        # Merges made by GITHUB_TOKEN (auto-merge) skip the repository's automatic branch deletion.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number -q '.[].number')" ]; then
+            git push origin --delete "$BRANCH" 2>/dev/null || true
+          fi
+
       - name: Build the tools image
         run: docker compose -f compose.yaml --profile tools build tools
 
