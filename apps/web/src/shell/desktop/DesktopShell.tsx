@@ -15,7 +15,7 @@ import { TOPBAR_HEIGHT, TopBar } from './topbar/TopBar.tsx';
 import styles from './DesktopShell.module.css';
 
 /** GNOME desktop: wallpaper, icons, windows, top bar, dock and notifications. */
-export function DesktopShell() {
+export function DesktopShell({ locked = false }: { locked?: boolean }) {
   const viewport = useViewport();
   const dockSize = useSettings('dock', 'size');
   const intellihide = useSettings('dock', 'intellihide');
@@ -48,14 +48,14 @@ export function DesktopShell() {
     }),
     [],
   );
-  useShortcuts(shortcuts);
+  useShortcuts(shortcuts, !locked);
 
   return (
     <div className={styles.desktop} data-testid="desktop-shell">
       <Wallpaper />
       <DesktopIcons area={workArea} />
       <WindowLayer programs={programs} workArea={workArea} />
-      {overview && (
+      {overview && !locked && (
         <ActivitiesOverview
           mode={overview.mode}
           initialQuery={overview.query}
@@ -66,7 +66,7 @@ export function DesktopShell() {
       )}
       <TopBar onActivities={shortcuts.toggleOverview} />
       <Dock onShowApps={shortcuts.openAppGrid} />
-      <AltTabSwitcher />
+      <AltTabSwitcher enabled={!locked} />
       <NotificationToasts />
     </div>
   );

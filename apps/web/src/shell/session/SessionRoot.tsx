@@ -9,6 +9,7 @@ import { LockScreen } from './LockScreen.tsx';
 import { LoginScreen } from './LoginScreen.tsx';
 import { PlymouthScreen } from './PlymouthScreen.tsx';
 import { PoweredOffScreen } from './PoweredOffScreen.tsx';
+import styles from './SessionRoot.module.css';
 import { useDeepLink } from './useDeepLink.ts';
 
 function BootSequence() {
@@ -40,7 +41,12 @@ export function SessionRoot() {
     <div data-testid="session-root" data-session-state={state}>
       {state === 'booting' && <BootSequence />}
       {state === 'login' && (formFactor === 'mobile' ? <PhoshLockScreen /> : <LoginScreen />)}
-      {state === 'desktop' && (formFactor === 'mobile' ? <PhoshShell /> : <DesktopShell />)}
+      {/* The shell stays mounted under the lock screen so open apps keep their state. */}
+      {(state === 'desktop' || state === 'locked') && (
+        <div className={styles.shell} inert={state === 'locked'}>
+          {formFactor === 'mobile' ? <PhoshShell /> : <DesktopShell locked={state === 'locked'} />}
+        </div>
+      )}
       {state === 'locked' && (formFactor === 'mobile' ? <PhoshLockScreen /> : <LockScreen />)}
       {state === 'off' && <PoweredOffScreen />}
     </div>
