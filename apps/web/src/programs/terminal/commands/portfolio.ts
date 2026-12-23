@@ -53,6 +53,7 @@ const apt = define('apt', async (ctx) => {
     'Setting up doom ...',
   ]) {
     await sleep(250);
+    if (ctx.signal.aborted) return 130;
     ctx.stdout(`${step}\n`);
   }
   try {

@@ -1,4 +1,4 @@
-import { basename, join, type Stat } from '@portfolio/kernel';
+import { basename, join, type Stat, isSameOrDescendant } from '@portfolio/kernel';
 import type { Command, CommandContext } from '../shell/types.ts';
 import { BLUE, define, fail, lines, parseArgs, readInputs, RESET } from './util.ts';
 
@@ -113,7 +113,8 @@ const rm = define('rm', async (ctx) => {
   const recursive = flags.has('r') || flags.has('R');
   for (const target of operands) {
     const path = ctx.resolve(target);
-    if (recursive && (path === '/' || path === ctx.program.home)) {
+    // Refuses / and any folder holding the visitor's home (~, ~/.., /home…).
+    if (recursive && isSameOrDescendant(ctx.program.home, path)) {
       ctx.stderr(`${ctx.program.t('terminal.dangerousRm', { path: target })}\n`);
       return 1;
     }
@@ -216,7 +217,8 @@ const find = define('find', async (ctx) => {
   const nameIndex = ctx.args.indexOf('-name');
   const pattern = nameIndex >= 0 ? toRegExp(ctx.args[nameIndex + 1] ?? '*') : null;
   const root = ctx.resolve(start);
-  const display = (path: string) => (start === '.' ? `.${path.slice(ctx.cwd.length)}` : path);
+  const display = (path: string) =>
+    start === '.' ? `.${ctx.cwd === '/' ? path : path.slice(ctx.cwd.length)}` : path;
   const walk = async (path: string) => {
     for (const entry of await ctx.program.fs.readdir(path)) {
       if (!pattern || pattern.test(entry.name)) ctx.stdout(`${display(entry.path)}\n`);

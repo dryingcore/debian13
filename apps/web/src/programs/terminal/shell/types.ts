@@ -27,6 +27,8 @@ export interface CommandContext extends CommandIO {
   cwd: string;
   setCwd: (path: string) => void;
   env: Record<string, string>;
+  /** Aborted when the user presses Ctrl+C: long-running commands should stop early. */
+  signal: AbortSignal;
   program: ProgramContext;
   history: readonly string[];
   clear: () => void;

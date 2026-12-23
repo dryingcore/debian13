@@ -43,3 +43,29 @@ it('completes command names and paths', async () => {
     candidates: ['Documents/'],
   });
 });
+
+it('escapes names with spaces and completes words typed with escapes or quotes', async () => {
+  const docs = (dir: string) =>
+    Promise.resolve(
+      dir === '/home/ana/Documents'
+        ? [
+            { name: 'Sobre mim.md', kind: 'file' as const },
+            { name: 'Sobre nós', kind: 'directory' as const },
+          ]
+        : [],
+    );
+  const deps = { names, cwd: '/home/ana', home: '/home/ana', listDir: docs };
+  expect(await completeLine('cat Documents/Sobre\\ m', deps)).toEqual({
+    line: 'cat Documents/Sobre\\ mim.md ',
+    candidates: ['Sobre mim.md'],
+  });
+  expect(await completeLine('cat "Documents/Sobre m', deps)).toEqual({
+    line: 'cat Documents/Sobre\\ mim.md ',
+    candidates: ['Sobre mim.md'],
+  });
+  expect(await completeLine('cd Documents/Sobre\\ n', deps)).toEqual({
+    line: 'cd Documents/Sobre\\ nós/',
+    candidates: ['Sobre nós/'],
+  });
+  expect((await completeLine('cat Documents/So', deps)).line).toBe('cat Documents/Sobre\\ ');
+});

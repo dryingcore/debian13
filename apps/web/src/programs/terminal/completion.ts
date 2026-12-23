@@ -12,6 +12,39 @@ const commonPrefix = (values: readonly string[]) =>
     return prefix.slice(0, i);
   }, values[0] ?? '');
 
+/** Index where the word under the cursor starts, honouring quotes and backslash escapes. */
+function wordStart(line: string): number {
+  let start = 0;
+  let quote: string | null = null;
+  for (let i = 0; i < line.length; i++) {
+    const char = line[i] ?? '';
+    if (quote) {
+      if (char === quote) quote = null;
+      else if (char === '\\' && quote === '"') i++;
+    } else if (char === '\\') i++;
+    else if (char === "'" || char === '"') quote = char;
+    else if (/\s/.test(char)) start = i + 1;
+  }
+  return start;
+}
+
+/** The word's literal value, as the lexer would read it (an unclosed quote is allowed). */
+function unquote(raw: string): string {
+  let out = '';
+  let quote: string | null = null;
+  for (let i = 0; i < raw.length; i++) {
+    const char = raw[i] ?? '';
+    if (char === '\\' && quote !== "'" && i + 1 < raw.length) out += raw[++i] ?? '';
+    else if (quote && char === quote) quote = null;
+    else if (!quote && (char === "'" || char === '"')) quote = char;
+    else out += char;
+  }
+  return out;
+}
+
+/** Backslash-escapes what the lexer would otherwise split or interpret. */
+const escape = (value: string) => value.replace(/[\s'"\\$|;&<>]/g, '\\$&');
+
 /**
  * Tab completion: the first word completes command names, later words complete paths.
  * A single match is inserted (with a trailing space for files and commands); several matches
@@ -21,8 +54,8 @@ export async function completeLine(
   line: string,
   deps: CompletionDeps,
 ): Promise<{ line: string; candidates: string[] }> {
-  const start = line.lastIndexOf(' ') + 1;
-  const word = line.slice(start);
+  const start = wordStart(line);
+  const word = unquote(line.slice(start));
   const before = line.slice(0, start);
 
   if (start === 0) {
@@ -45,11 +78,14 @@ export async function completeLine(
     .sort();
   if (candidates.length === 1) {
     const only = candidates[0] ?? '';
-    return { line: `${before}${typedDir}${only}${only.endsWith('/') ? '' : ' '}`, candidates };
+    return {
+      line: `${before}${escape(typedDir + only)}${only.endsWith('/') ? '' : ' '}`,
+      candidates,
+    };
   }
   const prefix = commonPrefix(candidates);
   return {
-    line: `${before}${typedDir}${prefix.length > partial.length ? prefix : partial}`,
+    line: prefix.length > partial.length ? `${before}${escape(typedDir + prefix)}` : line,
     candidates,
   };
 }

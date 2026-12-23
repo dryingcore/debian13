@@ -59,6 +59,11 @@ const stripControl = (text: string) =>
 
 const TerminalApp: ProgramComponent = ({ ctx }) => {
   const host = useRef<HTMLDivElement>(null);
+  // The session outlives renders, but ctx changes with the language: always read the latest one.
+  const latest = useRef(ctx);
+  useEffect(() => {
+    latest.current = ctx;
+  });
 
   useEffect(() => {
     const element = host.current;
@@ -82,8 +87,11 @@ const TerminalApp: ProgramComponent = ({ ctx }) => {
     const write = (text: string) => {
       term.write(text.replaceAll('\n', '\r\n'));
     };
+    const program = new Proxy(ctx, {
+      get: (_target, key) => Reflect.get(latest.current, key) as unknown,
+    });
     const shell = createShell({
-      program: ctx,
+      program,
       commands: COMMANDS,
       write,
       clear: () => {
@@ -119,7 +127,9 @@ const TerminalApp: ProgramComponent = ({ ctx }) => {
       if (effect === 'interrupt') {
         term.write('^C\r\n');
         state = next;
-        redraw();
+        // While a command runs, stop it; the submit branch redraws the prompt once it returns.
+        if (busy) shell.interrupt();
+        else redraw();
         return;
       }
       if (effect === 'clear') {

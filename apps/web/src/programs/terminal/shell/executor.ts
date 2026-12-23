@@ -24,6 +24,8 @@ const SIMULATED = new Set([
 export interface Shell {
   cwd: () => string;
   run: (line: string) => Promise<number>;
+  /** Ctrl+C: stops the running line (exit 130) and silences whatever it still prints. */
+  interrupt: () => void;
   history: () => readonly string[];
   commandNames: () => string[];
 }
@@ -37,9 +39,19 @@ export interface ShellDeps {
   cwd?: string;
 }
 
+/** Marks a `$VAR` reference in lexed words; it is expanded only when its pipeline runs. */
+const MARK = '\u0000';
+const deferredEnv = new Proxy<Record<string, string>>(
+  {},
+  {
+    get: (_target, key) => (typeof key === 'string' ? `${MARK}${key}${MARK}` : undefined),
+  },
+);
+
 export function createShell(deps: ShellDeps): Shell {
   const { program } = deps;
-  const { t } = program;
+  // Read on every call: the program context follows the system language.
+  const t: ProgramContext['t'] = (...args) => program.t(...args);
   const registry = new Map(deps.commands.map((c) => [c.name, c]));
   const history: string[] = [];
   let cwd = deps.cwd ?? program.home;
@@ -50,6 +62,13 @@ export function createShell(deps: ShellDeps): Shell {
     '?': '0',
   };
   const resolve = (path: string) => resolvePath(cwd, path, program.home);
+  // Lexed words alternate text and marked names: "a" MARK "PWD" MARK "b" → odd parts are names.
+  const expand = (word: string) =>
+    word
+      .split(MARK)
+      .map((part, index) => (index % 2 === 1 ? (env[part] ?? '') : part))
+      .join('');
+  let controller: AbortController | null = null;
 
   const readOrEmpty = async (path: string) => {
     try {
@@ -60,7 +79,15 @@ export function createShell(deps: ShellDeps): Shell {
     }
   };
 
-  async function runPipeline(pipeline: Pipeline): Promise<number> {
+  async function runPipeline(raw: Pipeline, signal: AbortSignal): Promise<number> {
+    const pipeline: Pipeline = {
+      ...raw,
+      commands: raw.commands.map((c) => ({ name: expand(c.name), args: c.args.map(expand) })),
+      ...(raw.redirect && { redirect: { ...raw.redirect, path: expand(raw.redirect.path) } }),
+    };
+    const write = (text: string) => {
+      if (!signal.aborted) deps.write(text);
+    };
     let stdin = '';
     let status = 0;
     for (const [index, command] of pipeline.commands.entries()) {
@@ -68,11 +95,11 @@ export function createShell(deps: ShellDeps): Shell {
       let captured = '';
       const stdout =
         last && !pipeline.redirect
-          ? deps.write
+          ? write
           : (text: string) => {
               captured += text;
             };
-      const stderr = deps.write;
+      const stderr = write;
       const implementation = registry.get(command.name);
       if (!implementation) {
         stderr(
@@ -92,6 +119,7 @@ export function createShell(deps: ShellDeps): Shell {
               env['PWD'] = path;
             },
             env,
+            signal,
             program,
             history,
             clear: deps.clear,
@@ -103,6 +131,7 @@ export function createShell(deps: ShellDeps): Shell {
         }
       }
       stdin = captured;
+      if (signal.aborted) return 130;
     }
     if (pipeline.redirect) {
       const path = resolve(pipeline.redirect.path);
@@ -110,7 +139,7 @@ export function createShell(deps: ShellDeps): Shell {
         const previous = pipeline.redirect.mode === '>>' ? await readOrEmpty(path) : '';
         await program.fs.writeFile(path, previous + stdin);
       } catch (error) {
-        deps.write(
+        write(
           `bash: ${pipeline.redirect.path}: ${isVfsError(error) ? t(`vfs.errors.${error.code}`) : String(error)}\n`,
         );
         return 1;
@@ -125,7 +154,7 @@ export function createShell(deps: ShellDeps): Shell {
     commandNames: () => [...registry.keys()].sort(),
     async run(line) {
       if (line.trim()) history.push(line);
-      const tokens = lex(line, env);
+      const tokens = lex(line.replaceAll(MARK, ''), deferredEnv);
       if ('error' in tokens) {
         deps.write(`${t('terminal.unterminatedQuote')}\n`);
         env['?'] = '2';
@@ -137,14 +166,35 @@ export function createShell(deps: ShellDeps): Shell {
         env['?'] = '2';
         return 2;
       }
-      let status = 0;
-      for (const [index, pipeline] of pipelines.entries()) {
-        const previous = pipelines[index - 1];
-        if (previous?.next === '&&' && status !== 0) break;
-        status = await runPipeline(pipeline);
-        env['?'] = String(status);
-      }
+      const current = new AbortController();
+      controller = current;
+      const { signal } = current;
+      const interrupted = new Promise<number>((resolveStatus) => {
+        signal.addEventListener('abort', () => {
+          resolveStatus(130);
+        });
+      });
+      const work = (async () => {
+        let status = 0;
+        let skip = false;
+        for (const pipeline of pipelines) {
+          if (!skip) {
+            status = await runPipeline(pipeline, signal);
+            if (signal.aborted) return 130;
+            env['?'] = String(status);
+          }
+          // Like bash: a failed `a && b` skips b (and further && links), never what follows `;`.
+          skip = pipeline.next === '&&' && status !== 0;
+        }
+        return status;
+      })();
+      const status = await Promise.race([work, interrupted]);
+      if (controller === current) controller = null;
+      env['?'] = String(status);
       return status;
+    },
+    interrupt() {
+      controller?.abort();
     },
   };
 }

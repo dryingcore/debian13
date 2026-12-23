@@ -35,6 +35,26 @@ const commands: Command[] = [
   },
   { name: 'false', summaryKey: 'apps.terminal.name', run: () => Promise.resolve(1) },
   {
+    name: 'go',
+    summaryKey: 'apps.terminal.name',
+    run: (c) => {
+      c.setCwd(c.args[0] ?? '/');
+      return Promise.resolve(0);
+    },
+  },
+  {
+    name: 'slow',
+    summaryKey: 'apps.terminal.name',
+    run: async (c) => {
+      for (let i = 0; i < 3; i++) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+        if (c.signal.aborted) return 130;
+        c.stdout(`step ${String(i)}\n`);
+      }
+      return 0;
+    },
+  },
+  {
     name: 'cat',
     summaryKey: 'apps.terminal.name',
     run: async (c) => {
@@ -81,6 +101,45 @@ describe('shell executor', () => {
     expect(output).toBe('yes\n');
     await shell.run('echo $?');
     expect(output).toBe('yes\n0\n');
+  });
+
+  it('skips only the pipeline guarded by a failed &&, like bash', async () => {
+    await shell.run('false && echo a; echo b');
+    await shell.run('false && echo c && echo d; echo e');
+    expect(output).toBe('b\ne\n');
+  });
+
+  it('expands variables when each pipeline runs, not when the line is read', async () => {
+    await shell.run('false; echo $?');
+    await shell.run('go /etc && echo $PWD "${PWD}"');
+    expect(output).toBe('1\n/etc /etc\n');
+  });
+
+  it('interrupts the running command on Ctrl+C and silences it', async () => {
+    const running = shell.run('slow; echo after');
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    shell.interrupt();
+    expect(await running).toBe(130);
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    expect(output).toBe('step 0\n');
+    await shell.run('echo $?');
+    expect(output).toBe('step 0\n130\n');
+  });
+
+  it('reads the translator on every message, so a language switch applies at once', async () => {
+    const { ctx } = await launchForTest(stub);
+    const program = { ...ctx };
+    const live = createShell({
+      program,
+      commands,
+      write: (text) => {
+        output += text;
+      },
+      clear: () => undefined,
+    });
+    program.t = (...args) => `[en] ${ctx.t(...args)}`;
+    await live.run('nope');
+    expect(output).toMatch(/^\[en\] /);
   });
 
   it('reports unknown commands and simulated programs with exit 127', async () => {

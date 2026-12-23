@@ -69,6 +69,20 @@ describe('terminal commands', () => {
     expect(await env.ctx.fs.exists('/home/ana')).toBe(true);
   });
 
+  it('refuses to remove any folder that contains ~ recursively', async () => {
+    await env.ctx.fs.writeFile('/home/ana/keep.txt', 'x');
+    expect(await run('rm -rf ..')).toBe(1);
+    expect(await run('rm -r /home')).toBe(1);
+    expect(await run('rm -r ~/..')).toBe(1);
+    expect(await env.ctx.fs.exists('/home/ana/keep.txt')).toBe(true);
+  });
+
+  it('prints find results relative to / with a ./ prefix', async () => {
+    await env.ctx.fs.writeFile('/home/ana/achado.txt', 'x');
+    await run('cd / && find -name achado.txt');
+    expect(plain()).toBe('./home/ana/achado.txt\n');
+  });
+
   it('pipes text through grep and head', async () => {
     await run('echo oi > x.txt');
     await run('cat x.txt | grep -i OI');

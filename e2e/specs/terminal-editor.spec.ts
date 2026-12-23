@@ -27,6 +27,12 @@ test.describe('terminal and editor @desktop', () => {
     await terminal.run('neofetch');
     await expect(terminal.output).toContainText('Debian GNU/Linux 13');
 
+    // The open session follows a language switch made from inside it.
+    await terminal.run('lang en');
+    await terminal.run('nada');
+    await expect(terminal.output).toContainText('nada: command not found');
+    await terminal.run('lang pt');
+
     await terminal.run('touch x.txt');
     await terminal.run('open about');
     await expect(page.locator('section[data-app-id="about"]')).toBeVisible();
