@@ -27,6 +27,6 @@ ENV GIT_COMMIT=$GIT_COMMIT
 RUN pnpm -F @portfolio/web exec vite build --mode "$VITE_MODE"
 
 # Static files served by Caddy (no Node.js at runtime).
-FROM caddy:2.11.7-alpine AS runtime
+FROM caddy:2.11.9-alpine AS runtime
 COPY infra/caddy /etc/caddy
 COPY --from=build /repo/apps/web/dist /srv/os
