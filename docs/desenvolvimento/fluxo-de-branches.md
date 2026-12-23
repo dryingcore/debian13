@@ -38,7 +38,7 @@ Todos rodam em PRs e pushes para `dev`, `homolog` e `main`. Os comandos são os 
 |                | `e2e (…)`           | Playwright contra o build de produção, um job por projeto: Chromium desktop, Firefox desktop e celular        |
 | `security.yml` | `dependency audit`  | `pnpm audit` em todas as dependências, inclusive as de desenvolvimento                                        |
 |                | `secret scan`       | Gitleaks no histórico inteiro                                                                                 |
-|                | `dependency review` | Dependências novas ou atualizadas no PR, com vulnerabilidade moderada ou acima                                |
+|                | `dependency review` | OSV-Scanner no `pnpm-lock.yaml`, com a base do osv.dev (independente do `pnpm audit` e do Dependabot)         |
 | `codeql.yml`   | `codeql (…)`        | Análise estática de segurança do TypeScript e dos próprios workflows                                          |
 
 `security.yml` e `codeql.yml` também rodam toda segunda-feira, para pegar vulnerabilidades publicadas depois da última mudança.
